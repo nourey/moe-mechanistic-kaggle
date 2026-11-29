@@ -1,0 +1,90 @@
+{
+  "baseline": "9c2e8fc28b6917dfad036699df25720cf18abe68",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "cbdf0fb501f38ca498e47588161fc092b9b0e15d19f10b89a88e565dfacf5504",
+      "bytes": 3360
+    },
+    {
+      "path": "README.md",
+      "sha256": "fdedf45f5d3468460a0d59591b78c09a57e48acbac34b5843781435b5a62f3c3",
+      "bytes": 52827
+    },
+    {
+      "path": "docs/research/moe-autoscaling/README.md",
+      "sha256": "be9d740748b4d488b07b4b9511c742dbd89404104cf9ce565521f79b233b0c31",
+      "bytes": 3818
+    },
+    {
+      "path": "docs/research/moe-autoscaling/RESEARCH_OBJECTIVE.md",
+      "sha256": "ad35ae92588f0e5065358a804c9980b776193940af99bdcb1ad2c3318781ca00",
+      "bytes": 3346
+    },
+    {
+      "path": "docs/research/moe-autoscaling/DECISION_LOG.md",
+      "sha256": "1f7f0e891f2bd6d1bd7bc65ce6b9208fb302080e29ed1ef4354bb2ce0da7d0c2",
+      "bytes": 5394
+    },
+    {
+      "path": "docs/research/moe-autoscaling/PRIOR_EXPERIMENTAL_EVIDENCE.md",
+      "sha256": "e1928eccaf53998c48d05da250239cb4e4f1454181e3c6dd92b62df98e989e27",
+      "bytes": 8063
+    },
+    {
+      "path": "docs/research/moe-autoscaling/OPEN_QUESTIONS.md",
+      "sha256": "55c168bc7c019579811e5fa0515d3f999b14b055d9ccabd5ac0544666d349b30",
+      "bytes": 4768
+    },
+    {
+      "path": "docs/research/moe-autoscaling/RESEARCH_PROGRESS.md",
+      "sha256": "f16da7edabefc7c4a09a38d87cf16512c45e1fdc807052abc5bd5771c132b98c",
+      "bytes": 2786
+    },
+    {
+      "path": "docs/research/moe-autoscaling/RESEARCH_HISTORY.md",
+      "sha256": "bdf4dac258af151939c7ab949cfc86b16fcc8cc8ca4e16e748aa91782695bc32",
+      "bytes": 6114
+    },
+    {
+      "path": "docs/research/moe-autoscaling/MODEL_SELECTION.md",
+      "sha256": "faa7be8d3c5d154a720f56cd2fa7efb81b1f965305b0172cdd1c197edbf4e5e0",
+      "bytes": 5077
+    },
+    {
+      "path": "docs/research/moe-autoscaling/DEPLOYMENT_CONFIGURATION.md",
+      "sha256": "3cbe5d15e04c738998fb63a8a5912943872912523c5681a227f5bbc19a0ec93e",
+      "bytes": 5791
+    },
+    {
+      "path": "docs/research/moe-autoscaling/BOTTLENECK_GENERATION.md",
+      "sha256": "528d32a9dd31d545fa242ed4cbfa7f07431aa09f2381e9dfd7d7f74b67ee6d1d",
+      "bytes": 5687
+    },
+    {
+      "path": "docs/research/moe-autoscaling/PHYSICAL_OBSERVATION_MAP.md",
+      "sha256": "ff4bb7dc0032c5ec8f1b74114431134677576db722a682c43aacbb2b19c4bdba",
+      "bytes": 7402
+    },
+    {
+      "path": "docs/research/moe-autoscaling/MECHANISM_INTERACTIONS.md",
+      "sha256": "e9c05422022c27c6ba58c7bb79cb8169393df8b75ebb0b1aa015494952db3f12",
+      "bytes": 4786
+    },
+    {
+      "path": "docs/research/moe-autoscaling/EXPERIMENT_PROTOCOL.md",
+      "sha256": "cfe1f8343f445f1236e063295c83ff61c75b3590e5d9843ec132ecc0ff81ed92",
+      "bytes": 5384
+    },
+    {
+      "path": "docs/research/moe-autoscaling/SIGNAL_DISCOVERY_AND_VALIDATION.md",
+      "sha256": "f2b3c6df9ba37ecd6b0e6eada2260c019ade98023b98a7b00b256b6029b9721b",
+      "bytes": 4770
+    },
+    {
+      "path": "docs/research/moe-autoscaling/SCALING_LATENCY_AND_INTEGRATION.md",
+      "sha256": "3b56fb7f616ef56cdea4a25aa4f54028a8a129ba505ad22dfe1125c8c933a5b6",
+      "bytes": 3294
+    }
+  ]
+}

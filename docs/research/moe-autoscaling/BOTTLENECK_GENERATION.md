@@ -1,5 +1,13 @@
 # Bottleneck generation and recovery
 
+## 2026-11-29 H200/OpenShift implementation update
+
+E0-A/B first run on Stage-1 P+D1, with no D2 allocated. Arrival calendar, content, natural EOS, caps, warmup/prehistory and repetitions remain frozen/declared. Mixed P/D load is not pure-decode capacity. Implemented client hard caps retain unsent/censored offers. Named scheduler branch attribution, expert/GPU dependencies and hybrid state joins remain explicit coverage gaps rather than inferred causes. The same six-resident topology is only required in later Stage-2 matched arms.
+
+Current implementation/evidence: [H200 checkpoint](H200_IMPLEMENTATION.md). This dated entry supersedes only conflicting hardware, allocation and execution-status references in the earlier checkpoint below; scientific safeguards and earlier results remain in force. Exact earlier text is preserved in `archive/h200-20261129-before/`.
+
+## Earlier documentation checkpoint — retained history (9c2e8fc)
+
 Status: revised design proposal; no Next load run. See
 [protocol](EXPERIMENT_PROTOCOL.md) and [interactions](MECHANISM_INTERACTIONS.md).
 

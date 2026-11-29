@@ -1,5 +1,13 @@
 # Prior experimental evidence
 
+## 2026-11-29 H200/OpenShift implementation update
+
+E-H200-001 is CPU/static implementation evidence only: new contract, loader-independent OpenShift rendering, exact-calendar/reduced-observer boundaries, private read-only RPC fixtures and pinned benchmark RenderPlans. See the H200 checkpoint and public validation receipts for exact counts/failures. No H200 serving, model download, image build, EP/NIXL/FA-GDN transfer, D2 effect or physical SLO result is added. Existing OLMoE/Kaggle/CPU evidence remains bounded and unchanged.
+
+Current implementation/evidence: [H200 checkpoint](H200_IMPLEMENTATION.md). This dated entry supersedes only conflicting hardware, allocation and execution-status references in the earlier checkpoint below; scientific safeguards and earlier results remain in force. Exact earlier text is preserved in `archive/h200-20261129-before/`.
+
+## Earlier documentation checkpoint — retained history (9c2e8fc)
+
 Checkpoint: 2026-11-29. This register records retained audits, not new experiment
 execution. Local original ZIPs were copied, hashed and CRC-checked during
 preservation; their inner scientific verifiers were not rerun. Exact archive

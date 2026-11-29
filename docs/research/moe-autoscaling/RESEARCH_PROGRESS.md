@@ -1,5 +1,28 @@
 # Research progress
 
+## 2026-11-29 H200/OpenShift implementation update
+
+| Area | Current status |
+|---|---|
+| H200/OpenShift allocation | Owner-selected staged 4 then 6 full GPUs; potentially 8 reserved in Stage 2; actual allocation not executed |
+| Isolated implementation | `h200_research/` plus OpenShift config/build/runbook and CPU tests implemented locally; see validation receipts |
+| Physical qualification | Commands and four/eight direct rank-path probes prepared; no H200 execution |
+| E0-A/E0-B | Sealed open-loop workload/client/accounting implemented; full release BLOCKED on physical mechanism/identity evidence |
+| Benchmark integration | Real Python 3.14 RenderPlans, existing-stack plan metadata; not benchmark GPU execution |
+| Remaining legacy tests | Broad results/failures explicitly retained in H200 validation; not declared all-green |
+| Milestones | M1-002 IN_PROGRESS, M1-007 target physical Q unexecuted, G0 NOT_ACCEPTED |
+
+Next action: review immutable image build and exact administrator inputs, then authorize bounded Stage-1 qualification. Resolve natural-kernel route/placement/DBO observation before full E0 discovery. No additional simulator or generic collector work is authorized by this checkpoint.
+
+Final local result: 32 new H200 tests / 176 total CPU tests passed under the
+documented process-local legacy filename/import context; default-context failures
+remain retained. Stage1/Stage2 Kustomize and two actual benchmark RenderPlans pass.
+See [full results](h200-validation/README.md); physical status stays unexecuted.
+
+Current implementation/evidence: [H200 checkpoint](H200_IMPLEMENTATION.md). This dated entry supersedes only conflicting hardware, allocation and execution-status references in the earlier checkpoint below; scientific safeguards and earlier results remain in force. Exact earlier text is preserved in `archive/h200-20261129-before/`.
+
+## Earlier documentation checkpoint — retained history (9c2e8fc)
+
 Checkpoint: 2026-11-29. Documentation/preservation only; no experiments rerun.
 
 | Area | Actual status |

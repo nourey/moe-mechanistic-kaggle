@@ -1,0 +1,158 @@
+{
+  "status": "PARTIAL",
+  "python": "3.14.10 (main, Nov 24 2026, 16:50:58) [Clang 23.1.3 ]",
+  "commands": [
+    {
+      "name": "tests",
+      "argv": [
+        "/private/tmp/moe-h200-render314/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "tests.test_capacity",
+        "tests.test_capacity_controller",
+        "tests.test_diagnose",
+        "tests.test_load",
+        "tests.test_load_sensitivity",
+        "tests.test_model_qualification",
+        "tests.test_moe_kernel",
+        "tests.test_nccl_check",
+        "tests.test_observation",
+        "tests.test_prepare_runtime",
+        "tests.test_routing",
+        "tests.test_h200_contract",
+        "tests.test_h200_workload",
+        "tests.test_h200_native"
+      ],
+      "exit_code": 1,
+      "expected_exit": 0,
+      "pass": false
+    },
+    {
+      "name": "compile",
+      "argv": [
+        "/private/tmp/moe-h200-render314/bin/python",
+        "-m",
+        "compileall",
+        "-q",
+        "h200_research",
+        "deploy/openshift/h200/validate_offline.py"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "pass": true
+    },
+    {
+      "name": "render-1",
+      "argv": [
+        "/private/tmp/moe-h200-render314/bin/python",
+        "-m",
+        "h200_research",
+        "render",
+        "--config",
+        "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/h200-openshift-20261129/validation-1/stage1.json",
+        "--candidate",
+        "--output",
+        "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/h200-openshift-20261129/validation-1/stage1"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "pass": true
+    },
+    {
+      "name": "kustomize-1",
+      "argv": [
+        "kustomize",
+        "build",
+        "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/h200-openshift-20261129/validation-1/stage1"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "pass": true
+    },
+    {
+      "name": "final-refusal-1",
+      "argv": [
+        "/private/tmp/moe-h200-render314/bin/python",
+        "-m",
+        "h200_research",
+        "validate",
+        "--config",
+        "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/h200-openshift-20261129/validation-1/stage1.json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "pass": true
+    },
+    {
+      "name": "render-2",
+      "argv": [
+        "/private/tmp/moe-h200-render314/bin/python",
+        "-m",
+        "h200_research",
+        "render",
+        "--config",
+        "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/h200-openshift-20261129/validation-1/stage2.json",
+        "--candidate",
+        "--output",
+        "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/h200-openshift-20261129/validation-1/stage2"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "pass": true
+    },
+    {
+      "name": "kustomize-2",
+      "argv": [
+        "kustomize",
+        "build",
+        "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/h200-openshift-20261129/validation-1/stage2"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "pass": true
+    },
+    {
+      "name": "final-refusal-2",
+      "argv": [
+        "/private/tmp/moe-h200-render314/bin/python",
+        "-m",
+        "h200_research",
+        "validate",
+        "--config",
+        "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/h200-openshift-20261129/validation-1/stage2.json"
+      ],
+      "exit_code": 1,
+      "expected_exit": 1,
+      "pass": true
+    },
+    {
+      "name": "benchmark",
+      "argv": [
+        "/private/tmp/moe-h200-render314/bin/python",
+        "-m",
+        "h200_research",
+        "benchmark-render",
+        "--benchmark-dir",
+        "/Users/ayberk/dev/llm-d-benchmark",
+        "--output",
+        "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/h200-openshift-20261129/validation-1/benchmark"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "pass": true
+    },
+    {
+      "name": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "expected_exit": 0,
+      "pass": true
+    }
+  ],
+  "scope": "CPU/static only; no image build/model download/GPU/cluster/physical qualification"
+}

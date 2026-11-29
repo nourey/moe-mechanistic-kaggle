@@ -1,5 +1,13 @@
 # Open questions and blockers
 
+## 2026-11-29 H200/OpenShift implementation update
+
+Immediate hard inputs: immutable derived/EPP/sidecar/benchmark image and SBOM, exact UCX build, node/GPU/fabric inventory, model PVC/hash, namespace/SA/SCC/CRDs, private Gateway/collector access and profiling policy. Core mechanistic blocker: pinned native routed-expert auxiliary output requires V2 and rejects NIXL, while Next DBO needs V1. No guard bypass is implemented. Qualify a bounded backend-specific producer before full mechanistic E0 release. Stage-1 ordinary EPP queue/max-score policy and owner balance require explicit review; it is not the six-member authority. Real D2 live-readiness and final complete-group admission remain future intervention gates. SLO values, independent validation partitions and spending remain open.
+
+Current implementation/evidence: [H200 checkpoint](H200_IMPLEMENTATION.md). This dated entry supersedes only conflicting hardware, allocation and execution-status references in the earlier checkpoint below; scientific safeguards and earlier results remain in force. Exact earlier text is preserved in `archive/h200-20261129-before/`.
+
+## Earlier documentation checkpoint — retained history (9c2e8fc)
+
 Checkpoint: 2026-11-29. Never delete a row merely because the current experiment
 does not answer it. Close only with a dated result/decision, exact source/config
 and evidence. A deferral retains its return condition.

@@ -1,5 +1,13 @@
 # Scaling latency and later integration
 
+## 2026-11-29 H200/OpenShift implementation update
+
+Stage 1 contains no D2. Stage 2 must preload D2 before either matched arm; its actual start/readiness cost is outside the initial admission contrast. Six requested GPUs may mean eight reserved/billed on four-GPU nodes. No KEDA/LWS/controller, Real activation, autoscaling policy or startup-latency experiment was implemented in this change.
+
+Current implementation/evidence: [H200 checkpoint](H200_IMPLEMENTATION.md). This dated entry supersedes only conflicting hardware, allocation and execution-status references in the earlier checkpoint below; scientific safeguards and earlier results remain in force. Exact earlier text is preserved in `archive/h200-20261129-before/`.
+
+## Earlier documentation checkpoint — retained history (9c2e8fc)
+
 Status: explicitly deferred physical/controller scope, not removed from the goal.
 The immediate experiment keeps D2 fully resident and prepared while controlling
 new-binding eligibility. No deployment, drain or autoscaler implementation is

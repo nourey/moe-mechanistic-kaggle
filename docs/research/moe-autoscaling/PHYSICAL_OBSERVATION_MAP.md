@@ -1,5 +1,13 @@
 # Physical observation and attribution map
 
+## 2026-11-29 H200/OpenShift implementation update
+
+The new native adapters observe exact Scheduler/Worker boundaries and detached CPU records without per-layer GPU synchronization. Private snapshot RPC is fixed/authenticated and does not close writers or certify drain. V1 full-batch rows are not DBO-ubatch mappings; class metadata is not expert execution proof. Native routed-expert auxiliary output is incompatible with selected V1/DBO/NIXL coexistence; missing per-ubatch routes/placement/dependencies, GDN-specific transitions and clocks remain UNVERIFIED. See H200 coverage table; source support is not physical validation.
+
+Current implementation/evidence: [H200 checkpoint](H200_IMPLEMENTATION.md). This dated entry supersedes only conflicting hardware, allocation and execution-status references in the earlier checkpoint below; scientific safeguards and earlier results remain in force. Exact earlier text is preserved in `archive/h200-20261129-before/`.
+
+## Earlier documentation checkpoint — retained history (9c2e8fc)
+
 Status: SOURCE-backed plan, with legacy OLMoE physical coverage only. Exact source
 file hashes and pin: [SOURCE_REVIEW_PROVENANCE](archive/SOURCE_REVIEW_PROVENANCE.json).
 Paths below are relative to pinned vLLM db9527a46873454610df6dbedf79a36d6bf1a7f6.

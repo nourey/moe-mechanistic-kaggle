@@ -1,0 +1,161 @@
+{
+  "baseline": "9c2e8fc28b6917dfad036699df25720cf18abe68",
+  "scope": "new isolated H200 code/config/tests only; no unrelated dirty source",
+  "files": [
+    {
+      "path": "deploy/openshift/h200/README.md",
+      "sha256": "22d0b22dc09f95a3376858a650a56b0cb04606bf19691586ce7c2ec12c8298ec",
+      "bytes": 16575
+    },
+    {
+      "path": "deploy/openshift/h200/admin-requirements.json",
+      "sha256": "120a86a5d3eceee9ab48394f2bea5f2a22542b8d6c9008645a062246acb5d842",
+      "bytes": 2543
+    },
+    {
+      "path": "deploy/openshift/h200/authorization.example.json",
+      "sha256": "bced826147718958f798adae11e5ae72d4e59ed0de1dc08ec323e979393c54d0",
+      "bytes": 286
+    },
+    {
+      "path": "deploy/openshift/h200/config.example.json",
+      "sha256": "5a737ff2d0ce1941458854e952cc623eab744552e12bbf9c6ce64206286f4516",
+      "bytes": 2352
+    },
+    {
+      "path": "deploy/openshift/h200/corpus.example.jsonl",
+      "sha256": "fa43d09cf373884d57a0f2416f2c28cb1155b59a94439b1aaa6f35c6505b0c9a",
+      "bytes": 1866
+    },
+    {
+      "path": "deploy/openshift/h200/endpoints.example.json",
+      "sha256": "2eb4ed3ce1aee380478b79c36a073f96c0956ee316525500c5438d2addd0e742",
+      "bytes": 156
+    },
+    {
+      "path": "deploy/openshift/h200/image/Dockerfile",
+      "sha256": "5762517f8587aefed5a0772bec167f82618c5373aed02e955cf7315ba426d789",
+      "bytes": 583
+    },
+    {
+      "path": "deploy/openshift/h200/image/pyproject.toml",
+      "sha256": "5b82782c8c24db8c4a66a22a63f2dc0cce9b7e6c99b3d3fd5a36b141cf8e4b5e",
+      "bytes": 356
+    },
+    {
+      "path": "deploy/openshift/h200/runtime.lock.json",
+      "sha256": "3ef3859e6e82b1a28d305d2953c2f6c348a568a921c1718e2d0203ca7d100333",
+      "bytes": 1301
+    },
+    {
+      "path": "deploy/openshift/h200/slo.proposed.json",
+      "sha256": "33d9716372b973c6fc5cf1258137c02dae0e5c7490b70eefae8cd6f97296e825",
+      "bytes": 546
+    },
+    {
+      "path": "deploy/openshift/h200/validate_offline.py",
+      "sha256": "e9943d668ac71d392298a81ba6402384f7aae7f43956bb97613ba55c06bb4c4e",
+      "bytes": 4107
+    },
+    {
+      "path": "h200_research/__init__.py",
+      "sha256": "c3d5d565153ac009252ece03e0bb9ef5d7c5df55870a07d239b7fb7a30ddfe5b",
+      "bytes": 108
+    },
+    {
+      "path": "h200_research/__main__.py",
+      "sha256": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+      "bytes": 30
+    },
+    {
+      "path": "h200_research/analysis.py",
+      "sha256": "4a357f686b3c9d7d43c5b6a45cc3f89902bab19182ca7a4112d39453f1dcbf00",
+      "bytes": 6416
+    },
+    {
+      "path": "h200_research/benchmark.py",
+      "sha256": "f25c58f88ffffd1cfbcb04db1bdc6697def33de5856f5dbb98b4d7d58682ba6a",
+      "bytes": 3625
+    },
+    {
+      "path": "h200_research/cli.py",
+      "sha256": "771085c703e4502af78b4f9e7fc49137bf39e539793d7240dd6a84af994f3178",
+      "bytes": 8161
+    },
+    {
+      "path": "h200_research/contract.py",
+      "sha256": "e5e6f213b4876630720f076fbd4ec94a618ce568d684b1f36e2d89d50aa642be",
+      "bytes": 9204
+    },
+    {
+      "path": "h200_research/deployment.py",
+      "sha256": "c734f0086b5eedf9dae62d648b4f72297840f3ce28de5bdfecc724c4ba7330c7",
+      "bytes": 12100
+    },
+    {
+      "path": "h200_research/endpoint.py",
+      "sha256": "9618a360072a18f948ebd67283f19009599e57bfafb8c59a5e5f2e3f71c477ef",
+      "bytes": 1703
+    },
+    {
+      "path": "h200_research/metrics.py",
+      "sha256": "5eb2d44ab3bac4c3a7ab457b0f2ede304c3f8bcbfa01e237598907605152dbca",
+      "bytes": 2579
+    },
+    {
+      "path": "h200_research/model.py",
+      "sha256": "bf72f0293062d3837f8d4d73cc7eeea4e2a06972b805ceb402802ab542cb9f8a",
+      "bytes": 3294
+    },
+    {
+      "path": "h200_research/native.py",
+      "sha256": "3a4e8231188b8aaf5f749d9e5721e160750ac4b4df3ba629f03e87a5dcfa7890",
+      "bytes": 413
+    },
+    {
+      "path": "h200_research/native_mixins.py",
+      "sha256": "cf33851efaef359efba8d63eabdc3117606655e4ba119f3e27906a6a76a8d52e",
+      "bytes": 10373
+    },
+    {
+      "path": "h200_research/observations.py",
+      "sha256": "7e4c39defb9b563dfc053de3f5aa9139f6d8151567f7380c0dd9bf88f9371267",
+      "bytes": 6317
+    },
+    {
+      "path": "h200_research/operations.py",
+      "sha256": "9fba7173886327a321a870b19cdc56e817fcbf51744a6673a2f995889c47aa81",
+      "bytes": 6800
+    },
+    {
+      "path": "h200_research/replay.py",
+      "sha256": "bb183257afbdcb98cf27285eb33bb48554a592c70add4654a29aaf2c71b89505",
+      "bytes": 9246
+    },
+    {
+      "path": "h200_research/runtime.py",
+      "sha256": "785f65a6b356e24b9d0ff4a39ed5fd0e0bc5f18dc916cc4bc241db5a250939ee",
+      "bytes": 3147
+    },
+    {
+      "path": "h200_research/workload.py",
+      "sha256": "97300d6187eb05be176be25f1f6a365d7689aaa7aab1b557cb9926f3b9bb5509",
+      "bytes": 3213
+    },
+    {
+      "path": "tests/test_h200_contract.py",
+      "sha256": "b9e4fe40877308e40933f575febd969bba23048c4cb892dd1680b06554330137",
+      "bytes": 14221
+    },
+    {
+      "path": "tests/test_h200_native.py",
+      "sha256": "5faebd47982818b7e6bd691186461f9260668606d67ea0e2c31627349ce0c904",
+      "bytes": 5674
+    },
+    {
+      "path": "tests/test_h200_workload.py",
+      "sha256": "d8d47f599e98ff3393df800828630a2ebdc8343d44d9c03447d934c91d6e2bef",
+      "bytes": 14362
+    }
+  ]
+}

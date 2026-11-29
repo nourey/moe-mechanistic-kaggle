@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moe-h200-research"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.entry-points."vllm.endpoint_plugins"]
+h200_observation = "h200_research.endpoint:ObservationEndpoint"
+
+[tool.setuptools.packages.find]
+include = ["h200_research*"]

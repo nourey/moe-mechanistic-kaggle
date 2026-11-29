@@ -1,5 +1,13 @@
 # Proposed physical experiment protocol
 
+## 2026-11-29 H200/OpenShift implementation update
+
+The owner authorizes local implementation and Git publication only. Current stages: qualify four full H200 P+D1; E0-A controlled discovery; E0-B heterogeneous discovery; freeze candidates/model-free signal rules; independent six-resident-GPU validation/intervention; later scaling latency/controller. Stage-1 requires four rank paths, Stage-2 eight. A reviewed physical qualification and explicit per-run authorization are required before replay; current automatic report cannot issue full mechanistic PASS. No GPU run or numerical SLO/statistical approval follows from CPU tests.
+
+Current implementation/evidence: [H200 checkpoint](H200_IMPLEMENTATION.md). This dated entry supersedes only conflicting hardware, allocation and execution-status references in the earlier checkpoint below; scientific safeguards and earlier results remain in force. Exact earlier text is preserved in `archive/h200-20261129-before/`.
+
+## Earlier documentation checkpoint — retained history (9c2e8fc)
+
 Status: design proposal, not run authorization or an implemented Next harness.
 The owner-approved model/topology and unresolved runtime choices are separated in
 [DECISION_LOG](DECISION_LOG.md). No RPS/SLO/benefit/statistical threshold is approved here.
@@ -7,8 +15,8 @@ The owner-approved model/topology and unresolved runtime choices are separated i
 ## Stages and names
 
 1. Native Next reference qualification and measurement integrity.
-2. **E0-A:** controlled discovery, D2 resident and excluded.
-3. **E0-B:** heterogeneous natural-serving discovery, same resident E0 topology.
+2. **E0-A:** controlled Stage-1 P+D1 discovery (updated by the H200 owner decision; no D2).
+3. **E0-B:** heterogeneous natural-serving discovery, same Stage-1 topology.
 4. At most a small number of observation-driven mechanism follow-ups.
 5. Freeze candidates/threshold derivation and evaluate independent resident E0/E1.
 6. Later startup/drain/cost/controller integration.
@@ -19,7 +27,7 @@ this physical program does not start BLIS C/S or claim their acceptance.
 
 ## Qualification before discovery
 
-Require actual six-GPU identities, independent two-rank EP membership, intended
+Require actual four-GPU Stage-1 / six-GPU Stage-2 identities, independent two-rank EP membership, intended
 Next dtype/model files, effective runner/kernel/feature config, real model forward,
 attention plus GDN state transfer and correct decode continuation. Verify all
 required P-to-D rank paths individually where forcing/observation is supported;

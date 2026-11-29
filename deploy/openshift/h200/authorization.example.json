@@ -1,0 +1,9 @@
+{
+  "approved": false,
+  "run_id": null,
+  "config_sha256": null,
+  "scopes": [],
+  "expires_utc": null,
+  "owner": null,
+  "note": "Not execution authority. Populate only after owner reviews commands, cluster access, allocation and budget. qualification and E0 are separate scopes."
+}

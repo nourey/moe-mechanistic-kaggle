@@ -1,0 +1,97 @@
+{
+  "schema": "moe-h200-v1",
+  "run_id": "moe-h200-review",
+  "namespace": "required-research-namespace",
+  "stage": 1,
+  "model": {
+    "repo": "Qwen/Qwen3-Next-80B-A3B-Instruct-FP8",
+    "revision": "c5f5f263bdd5cc134092897864e8905d8fe7b928",
+    "precision": "fp8",
+    "path": "/models/next-fp8"
+  },
+  "sources": {
+    "vllm": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
+    "llm_d": "4722fa3984dd4ec5cdb264adc16afbd6194d549b",
+    "benchmark": "dce3622d3af357ce528eebd5ae575c999cb8146b",
+    "deep_ep": "d4f41e4e93602a15e95f55f6ee8df8f1aaa0e4bb",
+    "deep_gemm": "e1f418c2a4f20818221f6b0e578b4c2f634d4c3f",
+    "nixl": "778edd1d1a50936b12c264879e12ef465e629002",
+    "router": "3ee50d490cd99a5c7c1046b2171f4602e4c133b2"
+  },
+  "images": {
+    "research": null,
+    "sidecar": null,
+    "epp": null,
+    "benchmark": null
+  },
+  "nodes": {
+    "primary": null,
+    "secondary": null
+  },
+  "gpu": {
+    "resource": "nvidia.com/gpu",
+    "mig": false,
+    "sku": "H200",
+    "node_granular_allocation": null
+  },
+  "runtime": {
+    "tp": 1,
+    "pp": 1,
+    "dp": 2,
+    "prefix_caching": true,
+    "chunked_prefill": true,
+    "async_scheduling": true,
+    "eplb": true,
+    "dbo_decode": true,
+    "redundant_experts": 0,
+    "moe_backend": "deep_gemm",
+    "speculative": null,
+    "gpu_memory_utilization": 0.8,
+    "max_model_len": 16384,
+    "max_num_seqs": null,
+    "max_num_batched_tokens": null
+  },
+  "observer": {
+    "mode": "diagnostic",
+    "max_events": 200000,
+    "sample_every_steps": 32
+  },
+  "safety": {
+    "max_inflight": 128,
+    "max_requests": 10000,
+    "request_timeout_seconds": 120,
+    "followup_seconds": 120
+  },
+  "network": {
+    "host_network": false,
+    "host_ipc": false,
+    "network_attachments": [],
+    "rdma_resource": null,
+    "ucx_tls": null
+  },
+  "storage": {
+    "model_claim": null,
+    "access_mode": null,
+    "model_manifest_sha256": null,
+    "model_mount_read_only": true
+  },
+  "resources": {
+    "cpu": null,
+    "memory": null,
+    "shm": null,
+    "ephemeral_storage": null
+  },
+  "site": {
+    "service_account": null,
+    "scc_name": null,
+    "gateway_class": null,
+    "gateway_endpoint": null,
+    "profiling_policy": null,
+    "transport_qualification": null,
+    "observation_secret": null
+  },
+  "build": {
+    "ucx_build_id": null,
+    "image_build_receipt_sha256": null
+  }
+}

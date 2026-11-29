@@ -1,5 +1,20 @@
 # Decision log
 
+## 2026-11-29 H200/OpenShift implementation update
+
+| ID | Status | Decision/reason and boundary |
+|---|---|---|
+| R11 | OWNER_DECISION | H200/OpenShift, four full GPUs per node. Stage 1 P2+D1_2 on one node; Stage 2 P2+D1_2+D2_2 across two nodes, possibly eight reserved GPUs; no primary MIG. Supersedes R04 hardware/discovery allocation only. |
+| R12 | RECOMMENDED, primary FP8 retained | H200 makes BF16/EP2 plausible; keep selected FP8 as primary, separate BF16/EP2 hypothesis rather than silently changing precision or EP width. Actual residency/headroom unmeasured. |
+| R13 | OWNER_IMPLEMENTATION_APPROVAL | Implement local OpenShift/native observation/E0 artifacts, CPU/static verification and commit/push. No GPU, cluster, allocation or spending execution before review and confirmed access. Supersedes R10's task-specific no-implementation boundary only. |
+| R14 | IMPLEMENTED CANDIDATE / NOT PHYSICAL | Natural P HT, D LL+DeepGEMM/DBO V1; retain APC/async/chunked/EPLB and native graph/shared-overlap guards. MTP/Thinking and unsupported combinations remain separate. Missing routing/placement/ubatch attribution keeps full E0 gate closed. |
+
+The historical R04/R10 entries remain exactly as originally recorded below; they do not reassert the superseded allocation or task boundary.
+
+Current implementation/evidence: [H200 checkpoint](H200_IMPLEMENTATION.md). This dated entry supersedes only conflicting hardware, allocation and execution-status references in the earlier checkpoint below; scientific safeguards and earlier results remain in force. Exact earlier text is preserved in `archive/h200-20261129-before/`.
+
+## Earlier documentation checkpoint — retained history (9c2e8fc)
+
 Checkpoint: 2026-11-29. This is a new active register; archived AD/FD/G0 decisions
 retain their original status and scope. A later assistant recommendation does
 not override an owner choice. Source support does not approve execution.

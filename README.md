@@ -6,10 +6,14 @@
 [Kararlar](docs/research/moe-autoscaling/DECISION_LOG.md) ·
 [Fiziksel kanıtlar](docs/research/moe-autoscaling/PRIOR_EXPERIMENTAL_EVIDENCE.md).
 
-Seçilen yeni hedef Qwen3-Next-80B-A3B-Instruct-FP8 ve üç bağımsız P/D1/D2
-DP2/EP2 grup üzerinde altı H100'dür. Bu hedefin fiziksel qualification'ı ve E0
-uygulaması henüz yapılmadı. BLIS aktif araştırma yöntemi değildir; önceki CPU
-mekanikleri ve bütün OLMoE bulguları tarihsel kanıt olarak korunur.
+Güncel hedef **Qwen3-Next-80B-A3B-Instruct-FP8 / H200 / OpenShift**.
+Stage 1: aynı node üzerinde P(EP2)+D1(EP2), dört tam GPU. Stage 2: iki node
+üzerinde P+D1+D2, altı aktif GPU (node bazlı tahsiste sekiz ayrılabilir).
+[Uygulama ve test durumu](docs/research/moe-autoscaling/H200_IMPLEMENTATION.md) ·
+[Dağıtım, qualification ve E0 komutları](deploy/openshift/h200/README.md).
+CPU/statik uygulama hazırlandı; H200 deneyi yapılmadı. Tam mekanistik E0 için
+eksik gözlem bağlantıları açık engeldir. BLIS aktif yöntem değildir; önceki H100
+önerileri, CPU ve OLMoE kanıtları korunur.
 
 Aşağıdaki OLMoE yönergeleri kendi sürümlerine ait tarihsel kayıtlardır. Eski
 "sıradaki" başlıkları yeni bir çalıştırma onayı değildir. Mevcut executable

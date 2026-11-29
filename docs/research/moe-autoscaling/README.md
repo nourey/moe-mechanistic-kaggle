@@ -3,7 +3,7 @@
 Checkpoint: **2026-11-29**. This is the active research documentation for this
 experimental repository. It preserves, and does not rewrite, the earlier llm-d
 Wide-EP/BLIS records. No Next/H100 experiment or E0 implementation was executed
-by this documentation task.
+by the original documentation task. The subsequent H200 implementation is CPU/static only.
 
 ## Current objective and authority
 
@@ -12,11 +12,17 @@ and whether admitting an already-resident complete D2 group preserves a frozen
 request-level SLO better than strong simpler signals. Discovery and validation
 use physical GPUs; BLIS is outside the active method.
 
-The owner selected Qwen3-Next-80B-A3B-Instruct-FP8 and six H100s, provisionally
-80 GB each: P, D1 and D2 are independent TP1/PP1/DP2/EP2 groups. D2 starts
-resident and ineligible; old bindings do not migrate. Exact allocation, image,
-backend and hybrid-transfer qualification remain open. EPLB/DBO/MTP choices in
-the latest assistant design are proposals, not newly accepted owner decisions.
+The current owner-confirmed infrastructure is H200/OpenShift, four full GPUs per
+node. Stage 1 uses P(EP2)+D1(EP2), four GPUs on one node, for E0-A/B/discovery.
+Stage 2 uses P/D1/D2 EP2, six requested GPUs across two nodes (possibly eight
+reserved), for independent validation/resident-D2 intervention. Primary Next FP8
+is retained; BF16/EP2 is a separate unqualified alternative. Local implementation
+is authorized; physical execution still requires review/access/approval.
+
+[H200 implementation checkpoint](H200_IMPLEMENTATION.md) ·
+[OpenShift commands and blockers](../../../deploy/openshift/h200/README.md).
+Missing native route/placement/ubatch joins and physical qualification keep full
+E0 release blocked. Previous H100/six-group proposals remain historical.
 
 ## Read and maintain
 

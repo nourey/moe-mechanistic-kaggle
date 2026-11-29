@@ -2,7 +2,7 @@
 
 Preserve the repository's existing code, pins, evidence and user changes. The
 research index is [docs/research/moe-autoscaling/README.md](docs/research/moe-autoscaling/README.md).
-The current source checkpoint is a documentation checkpoint, not GPU-run authority.
+The current source checkpoint includes bounded local H200 preparation, not GPU-run authority.
 
 ## Required reading for research-related work
 
@@ -35,7 +35,9 @@ reports, prompts and commands.
   approximately 300 ms content effect. A deferral needs a reason and a return condition.
 - Do not rerun completed qualification unnecessarily, launch GPU work or spend
   resources without authorization applicable to that run. Current design discussion
-  does not approve G0, production ENABLE_D2 or the Next E0 implementation.
+  does not approve G0 or production ENABLE_D2. The later H200 owner request
+  authorizes local Next/OpenShift/E0 implementation and Git publication, not
+  GPU/cluster execution.
 - Preserve unrelated dirty files. Stage explicit paths. Never commit credentials,
   private infrastructure values, model weights or ignored local-only evidence.
 
@@ -51,3 +53,7 @@ For implementation work, reuse existing tests and run checks appropriate to the
 change. Documentation-only work needs link/provenance/privacy/staging checks;
 it does not require rerunning CPU or GPU experiments. Keep historical M1-002
 IN_PROGRESS and G0 NOT_ACCEPTED unless their actual owner acceptance changes.
+
+## H200 implementation boundary — 2026-11-29
+
+Read docs/research/moe-autoscaling/H200_IMPLEMENTATION.md and deploy/openshift/h200/README.md before using the new package. Preserve FP8/natural-feature semantics and the unrelated 13-file Qwen patch. Stage 1 is four GPUs P+D1; Stage 2 six resident GPUs for matched intervention. Do not run cluster/GPU commands until owner review and explicit access/allocation authorization. Missing mechanism observations stay UNVERIFIED; never edit qualification status to bypass them.

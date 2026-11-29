@@ -1,0 +1,11 @@
+{
+  "schema": "moe-slo-v1",
+  "approved": false,
+  "denominator": "all_planned_offers",
+  "valid_completion": "normal terminal result, positive generated tokens, no transfer fallback/error",
+  "ttft_seconds": null,
+  "mean_tpot_seconds": null,
+  "timing": "client receipt; exact token increments required for strict TPOT",
+  "threshold_source": "owner-justified external targets or preregistered D1-reference derivation on separate data",
+  "censoring": "retain failed, missing, timed-out and censored requests; UNKNOWN is not zero or success"
+}

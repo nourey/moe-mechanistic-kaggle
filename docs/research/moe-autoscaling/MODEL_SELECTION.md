@@ -1,5 +1,13 @@
 # Model, precision and topology selection
 
+## 2026-11-29 H200/OpenShift implementation update
+
+Primary FP8 selection is retained. H200 makes BF16/EP2 a plausible matched-width comparison (source-based per-rank weight floor ~76.4 GiB versus ~38.8 GiB FP8, before all runtime/cache/graph/workspace overhead). This removes the old need to conflate BF16 with EP4; it does not establish actual residency or justify silently changing the selected quantized serving regime. No new model or physical precision result is introduced.
+
+Current implementation/evidence: [H200 checkpoint](H200_IMPLEMENTATION.md). This dated entry supersedes only conflicting hardware, allocation and execution-status references in the earlier checkpoint below; scientific safeguards and earlier results remain in force. Exact earlier text is preserved in `archive/h200-20261129-before/`.
+
+## Earlier documentation checkpoint — retained history (9c2e8fc)
+
 Status: primary model/topology owner-selected; exact runtime deployment unqualified.
 Original [reconsideration](archive/conversation/2026-11-29-01a22757-fef9-7170-a996-7c2163469139.md)
 contains the arguments and counterarguments. [Decision log](DECISION_LOG.md) records authority.

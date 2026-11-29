@@ -1,5 +1,13 @@
 # Mechanism interactions and competing explanations
 
+## 2026-11-29 H200/OpenShift implementation update
+
+H200 changes headroom and achievable native kernels; these remain measured conditions. Preserve EPLB/DBO/APC/graphs/async/shared/hybrid/DeepEP compatibility decisions rather than force-enable or disable for hooks. Stage-2 inter-node NIXL and shared NIC/CPU/storage/fabric can alter relief. Both intervention arms must share that placement; Stage-1 versus Stage-2 is not itself a causal D2 contrast. The OLMoE ~300 ms content effect remains unresolved and is not imposed as a Next mechanism.
+
+Current implementation/evidence: [H200 checkpoint](H200_IMPLEMENTATION.md). This dated entry supersedes only conflicting hardware, allocation and execution-status references in the earlier checkpoint below; scientific safeguards and earlier results remain in force. Exact earlier text is preserved in `archive/h200-20261129-before/`.
+
+## Earlier documentation checkpoint — retained history (9c2e8fc)
+
 Status: SOURCE findings plus HYPOTHESES, not measured Next effects. Use the
 [reference](DEPLOYMENT_CONFIGURATION.md) and [observation map](PHYSICAL_OBSERVATION_MAP.md).
 All detailed original reasoning remains in the [full-regime report](archive/conversation/2026-11-29-01a22773-54e6-7cc0-b2c5-e9f459b81372.md).

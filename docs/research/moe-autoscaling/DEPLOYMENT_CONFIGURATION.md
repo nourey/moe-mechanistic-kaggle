@@ -1,5 +1,13 @@
 # Proposed natural reference deployment
 
+## 2026-11-29 H200/OpenShift implementation update
+
+Current executable candidate is in deploy/openshift/h200. Stage 1 has two independent EP2 Pods P/D1 pinned to one four-GPU H200 node; Stage 2 adds a resident independent EP2 D2 Pod on another node. Every group uses TP1/PP1/DP2 with two exact rank ports and its own rendezvous. Full GPUs, no MIG. Reference flags preserve natural mechanisms; immutable images/site inputs and physical activation are still unqualified. The earlier H100/six-group deployment discussion below is historical where allocation differs.
+
+Current implementation/evidence: [H200 checkpoint](H200_IMPLEMENTATION.md). This dated entry supersedes only conflicting hardware, allocation and execution-status references in the earlier checkpoint below; scientific safeguards and earlier results remain in force. Exact earlier text is preserved in `archive/h200-20261129-before/`.
+
+## Earlier documentation checkpoint — retained history (9c2e8fc)
+
 Status: **PROPOSED / NOT PHYSICALLY QUALIFIED**. Owner chose model and topology,
 not every setting below. Existing OLMoE/BF16-Qwen code is not this deployment.
 

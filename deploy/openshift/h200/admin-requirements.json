@@ -1,0 +1,12 @@
+{
+  "status": "REQUEST_ONLY_NOT_A_CLUSTER_GRANT",
+  "nodes": "Stage1 one four-full-H200 node; Stage2 two nodes, six requested/eight potentially reserved GPUs. Supply hostname labels, allocatable full-GPU count, usable memory, NVLink/NVSwitch and NIC topology. No MIG or time sharing.",
+  "namespace": "Dedicated research namespace and ServiceAccount supplied by administrator; no cluster-admin assumed.",
+  "scc": {"privileged": false, "hostNetwork": false, "hostIPC": false, "hostPID": false, "hostPath": false, "runAsUser": "namespace arbitrary non-root UID", "dropCapabilities": ["ALL"], "additionalCapabilityRequested": ["IPC_LOCK"], "seccomp": "RuntimeDefault", "note": "restricted-v2 does not grant IPC_LOCK; admin must review narrow SCC/use permission. Do not grant privileged SCC as a workaround."},
+  "serving_account_reads": ["get/list/watch Pods and InferencePools in this namespace", "required EPP API access from reviewed image/chart"],
+  "operator_permissions": ["apply/update/get namespaced StatefulSet, Deployment, Service, ConfigMap, Gateway, HTTPRoute, InferencePool, optional PodMonitor", "get Pod logs; exec/copy only run-owned Pods", "UID-preconditioned deletion of captured run-owned resources"],
+  "network": {"inference": "Gateway -> EPP ext-proc 9002 -> P and D sidecar rank ports 8000/8001", "decode_underlying": "same Pod sidecar -> vLLM 8200/8201; private collector only", "nixl": "P and D Pod IP reachability, TCP side channel and qualified UCX payload/device access; discover exact listeners/backend rather than assume HTTP or RDMA proves READ", "stage2": "P -> D2 crosses node; provide RDMA device resource, NAD, interface/GID/MTU, IB/RoCE and isolation policies if applicable", "administrative": "Only /v1 is routed through inference Gateway; /research/observations/flush requires per-run credential and private listener access. No public administrative Route."},
+  "monitoring": "Existing Prometheus user workload monitoring + GPU Operator/DCGM exporter with Pod/GPU mapping. Optional generated PodMonitor requires existing CRD/access; never install cluster monitoring automatically.",
+  "profiling": "Small separately approved Nsight/CUPTI diagnostic window only. Administrator supplies performance-counter policy and DCGM profiling conflict handling; serving Pods do not request SYS_ADMIN/SYS_PTRACE/SYS_RAWIO.",
+  "storage": "Read-only pinned model PVC; scratch/evidence/shm budgets explicit. Stage2 RWX across nodes or separately reviewed per-node identical hashes. Persist evidence before Pod removal."
+}

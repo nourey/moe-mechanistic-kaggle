@@ -1,5 +1,13 @@
 # Research history and evolution
 
+## 2026-11-29 H200/OpenShift implementation update
+
+After the preserved H100/six-group proposal, the owner confirmed H200/OpenShift and four GPUs per node. Implementation now targets four-GPU discovery first and six-GPU independent validation later. Earlier six-resident D2 reasoning remains applicable to matched intervention arms, not the initial discovery allocation. Original decisions and rejected alternatives remain in the before-snapshot and Git.
+
+Current implementation/evidence: [H200 checkpoint](H200_IMPLEMENTATION.md). This dated entry supersedes only conflicting hardware, allocation and execution-status references in the earlier checkpoint below; scientific safeguards and earlier results remain in force. Exact earlier text is preserved in `archive/h200-20261129-before/`.
+
+## Earlier documentation checkpoint — retained history (9c2e8fc)
+
 This is a dated synthesis with links to original material, not a replacement for
 it. The [archive](archive/README.md) preserves the accessible conversation projection,
 prompts, detailed reviews, superseded proposals and prior canonical Markdown.

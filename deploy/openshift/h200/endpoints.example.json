@@ -1,0 +1,4 @@
+{
+  "p": ["http://REQUIRED_P_POD_IP:8000", "http://REQUIRED_P_POD_IP:8001"],
+  "d1": ["http://REQUIRED_D1_POD_IP:8200", "http://REQUIRED_D1_POD_IP:8201"]
+}

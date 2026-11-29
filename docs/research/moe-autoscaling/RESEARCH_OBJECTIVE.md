@@ -1,5 +1,13 @@
 # Research objective
 
+## 2026-11-29 H200/OpenShift implementation update
+
+The active method remains physical mechanism discovery and independent physical validation, without BLIS. H200 changes the validity domain, not the question. Four-GPU P+D1 discovery cannot establish D2 benefit; later matched six-resident-GPU intervention is required.
+
+Current implementation/evidence: [H200 checkpoint](H200_IMPLEMENTATION.md). This dated entry supersedes only conflicting hardware, allocation and execution-status references in the earlier checkpoint below; scientific safeguards and earlier results remain in force. Exact earlier text is preserved in `archive/h200-20261129-before/`.
+
+## Earlier documentation checkpoint — retained history (9c2e8fc)
+
 Status: owner-directed physical research; 2026-11-29. See
 [decisions](DECISION_LOG.md) and [verified evidence](PRIOR_EXPERIMENTAL_EVIDENCE.md).
 

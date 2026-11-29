@@ -1,5 +1,13 @@
 # Signal discovery and independent validation
 
+## 2026-11-29 H200/OpenShift implementation update
+
+Discovery now uses four-GPU H200 P+D1; later untouched Stage-2 six-resident-GPU E0/E1 tests assess candidate usefulness. Do not select a signal in advance or use held-out D2 outcomes to choose SLOs/thresholds/workloads. Preserve rate/capacity and rank-aware baselines, temporal availability and independent episodes. Placement/runtime changes must be recorded, and no signal superiority is asserted by the implementation.
+
+Current implementation/evidence: [H200 checkpoint](H200_IMPLEMENTATION.md). This dated entry supersedes only conflicting hardware, allocation and execution-status references in the earlier checkpoint below; scientific safeguards and earlier results remain in force. Exact earlier text is preserved in `archive/h200-20261129-before/`.
+
+## Earlier documentation checkpoint — retained history (9c2e8fc)
+
 Status: physical research design; no candidate or threshold selected. No BLIS
 calibration is required. Preserve the old calibration/holdout argument as a
 principle of data separation, not as a simulator dependency.

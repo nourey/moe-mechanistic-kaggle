@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/ayberk/dev/moe-mechanistic-kaggle/h200_research/__main__.py", line 3, in <module>
+    main()
+    ~~~~^^
+  File "/Users/ayberk/dev/moe-mechanistic-kaggle/h200_research/cli.py", line 41, in main
+    result = validate_config(config, deployable=not args.candidate)
+  File "/Users/ayberk/dev/moe-mechanistic-kaggle/h200_research/contract.py", line 127, in validate_config
+    require(not missing, "unresolved inputs: " + ", ".join(missing))
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ayberk/dev/moe-mechanistic-kaggle/h200_research/contract.py", line 54, in require
+    raise ValueError(message)
+ValueError: unresolved inputs: namespace, images.research, images.sidecar, images.epp, images.benchmark, nodes.primary, nodes.secondary, storage.model_claim, storage.model_manifest_sha256, storage.access_mode=ReadWriteMany (or separately reviewed per-node storage), site.service_account, site.scc_name, site.gateway_class, site.gateway_endpoint, site.profiling_policy, site.transport_qualification, site.observation_secret, resources.cpu, resources.memory, resources.shm, resources.ephemeral_storage, build.ucx_build_id, build.image_build_receipt_sha256
