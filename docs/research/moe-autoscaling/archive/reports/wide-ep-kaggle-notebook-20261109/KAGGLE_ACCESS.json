@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED",
+  "kaggle_gpu_execution": false,
+  "reason": "No authenticated Kaggle API/CLI or supported authenticated browser session available",
+  "probe": "BLOCKED",
+  "runtime": "BLOCKED",
+  "smoke": "BLOCKED",
+  "frozen_zip_sha256": "951b0d6b2ed44d1f13b71a7b2ac95eef7b7597e763239c049756485085fa1c2f",
+  "frozen_zip_path": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/wide-ep-two-track-prep-20261108/kaggle-1525-t4-nixl-smoke.zip",
+  "runbook_sha256": "2d78b4d9c90d89714890980cbfe598de584e2adf1f3264e81b134de79d429e05",
+  "fallback_notebook": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/wide-ep-kaggle-notebook-20261109/Kaggle-1525-T4-NIXL.ipynb"
+}

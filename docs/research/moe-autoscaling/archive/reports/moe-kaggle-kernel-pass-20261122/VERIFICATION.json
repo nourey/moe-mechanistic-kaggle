@@ -1,0 +1,55 @@
+{
+  "reviewed_utc": "2026-11-21T21:55:00.944565+00:00",
+  "archive_original": "/Users/ayberk/Downloads/moe-kernel-20261121T214329Z-7706125c.zip",
+  "preserved_archive": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/moe-kaggle-kernel-pass-20261122/moe-kernel-20261121T214329Z-7706125c.zip",
+  "archive_sha256": "0dfecc0f95b55864714f26a2044cbfd0833e4a1ee919e41c9165e9e7bcf7ea47",
+  "crc": "PASS",
+  "internal_hashes_verified": 17,
+  "source_hashes_verified": 14,
+  "source_commit": "0297fbc9e677c4a4d66605748e97b49b48623a52",
+  "B_functional_assessment": "PASS for this synthetic local per-GPU FP16 MoE fixture",
+  "GPU_evidence": [
+    {
+      "gpu_index": 0,
+      "uuid": "5693fec2-3738-fadb-7bde-304f11b2424e",
+      "checked_output_values": 16384,
+      "max_abs_error_recomputed": 0.0004904270172119141,
+      "mismatches_at_0_02": 0,
+      "nonfinite_pairs": 0,
+      "all_zero_output_rejected": true,
+      "fused_moe_cuda_calls_recounted": 2,
+      "cuda_activation_and_sum_observed": true,
+      "trace_device_matches_requested_gpu": true,
+      "peak_torch_allocator_bytes": 805771264
+    },
+    {
+      "gpu_index": 1,
+      "uuid": "f1b66980-10e7-c069-1fdb-131023ad2344",
+      "checked_output_values": 16384,
+      "max_abs_error_recomputed": 0.0004904270172119141,
+      "mismatches_at_0_02": 0,
+      "nonfinite_pairs": 0,
+      "all_zero_output_rejected": true,
+      "fused_moe_cuda_calls_recounted": 2,
+      "cuda_activation_and_sum_observed": true,
+      "trace_device_matches_requested_gpu": true,
+      "peak_torch_allocator_bytes": 805771264
+    }
+  ],
+  "same_input_and_routing_hashes": true,
+  "GPU_outputs_bitwise_identical_in_this_pair": true,
+  "CPU_references_identical": true,
+  "installed_fused_file_matches_reviewed_pinned_file": true,
+  "warnings": [
+    "Nonfatal sitecustomize/wrapt warning retained.",
+    "Default MoE launch configuration used because the T4 tuning file is absent; timings are not calibrated performance evidence."
+  ],
+  "not_tested": [
+    "Inter-GPU collectives",
+    "vLLM AgRsAll2AllManager and variable token populations",
+    "Actual OLMoE model loading/router/serving",
+    "DP2/EP2 group operation",
+    "KV/scheduler serving transitions",
+    "BLIS calibration or GPU Q qualification"
+  ]
+}

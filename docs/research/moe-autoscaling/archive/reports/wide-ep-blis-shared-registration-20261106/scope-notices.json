@@ -1,0 +1,218 @@
+[
+  {
+    "log": "verified-normal.stdout",
+    "line": 1799,
+    "test": "TestDirector_HandleRequest/successful_request_with_preRequest_plugin_adding_key",
+    "text": "2026-11-06T20:17:14+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"ioFoodReview\", \"incomingModelName\": \"food-review\", \"targetModelName\": \"food-review\", \"priority\": 2, \"error\": \"plugin \\\"test-pre-request-plugin/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 1823,
+    "test": "TestDirector_HandleRequest/preRequest_plugin_returns_typed_error_surfaces_as_its_status_code",
+    "text": "2026-11-06T20:17:14+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"ioFoodReview\", \"incomingModelName\": \"food-review\", \"targetModelName\": \"food-review\", \"priority\": 2, \"error\": \"plugin \\\"failing-pre-request-plugin/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 1847,
+    "test": "TestDirector_HandleRequest/preRequest_plugin_returns_untyped_error_collapses_to_Internal",
+    "text": "2026-11-06T20:17:14+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"ioFoodReview\", \"incomingModelName\": \"food-review\", \"targetModelName\": \"food-review\", \"priority\": 2, \"error\": \"plugin \\\"failing-untyped-pre-request-plugin/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 1871,
+    "test": "TestDirector_HandleRequest/multiple_typed_preRequest_plugin_failures_collapse_to_Internal",
+    "text": "2026-11-06T20:17:14+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"ioFoodReview\", \"incomingModelName\": \"food-review\", \"targetModelName\": \"food-review\", \"priority\": 2, \"error\": \"plugin \\\"failing-typed-a/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 1890,
+    "test": "TestDirector_HandleRequest/multiple_typed_preRequest_plugin_failures_collapse_to_Internal",
+    "text": "2026-11-06T20:17:14+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"ioFoodReview\", \"incomingModelName\": \"food-review\", \"targetModelName\": \"food-review\", \"priority\": 2, \"error\": \"plugin \\\"failing-typed-b/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 1914,
+    "test": "TestDirector_HandleRequest/mixed_typed_and_untyped_preRequest_failures_collapse_to_Internal",
+    "text": "2026-11-06T20:17:14+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"ioFoodReview\", \"incomingModelName\": \"food-review\", \"targetModelName\": \"food-review\", \"priority\": 2, \"error\": \"plugin \\\"failing-typed/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 1933,
+    "test": "TestDirector_HandleRequest/mixed_typed_and_untyped_preRequest_failures_collapse_to_Internal",
+    "text": "2026-11-06T20:17:14+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"ioFoodReview\", \"incomingModelName\": \"food-review\", \"targetModelName\": \"food-review\", \"priority\": 2, \"error\": \"plugin \\\"failing-untyped/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 2473,
+    "test": "TestDirector_ReleasesDispatchReservationAfterPreRequest",
+    "text": "2026-11-06T20:17:15+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"\", \"incomingModelName\": \"m\", \"targetModelName\": \"m\", \"priority\": 0, \"error\": \"plugin \\\"observe-reservation/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 2503,
+    "test": "TestDirector_SharedRequestIDHeaderReleasesInFlightLoad",
+    "text": "2026-11-06T20:17:15+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"\", \"incomingModelName\": \"m\", \"targetModelName\": \"m\", \"priority\": 0, \"error\": \"plugin \\\"inflight-load-producer/inflight-load-producer\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 2535,
+    "test": "TestRunPreRequestPlugins_AllSucceed",
+    "text": "2026-11-06T20:17:15+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"error\": \"plugin \\\"first/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 2550,
+    "test": "TestRunPreRequestPlugins_AllSucceed",
+    "text": "2026-11-06T20:17:15+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"error\": \"plugin \\\"second/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 2565,
+    "test": "TestRunPreRequestPlugins_AllSucceed",
+    "text": "2026-11-06T20:17:15+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"error\": \"plugin \\\"third/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 2610,
+    "test": "TestPrepareRequest_ConditionalDecodeDefaultDeny/conditional-decode_with_a_plugin_that_does_not_claim_\u2192_412",
+    "text": "2026-11-06T20:17:15+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"error\": \"plugin \\\"noop/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 2629,
+    "test": "TestPrepareRequest_ConditionalDecodeDefaultDeny/conditional-decode_with_a_plugin_that_claims_\u2192_forward",
+    "text": "2026-11-06T20:17:15+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"error\": \"plugin \\\"claimer/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 3964,
+    "test": "TestPDSchedule",
+    "text": "    endpoint_scope.go:286: \"msg\"=\"Deriving a plugin's scope from its declarations\" \"error\"=\"plugin \\\"/disagg-profile-handler\\\" has no registered scope spec; pass it to RegisterScopeSpecs\""
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 3965,
+    "test": "TestPDSchedule",
+    "text": "    endpoint_scope.go:286: \"msg\"=\"Deriving a plugin's scope from its declarations\" \"error\"=\"plugin \\\"decode-filter/decode-filter\\\" has no registered scope spec; pass it to RegisterScopeSpecs\""
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 3968,
+    "test": "TestPDSchedule",
+    "text": "    endpoint_scope.go:286: \"msg\"=\"Deriving a plugin's scope from its declarations\" \"error\"=\"plugin \\\"/load-aware-scorer\\\" has no registered scope spec; pass it to RegisterScopeSpecs\""
+  },
+  {
+    "log": "verified-normal.stdout",
+    "line": 3969,
+    "test": "TestPDSchedule",
+    "text": "    endpoint_scope.go:286: \"msg\"=\"Deriving a plugin's scope from its declarations\" \"error\"=\"plugin \\\"prefill-filter/prefill-filter\\\" has no registered scope spec; pass it to RegisterScopeSpecs\""
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 1799,
+    "test": "TestDirector_HandleRequest/successful_request_with_preRequest_plugin_adding_key",
+    "text": "2026-11-06T20:17:51+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"ioFoodReview\", \"incomingModelName\": \"food-review\", \"targetModelName\": \"food-review\", \"priority\": 2, \"error\": \"plugin \\\"test-pre-request-plugin/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 1823,
+    "test": "TestDirector_HandleRequest/preRequest_plugin_returns_typed_error_surfaces_as_its_status_code",
+    "text": "2026-11-06T20:17:51+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"ioFoodReview\", \"incomingModelName\": \"food-review\", \"targetModelName\": \"food-review\", \"priority\": 2, \"error\": \"plugin \\\"failing-pre-request-plugin/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 1847,
+    "test": "TestDirector_HandleRequest/preRequest_plugin_returns_untyped_error_collapses_to_Internal",
+    "text": "2026-11-06T20:17:51+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"ioFoodReview\", \"incomingModelName\": \"food-review\", \"targetModelName\": \"food-review\", \"priority\": 2, \"error\": \"plugin \\\"failing-untyped-pre-request-plugin/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 1871,
+    "test": "TestDirector_HandleRequest/multiple_typed_preRequest_plugin_failures_collapse_to_Internal",
+    "text": "2026-11-06T20:17:51+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"ioFoodReview\", \"incomingModelName\": \"food-review\", \"targetModelName\": \"food-review\", \"priority\": 2, \"error\": \"plugin \\\"failing-typed-a/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 1890,
+    "test": "TestDirector_HandleRequest/multiple_typed_preRequest_plugin_failures_collapse_to_Internal",
+    "text": "2026-11-06T20:17:51+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"ioFoodReview\", \"incomingModelName\": \"food-review\", \"targetModelName\": \"food-review\", \"priority\": 2, \"error\": \"plugin \\\"failing-typed-b/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 1914,
+    "test": "TestDirector_HandleRequest/mixed_typed_and_untyped_preRequest_failures_collapse_to_Internal",
+    "text": "2026-11-06T20:17:51+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"ioFoodReview\", \"incomingModelName\": \"food-review\", \"targetModelName\": \"food-review\", \"priority\": 2, \"error\": \"plugin \\\"failing-typed/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 1933,
+    "test": "TestDirector_HandleRequest/mixed_typed_and_untyped_preRequest_failures_collapse_to_Internal",
+    "text": "2026-11-06T20:17:51+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"ioFoodReview\", \"incomingModelName\": \"food-review\", \"targetModelName\": \"food-review\", \"priority\": 2, \"error\": \"plugin \\\"failing-untyped/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 2473,
+    "test": "TestDirector_ReleasesDispatchReservationAfterPreRequest",
+    "text": "2026-11-06T20:17:51+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"\", \"incomingModelName\": \"m\", \"targetModelName\": \"m\", \"priority\": 0, \"error\": \"plugin \\\"observe-reservation/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 2503,
+    "test": "TestDirector_SharedRequestIDHeaderReleasesInFlightLoad",
+    "text": "2026-11-06T20:17:51+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"objectiveKey\": \"\", \"incomingModelName\": \"m\", \"targetModelName\": \"m\", \"priority\": 0, \"error\": \"plugin \\\"inflight-load-producer/inflight-load-producer\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 2535,
+    "test": "TestRunPreRequestPlugins_AllSucceed",
+    "text": "2026-11-06T20:17:51+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"error\": \"plugin \\\"first/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 2550,
+    "test": "TestRunPreRequestPlugins_AllSucceed",
+    "text": "2026-11-06T20:17:51+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"error\": \"plugin \\\"second/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 2565,
+    "test": "TestRunPreRequestPlugins_AllSucceed",
+    "text": "2026-11-06T20:17:51+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"error\": \"plugin \\\"third/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 2610,
+    "test": "TestPrepareRequest_ConditionalDecodeDefaultDeny/conditional-decode_with_a_plugin_that_does_not_claim_\u2192_412",
+    "text": "2026-11-06T20:17:51+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"error\": \"plugin \\\"noop/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 2629,
+    "test": "TestPrepareRequest_ConditionalDecodeDefaultDeny/conditional-decode_with_a_plugin_that_claims_\u2192_forward",
+    "text": "2026-11-06T20:17:51+03:00\tERROR\tdatalayer/endpoint_scope.go:286\tDeriving a plugin's scope from its declarations\t{\"error\": \"plugin \\\"claimer/mock\\\" has no registered scope spec; pass it to RegisterScopeSpecs\"}"
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 3964,
+    "test": "TestPDSchedule",
+    "text": "    endpoint_scope.go:286: \"msg\"=\"Deriving a plugin's scope from its declarations\" \"error\"=\"plugin \\\"/disagg-profile-handler\\\" has no registered scope spec; pass it to RegisterScopeSpecs\""
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 3965,
+    "test": "TestPDSchedule",
+    "text": "    endpoint_scope.go:286: \"msg\"=\"Deriving a plugin's scope from its declarations\" \"error\"=\"plugin \\\"decode-filter/decode-filter\\\" has no registered scope spec; pass it to RegisterScopeSpecs\""
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 3968,
+    "test": "TestPDSchedule",
+    "text": "    endpoint_scope.go:286: \"msg\"=\"Deriving a plugin's scope from its declarations\" \"error\"=\"plugin \\\"/load-aware-scorer\\\" has no registered scope spec; pass it to RegisterScopeSpecs\""
+  },
+  {
+    "log": "verified-race.stdout",
+    "line": 3969,
+    "test": "TestPDSchedule",
+    "text": "    endpoint_scope.go:286: \"msg\"=\"Deriving a plugin's scope from its declarations\" \"error\"=\"plugin \\\"prefill-filter/prefill-filter\\\" has no registered scope spec; pass it to RegisterScopeSpecs\""
+  }
+]

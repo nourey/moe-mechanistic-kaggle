@@ -1,0 +1,89 @@
+{
+  "created_utc": "2026-11-29T13:31:58.742387+00:00",
+  "repo": "/Users/ayberk/dev/moe-mechanistic-kaggle",
+  "head": "1d274fcc12057fe1c6b91803fba8cef04128460e",
+  "branch": "main",
+  "preexisting_changes": [
+    {
+      "status": " M",
+      "path": "capacity_analysis.py",
+      "bytes": 13675,
+      "sha256": "c97a5486bfd7fa014e20ecd042a6f2c077cb2ddb43fb2a2abe0456dfb57f7a58"
+    },
+    {
+      "status": " M",
+      "path": "capacity_contract.py",
+      "bytes": 13014,
+      "sha256": "5c735df78917bda8f5e8f6f0e4095a2c1876849f42a2a5184b93a1f4dbaf9faf"
+    },
+    {
+      "status": " M",
+      "path": "capacity_group.py",
+      "bytes": 18486,
+      "sha256": "5351bd0ad770956d17a858241ca8380695029f4b4a29f62a86bc16a40863ea7f"
+    },
+    {
+      "status": " M",
+      "path": "capacity_run.py",
+      "bytes": 21201,
+      "sha256": "0cd1512ecafd1aa2c64071db53531f9b9b2af75e56b3779c8f1e929b79c416ae"
+    },
+    {
+      "status": " M",
+      "path": "load_analysis.py",
+      "bytes": 20528,
+      "sha256": "a1a026bd853fd9968546d4d86492af42a2cdcc4f98d6eb2cd777d20862455b62"
+    },
+    {
+      "status": " M",
+      "path": "observation_scheduler.py",
+      "bytes": 9214,
+      "sha256": "3fcade4abe3001efa11e6ae0da1c5a4e94077b2bbca6a22f55d3e0bd7f922537"
+    },
+    {
+      "status": " M",
+      "path": "observation_worker.py",
+      "bytes": 24336,
+      "sha256": "0217b6cb77f82ddc234294a8a5d1952832960f67a2f03df6113fcdb80c6b3075"
+    },
+    {
+      "status": "??",
+      "path": "qwen_analysis.py",
+      "bytes": 13068,
+      "sha256": "4addb4f1daae6a65c89193120335812b7e538922633855c874ab930d8dcd486d"
+    },
+    {
+      "status": "??",
+      "path": "qwen_cli.py",
+      "bytes": 12641,
+      "sha256": "dd9f6bb0855d7d70cd4091ffe698dab20fda509d08abc5a74a604e9331236c88"
+    },
+    {
+      "status": "??",
+      "path": "qwen_profile.py",
+      "bytes": 11442,
+      "sha256": "0046ebb655ed570d44742923ebaeafd2230f5e630ee74c2dcd2a38ddd8b23f74"
+    },
+    {
+      "status": "??",
+      "path": "qwen_protocol.json",
+      "bytes": 4792,
+      "sha256": "5470eea26dac38b22014136a6238c049478cac1ac800218d8ab0de2755f8e05d"
+    },
+    {
+      "status": "??",
+      "path": "qwen_worker.py",
+      "bytes": 25703,
+      "sha256": "67f285fd029118b80837b00c551324595cab6b47db9b2199a2d2948a04ef7fc4"
+    },
+    {
+      "status": "??",
+      "path": "tests/test_qwen.py",
+      "bytes": 15391,
+      "sha256": "6caa123d16142be2be332f8113c91c072ff2804d3b5a0534c510e87d39de53b7"
+    }
+  ],
+  "root_readme_sha256": "7b95a07b2fb6a8f4b5e8adb3b2210e5fb5e734e6dfe23e3d2a2be24abcdac828",
+  "capacity_document_sha256": "b15ca20e7a82b0f08146ce4070087ffc068adc2581dddec3142192084cc02382",
+  "agents_preexisted": false
+}

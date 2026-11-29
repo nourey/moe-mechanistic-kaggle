@@ -1,0 +1,192 @@
+{
+  "offline_assertions": "PASS",
+  "benchmark_head": "dce3622d3af357ce528eebd5ae575c999cb8146b",
+  "render_resources": 9,
+  "claims": [
+    "Three disjoint workload selectors and pod-local rendezvous domains",
+    "Six endpoint identities derived from actual native child rank/device arguments",
+    "Two GPUs requested and limited per serving group",
+    "DP2/EP2 geometry with TP/PP/PCP/DCP1 and mp backend",
+    "Explicit group and pod-identity metadata; concrete process identity remains unobserved",
+    "P direct ports and F sidecar per-port mapping",
+    "Pinned release/config intent and explicit unresolved images/infra",
+    "Stock hybrid DP, DBO, EPLB and alternate EP transport excluded",
+    "Existing-stack run path selected by explicit endpoint; no teardown in run step list"
+  ],
+  "rank_rows": [
+    {
+      "group": "d1",
+      "rank": 0,
+      "device_indices": [
+        0
+      ],
+      "pod_network_namespace": "d1/{pod_uid}",
+      "rank_http_endpoint": "{pod_ip}:8000",
+      "engine_http_port": 8200,
+      "dp_size": 2,
+      "source_inferred_ep_size": 2,
+      "incarnation_required": [
+        "api_child_pid",
+        "api_child_start_time",
+        "dp_rank",
+        "engine_id",
+        "group",
+        "namespace",
+        "pod_uid",
+        "rank_http_endpoint",
+        "vllm_container_id",
+        "vllm_container_restart_count"
+      ],
+      "runtime_incarnation": null
+    },
+    {
+      "group": "d1",
+      "rank": 1,
+      "device_indices": [
+        1
+      ],
+      "pod_network_namespace": "d1/{pod_uid}",
+      "rank_http_endpoint": "{pod_ip}:8001",
+      "engine_http_port": 8201,
+      "dp_size": 2,
+      "source_inferred_ep_size": 2,
+      "incarnation_required": [
+        "api_child_pid",
+        "api_child_start_time",
+        "dp_rank",
+        "engine_id",
+        "group",
+        "namespace",
+        "pod_uid",
+        "rank_http_endpoint",
+        "vllm_container_id",
+        "vllm_container_restart_count"
+      ],
+      "runtime_incarnation": null
+    },
+    {
+      "group": "d2",
+      "rank": 0,
+      "device_indices": [
+        0
+      ],
+      "pod_network_namespace": "d2/{pod_uid}",
+      "rank_http_endpoint": "{pod_ip}:8000",
+      "engine_http_port": 8200,
+      "dp_size": 2,
+      "source_inferred_ep_size": 2,
+      "incarnation_required": [
+        "api_child_pid",
+        "api_child_start_time",
+        "dp_rank",
+        "engine_id",
+        "group",
+        "namespace",
+        "pod_uid",
+        "rank_http_endpoint",
+        "vllm_container_id",
+        "vllm_container_restart_count"
+      ],
+      "runtime_incarnation": null
+    },
+    {
+      "group": "d2",
+      "rank": 1,
+      "device_indices": [
+        1
+      ],
+      "pod_network_namespace": "d2/{pod_uid}",
+      "rank_http_endpoint": "{pod_ip}:8001",
+      "engine_http_port": 8201,
+      "dp_size": 2,
+      "source_inferred_ep_size": 2,
+      "incarnation_required": [
+        "api_child_pid",
+        "api_child_start_time",
+        "dp_rank",
+        "engine_id",
+        "group",
+        "namespace",
+        "pod_uid",
+        "rank_http_endpoint",
+        "vllm_container_id",
+        "vllm_container_restart_count"
+      ],
+      "runtime_incarnation": null
+    },
+    {
+      "group": "p",
+      "rank": 0,
+      "device_indices": [
+        0
+      ],
+      "pod_network_namespace": "p/{pod_uid}",
+      "rank_http_endpoint": "{pod_ip}:8000",
+      "engine_http_port": 8000,
+      "dp_size": 2,
+      "source_inferred_ep_size": 2,
+      "incarnation_required": [
+        "api_child_pid",
+        "api_child_start_time",
+        "dp_rank",
+        "engine_id",
+        "group",
+        "namespace",
+        "pod_uid",
+        "rank_http_endpoint",
+        "vllm_container_id",
+        "vllm_container_restart_count"
+      ],
+      "runtime_incarnation": null
+    },
+    {
+      "group": "p",
+      "rank": 1,
+      "device_indices": [
+        1
+      ],
+      "pod_network_namespace": "p/{pod_uid}",
+      "rank_http_endpoint": "{pod_ip}:8001",
+      "engine_http_port": 8001,
+      "dp_size": 2,
+      "source_inferred_ep_size": 2,
+      "incarnation_required": [
+        "api_child_pid",
+        "api_child_start_time",
+        "dp_rank",
+        "engine_id",
+        "group",
+        "namespace",
+        "pod_uid",
+        "rank_http_endpoint",
+        "vllm_container_id",
+        "vllm_container_restart_count"
+      ],
+      "runtime_incarnation": null
+    }
+  ],
+  "gpu_only_unverified": [
+    "MoE/expert participation",
+    "collective synchronization",
+    "dummy forwards",
+    "real KV transfer/ownership",
+    "physical memory/latency",
+    "runtime incarnation"
+  ],
+  "files_sha256": {
+    "config/specification/research/wide-ep-blis.yaml.j2": "466bb64cec4189092796a32b49974759477fbfdfc37136d41c984776a7b43367",
+    "config/scenarios/research/wide-ep-blis.yaml": "b482e6b476e6f6c429b82548fd9e9f18cece951e171c8e0c72417f7808cafa51",
+    "config/deployments/research/wide-ep-blis/kustomization.yaml": "29cd24e4897341976451ea1bd599bd015f66ba9449ada777fb731acf8bdd667a",
+    "config/deployments/research/wide-ep-blis/stack.yaml": "b631df6e00bea2cc58264f91ac113277210cdb4fecbfb51e1d30af8f8ff10487"
+  },
+  "source_sha256": {
+    "dp_supervisor.py": "ce68e271d7249f203e35c4258334155a860f62ad8afb08f8dba38232947d3fb7",
+    "parallel.py": "5426bbaa8279e868bfaf5db846b206873deb68cbbf5b489faa4d60d2371efdd0",
+    "parallel_state.py": "35c78d0023b87a3e8ba2de7c01c39639333de45d1b2c8e0781315039eed9659f",
+    "arg_utils.py": "1d9b1e8b27423aae50d6a30722cf5d761d98b7beb5995fb5741aed473dc31c12",
+    "data_parallel.go": "2623428ba686644e3601109e8de3a1040eb7a4b673881233b7f31d08e34dc2e1",
+    "guide.yaml": "343f2b736de48864338bd82de84bf70b8daa8e8a9a6aca003935d1bdfff6c545",
+    "engine_core.py": "5d5f2de7d292ddc900750d1de4854defb49221dd450fd86bbe06a38e239aad92",
+    "scheduler.py": "94e99c95e4c92db4a06112f5512ac74fe6f7a2442bbe98dfda2a0a3f9bc10afd"
+  }
+}

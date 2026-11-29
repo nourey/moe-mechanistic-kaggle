@@ -1,0 +1,18 @@
+ M cmd/engine_build.go
+ M sim/cluster/cluster.go
+ M sim/cluster/dp_replica.go
+ M sim/cluster/pd_kv_hold.go
+ M sim/llmd/gateway.go
+ M sim/llmd/server.go
+ M sim/llmd/support.go
+?? cmd/testdata/wide-ep-blis/
+?? cmd/wide_ep_blis_accounting_test.go
+?? cmd/wide_ep_blis_fixture.go
+?? cmd/wide_ep_blis_fixture_test.go
+?? cmd/wide_ep_blis_linkage_test.go
+?? cmd/wide_ep_blis_ownership_test.go
+?? cmd/wide_ep_blis_static_topology_test.go
+?? sim/cluster/pd_inflight_accounting_test.go
+?? sim/cluster/static_pods_test.go
+?? sim/llmd/rank_topology_test.go
+?? testdata/scenarios/qwen3-30b-a3b-h100-1p1d-dp2-v031.yaml

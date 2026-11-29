@@ -1,0 +1,120 @@
+{
+  "archive": "/Users/ayberk/Downloads/moe-model-20261122T081958Z-585359fe.zip",
+  "preserved": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/moe-kaggle-model-pass-20261122/moe-model-20261122T081958Z-585359fe.zip",
+  "archive_sha256": "eb75ee3b092313effa3ec16cf0f11227b8b7fc21d4dab41d44cb02fa8ec3fe87",
+  "CRC": "PASS",
+  "file_count": 51,
+  "internal_hashes_verified": 50,
+  "source_hashes_verified": 8,
+  "commit": "cbed9137d07c7d2a68ba55b655273d297eb5b66b",
+  "frozen_packages_verified": 199,
+  "artifact_report_sources": "Official PyPI URLs; no new downloads during audit",
+  "model_revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+  "model_files": 9,
+  "model_artifact_bytes": 13841130907,
+  "model_hash_boundary": "Runtime acquisition receipt matches pinned SHA-256s. Weight payloads are not in ZIP and were not independently rehashed on Mac.",
+  "D_MODEL_RESIDENCY": "PASS",
+  "E_BOUNDED_FUNCTIONAL": "PASS",
+  "E_FULL_SCHEDULER_REQUEST_KV_OWNERSHIP": "NOT_VERIFIED",
+  "ownership_negative_control": "PASS: overlapping 32+32 experts rejected despite correct aggregate count",
+  "worker_traces": [
+    {
+      "file": "profiles/two-dp-requests_dp0_pp0_tp0_dcp0_ep0_rank0.1795336087085524774.pt.trace.json.gz",
+      "pid": 467,
+      "gpu_uuid": "00f5d51f-da4a-f1d1-4733-364891965452",
+      "dp_rank": 0,
+      "kernels": {
+        "ncclDevKernel_AllGatherV_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 48,
+        "fused_moe_kernel": 288,
+        "ncclDevKernel_Reduce_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 16,
+        "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 128,
+        "ncclDevKernel_ReduceScatter_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 128
+      }
+    },
+    {
+      "file": "profiles/two-dp-requests_dp1_pp0_tp0_dcp0_ep1_rank0.1795336087090978644.pt.trace.json.gz",
+      "pid": 466,
+      "gpu_uuid": "737db1ec-858e-4b93-2915-5f43b88f9760",
+      "dp_rank": 1,
+      "kernels": {
+        "ncclDevKernel_AllGatherV_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 48,
+        "fused_moe_kernel": 288,
+        "ncclDevKernel_Reduce_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 16,
+        "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 128,
+        "ncclDevKernel_ReduceScatter_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 128
+      }
+    }
+  ],
+  "terminals": [
+    {
+      "request_id": "qual-dp0",
+      "requested_dp_rank": 0,
+      "binding_evidence": "Explicit native rank hint; client selector source supports it. No independent runtime binding receipt.",
+      "finished": true,
+      "finish_reason": "length",
+      "stop_reason": "None",
+      "text": " Paris.\n\nThe capital of the",
+      "token_ids": [
+        7785,
+        15,
+        187,
+        187,
+        510,
+        5347,
+        273,
+        253
+      ],
+      "prompt_token_ids": [
+        510,
+        5347,
+        273,
+        6181,
+        310
+      ],
+      "terminal_receipt_monotonic_ns": 646300272582,
+      "clock": "Harness receipt time, not engine/client-visible effective completion"
+    },
+    {
+      "request_id": "qual-dp1",
+      "requested_dp_rank": 1,
+      "binding_evidence": "Explicit native rank hint; client selector source supports it. No independent runtime binding receipt.",
+      "finished": true,
+      "finish_reason": "length",
+      "stop_reason": "None",
+      "text": " four.\n\nThe sum of two",
+      "token_ids": [
+        1740,
+        15,
+        187,
+        187,
+        510,
+        2020,
+        273,
+        767
+      ],
+      "prompt_token_ids": [
+        510,
+        2020,
+        273,
+        767,
+        285,
+        767,
+        310
+      ],
+      "terminal_receipt_monotonic_ns": 646299799076,
+      "clock": "Harness receipt time, not engine/client-visible effective completion"
+    }
+  ],
+  "KV_capacity_blocks_per_rank": 2237,
+  "KV_storage_bytes_per_rank": 4691329024,
+  "selected_NCCL_payload_channels": "SHM/direct/direct in both directions; no NVLink/RDMA/P2P claim",
+  "native_abort_complete_lines": 4,
+  "shutdown_returned": true,
+  "unresolved": [
+    "Profiler external-init callback thread error; completeness/timing unqualified",
+    "Full request-to-scheduler binding, request-owned KV block allocation/free history",
+    "Ragged/idle-rank paths not isolated by controlled fixtures",
+    "Independent replay/output correctness reference",
+    "No physical Qwen BF16/DeepEP, P/D, six-GPU Q or BLIS calibration evidence"
+  ]
+}

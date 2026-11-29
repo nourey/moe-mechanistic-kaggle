@@ -1,0 +1,201 @@
+# Qwen3-Next MoE Research — Bottleneck Generation and Physical Observation Design
+
+We have finalized our primary research model:
+
+- Qwen3-Next-80B-A3B-Instruct-FP8.
+- Six dedicated H100 GPUs, provisionally 80 GB each.
+- Three independent TP1/PP1/DP2/EP2 groups.
+- P: two GPUs.
+- D1: two GPUs.
+- D2: two GPUs.
+
+P and D1 initially serve requests. D2 remains resident and ready but ineligible for new decode bindings.
+
+Physical runtime, kernel, communication backend and hybrid-state transfer qualification remain prerequisites.
+
+Our objective is to discover physically meaningful signals that indicate approaching MoE serving-capacity limitations before user-facing performance deteriorates.
+
+We will subsequently validate candidate signals by opening D2 with minimal activation latency and measuring SLO preservation.
+
+We are not using BLIS or simulation.
+
+Actual scaling latency will be investigated separately.
+
+For this task, focus on two research questions.
+
+# A — How should we create a bottleneck?
+
+We want to induce capacity pressure in D1 in a controlled, scientifically interpretable way.
+
+Investigate the following:
+
+1. What does reaching a capacity bottleneck physically mean in this deployment?
+
+   Distinguish resource saturation, scheduler restrictions, unstable backlog, declining request progress and SLO degradation.
+
+2. What should our externally controlled workload variables be?
+
+   Consider:
+
+   - Request arrival rate.
+   - Offered prefill tokens per second.
+   - Input context lengths.
+   - Output generation lengths.
+   - Request content.
+   - Concurrent active requests.
+   - Arrival patterns and workload duration.
+
+   Distinguish controlled inputs from resulting internal system states.
+
+3. Should our initial experiment use a constant offered load, a gradual increase, separate load plateaus or another approach?
+
+   Explain which approach best exposes the physical transition from healthy operation to capacity pressure.
+
+4. How can we ensure that D1, rather than P, NIXL transfer, the gateway or the load generator, is the limiting component?
+
+   Do not assume that additional decode capacity necessarily resolves every bottleneck.
+
+5. How do we avoid artificially inducing a scheduler configuration bottleneck instead of discovering actual physical capacity limitations?
+
+6. How should we define and timestamp:
+
+   - Healthy operation.
+   - Emerging pressure.
+   - Capacity limitation.
+   - User-facing performance degradation.
+
+7. What minimum workload controls are needed to separate the effects of request volume, context length, generation length and content-dependent MoE routing?
+
+Propose one practical initial discovery experiment, not an excessively large benchmark matrix.
+
+We must be able to observe the system before, during and after the emergence of capacity pressure.
+
+# B — What should we observe inside the system?
+
+We want to understand the physical events connecting incoming requests to eventual performance degradation.
+
+Review the actual Qwen3-Next and relevant vLLM source implementations.
+
+Investigate the complete execution chain, including:
+
+## Request and scheduler state
+
+- Request ownership.
+- Waiting and running requests.
+- Admission and token grants.
+- Batch composition.
+- Actual request progress.
+- Capacity and deferred waiting reasons.
+
+## Hybrid attention and memory
+
+- Full-attention execution.
+- Attention KV allocation, growth and release.
+- Gated DeltaNet execution.
+- Recurrent and convolutional state.
+- State ownership and memory availability.
+- Hybrid cache-manager restrictions.
+- P/D state-transfer dependencies.
+
+## Routed MoE computation
+
+- Layer-level routing.
+- Top-k expert assignments.
+- Expert placement.
+- Token distribution across experts and EP ranks.
+- Active expert sets.
+- Real assignments versus dummy and padding work.
+- Native kernel execution shapes.
+- FP8 computation and weight-access behavior.
+
+## Shared expert computation
+
+- Actual shared expert execution.
+- Local versus distributed work.
+- Fusion and overlap with routed experts.
+- Contribution to group progress.
+
+## Distributed execution
+
+- Dispatch and combine.
+- Communication volume and timing.
+- Cross-rank synchronization.
+- Waiting dependencies.
+- Compute/communication overlap.
+- Rank-local work versus group completion.
+
+## Physical GPU behavior
+
+- SM activity.
+- HBM bandwidth and memory activity.
+- Kernel execution intervals.
+- Interconnect activity.
+- GPU idle periods and dependencies.
+
+For each physical mechanism, explain:
+
+- What is physically happening?
+- Why could it affect serving capacity?
+- What would we expect to observe as pressure develops?
+- What alternative explanations must be considered?
+- Where can it be observed in the actual implementation?
+- What is already available through native metrics?
+- What requires profiling or instrumentation?
+- Is it available before a scaling decision, or only retrospectively?
+- What measurement overhead and interpretation limitations exist?
+
+# Preserve our earlier OLMoE findings
+
+Do not lose the previously established mechanistic evidence chain:
+
+Request → actual batch → token → layer → expert assignment → physical rank → expert execution → communication/dependency → request progress.
+
+Extend this chain for Qwen3-Next's shared experts, hybrid attention, recurrent state and FP8 execution.
+
+Preserve the unresolved approximately 300 ms OLMoE content-dependent execution-time difference as a prior research question.
+
+Do not assume that its cause is known or that it transfers to Qwen3-Next.
+
+# Experimental principles
+
+Do not select a scaling signal in advance.
+
+Do not assume that expert imbalance, KV occupancy, padding, GPU utilization or collective duration is inherently the best signal.
+
+We want the physical observations to lead us toward a hypothesis.
+
+Distinguish correlation, physical explanation and predictive usefulness.
+
+Also distinguish a bottleneck indicator from an indicator that additional decode capacity will actually help.
+
+The eventual candidate signal must be observable before the intervention, without access to future routing or future output lengths.
+
+Our later validation will compare identical offered workloads with:
+
+- D2 kept unavailable.
+- D2 enabled by the frozen candidate decision rule.
+- Appropriate existing autoscaling signal baselines.
+
+Existing requests remain bound to their original decode group.
+
+# Required deliverables
+
+1. A physical definition of capacity limitation for our deployment.
+2. A justified method for inducing D1 capacity pressure.
+3. One initial controlled workload design.
+4. A detailed physical observation map from request arrival to completion.
+5. The exact observation points in Qwen3-Next and vLLM.
+6. A distinction between essential observations and optional diagnostics.
+7. A method for identifying the temporal order of physical events preceding performance degradation.
+8. Potential observability gaps and genuine qualification blockers.
+9. A concise explanation of how the collected evidence could support a scaling-signal hypothesis without predetermining that hypothesis.
+
+Do not implement code or launch GPU experiments yet.
+
+Do not calibrate thresholds or design the full autoscaling controller.
+
+Use actual source implementations rather than generic MoE descriptions.
+
+Challenge our assumptions where necessary.
+
+Respond in Turkish.

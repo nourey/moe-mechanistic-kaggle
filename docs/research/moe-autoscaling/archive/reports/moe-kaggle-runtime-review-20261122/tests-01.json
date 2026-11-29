@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "utc": "2026-11-21T21:17:46.558321+00:00",
+  "scope": "Local CPU tests only; no package installation or GPU/native vLLM execution."
+}

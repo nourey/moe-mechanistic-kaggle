@@ -1,0 +1,18 @@
+[
+  "TestStaticPodsBindResidentGroupsAndResources",
+  "TestStaticPodsRejectAmbiguousBindingsAtomically",
+  "TestStaticPodsUseExplicitMembershipInsteadOfInputOrder",
+  "TestStaticRankAddressMappingBeforeTraffic",
+  "TestStaticRankGatewayExactPortsAndIdentity",
+  "TestStaticRankGatewayDeterministicReplay",
+  "TestStaticRankGatewayStillRefusesHostedEligibility",
+  "TestWideEPStaticQwenSixResidentRankEngines",
+  "TestWideEPStaticQwenRankKVAndGroupCoupling",
+  "TestWideEPStaticQwenPDCompletionAndReplay",
+  "TestWideEPStaticQwenHostedStaticRouting",
+  "TestSyntheticPodExpansionAndIncarnationReplacement",
+  "TestSyntheticPodRejectsInvalidAndDuplicateAddresses",
+  "TestSyntheticPodDecisionCarriesSelectedRankIdentity",
+  "TestSyntheticPodRejectsMixedAndUnversionedIdentityChanges",
+  "TestSyntheticPodV1Contract"
+]

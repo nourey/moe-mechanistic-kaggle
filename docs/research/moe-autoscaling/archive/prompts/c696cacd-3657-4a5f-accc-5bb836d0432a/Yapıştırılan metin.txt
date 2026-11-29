@@ -1,0 +1,126 @@
+Investigate existing llm-d GPU CI infrastructure and historical Wide-EP benchmark runs to determine whether we can reuse project infrastructure for the first physical GPU qualification of autoscaling issue #1525.
+
+**Objective:** Find the shortest realistic path to running our proposed four-GPU P+D1 smoke experiment, followed by the six-GPU P+D1+D2 Q-FUNCTIONAL experiment.
+
+This is a read-only infrastructure investigation. Do not dispatch workflows, allocate GPUs, access private clusters, modify files, install dependencies, or change GitHub state.
+
+### 1. Investigate known historical runs
+
+Start with:
+
+- GKE Wide-EP successful run: https://github.com/llm-d/llm-d/actions/runs/40049129009
+- CKS successful run: https://github.com/llm-d/llm-d/actions/runs/39723475659
+- GKE Wide-EP failed run: https://github.com/llm-d/llm-d/actions/runs/41751386097
+
+For each run, determine:
+
+- Workflow name, file path, commit and execution date.
+- Actual accelerator type, GPU count and node topology, if observable.
+- Whether real GPUs or simulated accelerators were used.
+- Kubernetes environment and cluster provider.
+- How cluster credentials and GPU resources were obtained.
+- Which deployment, benchmark and teardown steps ran.
+- Whether the model actually loaded and inference completed.
+- What the run proves and what remains unknown.
+- Why any failed run failed, if logs support a diagnosis.
+
+Use actual GitHub Actions job logs and workflow sources where accessible. Do not infer GPU type, availability or capacity solely from a successful status.
+
+### 2. Discover reusable GPU workflows
+
+Inspect relevant current llm-d and llm-d-benchmark repositories and GitHub Actions workflows.
+
+Find:
+
+- Wide-EP GPU benchmark/nightly workflows.
+- GKE, CKS, OpenShift or other accelerator-backed environments.
+- Any manually dispatchable GPU benchmark infrastructure.
+- Existing workload profiles and deployment configurations.
+- GPU resource reservation and teardown mechanisms.
+- Relevant workflow inputs, permissions, concurrency and time limits.
+
+Identify whether the infrastructure currently supports custom experiment configurations or only predefined nightly workloads.
+
+### 3. Compare against our research topology
+
+Our first proposed physical experiment is:
+
+- Qwen3-30B-A3B BF16
+- vLLM 0.31-compatible research stack
+- P+D1
+- TP1/PP1/DP2/EP2 per group
+- Four compatible 80 GB-class GPUs
+- Real EP2 inference and NIXL KV transfer
+- Four P-rank → D-rank transfer paths
+
+The later full Q experiment adds resident D2, for six GPUs and eight P→D paths.
+
+Determine whether each existing infrastructure option can support these requirements.
+
+Pay particular attention to:
+
+- GPU SKU and memory
+- Same-node EP2 placement
+- Multi-node communication, NIC and fabric
+- GPU and host resource isolation
+- Custom CUDA/vLLM and router/sidecar images
+- Model storage and image registry access
+- Namespace and service permissions
+- Job duration and repeatability
+- Ability to retain six resident GPUs across paired runs
+
+An existing 32-GPU Wide-EP CI run is not automatically a usable four- or six-GPU research allocation. Explain the actual reuse constraints.
+
+### 4. Access, ownership and authorization
+
+Identify from public repository evidence:
+
+- Who maintains the GPU workflows.
+- Who can dispatch them.
+- Whether external contributors can request GPU runs.
+- Whether the workflow is restricted to maintainers or trusted branches.
+- Whether a maintainer can run a custom benchmark on our behalf.
+- Who appears responsible for infrastructure allocation and credentials.
+
+Separate confirmed permissions from inferred ownership.
+
+Do not assume that historical CI access grants us current cluster access.
+
+### 5. Recommend the fastest practical route
+
+Compare these alternatives:
+
+A. Reuse an existing llm-d GPU CI workflow with a custom benchmark specification.
+
+B. Ask an infrastructure maintainer for an isolated GPU namespace or temporary allocation.
+
+C. Use an external GPU provider if the project infrastructure cannot support the required experiment.
+
+For each option, assess:
+
+- Confirmed feasibility versus remaining uncertainty.
+- Required changes.
+- Technical limitations.
+- Permissions and approvals.
+- Expected GPU resource needs and cost information, without inventing prices.
+- What can be prepared locally before access is granted.
+
+### Final deliverable
+
+Answer in Turkish with:
+
+1. **Historical run evidence table** — actual GPU configurations, execution results and source links.
+2. **Infrastructure compatibility matrix** — which existing environments could support four-GPU smoke and six-GPU Q.
+3. **Access and ownership findings** — confirmed versus unknown.
+4. **Ranked recommendation** — fastest credible route.
+5. **Exact GitHub workflow/config paths** we could reuse.
+6. **Minimum questions for maintainers** before requesting a run.
+7. **Single next action** needed to move toward the first physical GPU experiment.
+
+Keep the output focused on actually obtaining and running the physical GPU qualification.
+
+Do not propose unrelated CPU work, new simulation features or an extensive new CI framework.
+
+Do not modify anything or initiate GPU usage.
+
+Important: G0 remains NOT_ACCEPTED. Infrastructure feasibility and user authorization are distinct from research approval, GPU allocation, spending authorization and actual execution permission.

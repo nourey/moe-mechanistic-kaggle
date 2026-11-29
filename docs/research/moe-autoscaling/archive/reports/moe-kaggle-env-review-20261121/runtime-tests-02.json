@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "cwd": "/Users/ayberk/dev/moe-mechanistic-kaggle",
+  "utc": "2026-11-21T20:55:25.209322+00:00",
+  "exit_code": 0,
+  "scope": "Local CPU tests; no pip installation, native vLLM or GPU experiment executed."
+}

@@ -1,0 +1,9 @@
+Local analysis notes (not GPU experiment failures):
+- Initial additional summary lookup searched for drain inside phase_reports; StopIteration.
+  Correct location is stage.drain_report / recovery_observations.drain. Corrected, included
+  in audit.py, all seven drain reports then reproduced successfully. audit.stderr is empty.
+- An exploratory diagnostic zipped unfiltered worker frames. Such frames may include
+  wrapper/dummy entries and are unsuitable for cross-rank joining. Final audit filters by
+  root_ordinal and validates the complete collective/layer stream and routing payload.
+- Matplotlib initially used a temporary font cache because default user cache was not
+  writable. Final plot script uses its own artifact-directory cache. No installation.

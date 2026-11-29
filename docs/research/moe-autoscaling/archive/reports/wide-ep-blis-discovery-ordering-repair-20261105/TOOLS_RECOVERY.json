@@ -1,0 +1,36 @@
+{
+  "verified_against_unchanged_go_sum": true,
+  "module": {
+    "Path": "golang.org/x/tools",
+    "Version": "v0.50.0",
+    "Info": "/private/tmp/wide-ep-discovery-ordering-repair-20261105/acquired/cache/download/golang.org/x/tools/@v/v0.50.0.info",
+    "GoMod": "/private/tmp/wide-ep-discovery-ordering-repair-20261105/acquired/cache/download/golang.org/x/tools/@v/v0.50.0.mod",
+    "Zip": "/private/tmp/wide-ep-discovery-ordering-repair-20261105/acquired/cache/download/golang.org/x/tools/@v/v0.50.0.zip",
+    "Dir": "/private/tmp/wide-ep-discovery-ordering-repair-20261105/acquired/golang.org/x/tools@v0.50.0",
+    "Sum": "h1:c2ifzfcuY7L90lZ2aKd8S4K2NpASF08SZx9ZuJkHmSU=",
+    "GoModSum": "h1:7ulVMw3831Mwi5EZD6RomGyffr4VFjuNYXf2BbCEAV0=",
+    "Origin": {
+      "VCS": "git",
+      "URL": "https://go.googlesource.com/tools",
+      "Hash": "265dd1a6ecf0ee85548c7a8d1787d25fc5675e06",
+      "Ref": "refs/tags/v0.50.0"
+    }
+  },
+  "artifacts": [
+    {
+      "source": "/private/tmp/wide-ep-discovery-ordering-repair-20261105/acquired/cache/download/golang.org/x/tools/@v/v0.50.0.info",
+      "destination": "/private/tmp/wide-ep-discovery-witness-20261105/modcache/cache/download/golang.org/x/tools/@v/v0.50.0.info",
+      "sha256": "674c0a5eb1a3f3ff688e67b2241283b68e7c2ca660aa37ad1ffc40a4ae6630de"
+    },
+    {
+      "source": "/private/tmp/wide-ep-discovery-ordering-repair-20261105/acquired/cache/download/golang.org/x/tools/@v/v0.50.0.mod",
+      "destination": "/private/tmp/wide-ep-discovery-witness-20261105/modcache/cache/download/golang.org/x/tools/@v/v0.50.0.mod",
+      "sha256": "3af7ad5226f7a05b4b340e29692c9262fdd4852337ce94ca4a9c8e5de32f1cb1"
+    },
+    {
+      "source": "/private/tmp/wide-ep-discovery-ordering-repair-20261105/acquired/cache/download/golang.org/x/tools/@v/v0.50.0.zip",
+      "destination": "/private/tmp/wide-ep-discovery-witness-20261105/modcache/cache/download/golang.org/x/tools/@v/v0.50.0.zip",
+      "sha256": "74da5c066c6e4e1a44eff7938cb180341a39c5136852c41660c070fd5b850a03"
+    }
+  ]
+}

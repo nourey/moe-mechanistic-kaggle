@@ -1,0 +1,1 @@
+PASS: 12-file patch reconstruction and hashes; preserved accepted work/locks; 68 selected normal/race passes + documented helper skip; all 16 new tests; retained broad failure/skips; causal port-loss negative; six-rank resource receipts; actual build linkage.

@@ -1,0 +1,40 @@
+{
+  "commit": "1d274fcc12057fe1c6b91803fba8cef04128460e",
+  "tag": "capacity-v0.11.0",
+  "changed_files": [
+    "CAPACITY_EXPERIMENT.md",
+    "README.md",
+    "capacity_analysis.py",
+    "capacity_contract.py",
+    "capacity_group.py",
+    "capacity_kaggle.py",
+    "capacity_protocol.json",
+    "capacity_run.py",
+    "capacity_worker.py",
+    "tests/test_capacity.py",
+    "tests/test_capacity_controller.py"
+  ],
+  "normal_tests": "144/144 PASS",
+  "clean_git_checkout_tests": "144/144 PASS",
+  "physical_GPU_execution": "NOT_EXECUTED",
+  "review": "Independent static review: five issues corrected; closure found no remaining actionable finding",
+  "failed_attempts": [
+    {
+      "kind": "CPU_TEST_FIXTURE",
+      "error": "KeyError: result['error']; test expected error in sealed summary",
+      "resolution": "Corrected assertion verifies BLOCKED, source guard reached, and no trial launched; no production weakening"
+    },
+    {
+      "kind": "SOURCE_TAR_TEST_CONTEXT",
+      "result": "139 PASS / 5 FAIL",
+      "cause": "git archive has no .git; five historical provenance tests require git rev-parse and git ls-files",
+      "resolution": "Preserved failed log; actual clean local Git clone passed all 144. Runtime requires clean Git checkout, not unpacked source tar."
+    },
+    {
+      "kind": "PUSH_NETWORK",
+      "error": "Initial restricted environment could not resolve github.com",
+      "resolution": "Authorized retry pushed main and annotated tag atomically"
+    }
+  ],
+  "untouched": "No canonical llm-d/Qwen/DeepEP/BLIS source, lock or model pin changes. No GPU run."
+}

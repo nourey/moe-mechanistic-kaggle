@@ -1,0 +1,69 @@
+{
+  "reviewed_utc": "2026-11-21T22:24:45.004938+00:00",
+  "original": "/Users/ayberk/Downloads/moe-comm-20261121T221312Z-3bde775e.zip",
+  "preserved": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/moe-kaggle-comm-pass-20261122/moe-comm-20261121T221312Z-3bde775e.zip",
+  "sha256": "af4c9552e33505fa4ba97b3d5f8e655b61cdfd3ca6dd781f283ea924ef930cce",
+  "crc": "PASS",
+  "internal_hashes_verified": 25,
+  "source_hashes_verified": 17,
+  "commit": "a93b944db9c2c9825079f0028e6294f5a9f229a3",
+  "C_assessment": "PASS for fixed-size native PyNccl GPU-buffer collectives",
+  "rank_results": [
+    {
+      "rank": 0,
+      "GPU_uuid": "5693fec2-3738-fadb-7bde-304f11b2424e",
+      "all_gather_values_checked": 8192,
+      "reduce_scatter_values_checked": 4096,
+      "remote_data_and_destination_ownership_exact": true,
+      "CUDA_event_counts": {
+        "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 1,
+        "ncclDevKernel_ReduceScatter_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 1
+      },
+      "CUDA_device_matches": true,
+      "NCCL_version": "2.29.7",
+      "NCCL_build_label": "2.29.7+cuda13.2",
+      "selected_channel_transport": [
+        "SHM/direct/direct"
+      ],
+      "local_init_payload_abort_pointer": "0x33738280",
+      "shared_comm_id": "0xa9d0326c371a8d2b",
+      "native_log_Abort_COMPLETE_observed": true,
+      "raw_runtime_abort_completion_flag": false
+    },
+    {
+      "rank": 1,
+      "GPU_uuid": "f1b66980-10e7-c069-1fdb-131023ad2344",
+      "all_gather_values_checked": 8192,
+      "reduce_scatter_values_checked": 4096,
+      "remote_data_and_destination_ownership_exact": true,
+      "CUDA_event_counts": {
+        "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 1,
+        "ncclDevKernel_ReduceScatter_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 1
+      },
+      "CUDA_device_matches": true,
+      "NCCL_version": "2.29.7",
+      "NCCL_build_label": "2.29.7+cuda13.2",
+      "selected_channel_transport": [
+        "SHM/direct/direct"
+      ],
+      "local_init_payload_abort_pointer": "0x155197b0",
+      "shared_comm_id": "0xa9d0326c371a8d2b",
+      "native_log_Abort_COMPLETE_observed": true,
+      "raw_runtime_abort_completion_flag": false
+    }
+  ],
+  "both_spawned_processes_joined": true,
+  "dependency_installation_attempted": false,
+  "warnings": [
+    "Nonfatal sitecustomize/wrapt startup messages retained.",
+    "NCCL reports SHM channel selection; GPU P2P/NVLink/RDMA is not claimed.",
+    "Runtime abort flag remains false in original evidence; offline native logs show Abort COMPLETE for each owned communicator. This is not serving or graceful-drain qualification."
+  ],
+  "not_tested": [
+    "AgRsAll2AllManager and ragged/idle tokens",
+    "Model loading",
+    "EP2 serving/scheduler/KV ownership",
+    "Performance calibration",
+    "Physical Q or production ENABLE_D2"
+  ]
+}

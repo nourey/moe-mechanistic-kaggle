@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/private/tmp/host-gate-recovery-20261104.xUzvU8/downloads/golang.org/toolchain@v0.0.1-go1.27.2.darwin-arm64/bin/go",
+    "test",
+    "-p",
+    "2",
+    "-count=1",
+    "-timeout=90s",
+    "-v",
+    "./pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility",
+    "-run",
+    "^TestRequestRejectsFiltersAfterGuard$"
+  ],
+  "cwd": "/Users/ayberk/dev/llm-d-router",
+  "environment": {
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOFLAGS": "-mod=readonly",
+    "GOENV": "off",
+    "CGO_ENABLED": "0",
+    "GOMAXPROCS": "4",
+    "GOMODCACHE": "/private/tmp/wide-ep-discovery-witness-20261105/modcache",
+    "GOCACHE": "/private/tmp/wide-ep-eligibility-kernel-20261106/buildcache"
+  },
+  "exit_code": 1,
+  "elapsed_seconds": 1.7662529945373535,
+  "elapsed_monotonic_seconds": 1.7663349590729922
+}

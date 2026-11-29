@@ -1,0 +1,143 @@
+# Establish Permanent Research Documentation and Git History
+
+Before proceeding with implementation or GPU experiments, preserve our entire research history, discussions, findings, design decisions and unresolved questions in the local research repository.
+
+I do not want to lose any of the knowledge we have accumulated throughout this investigation.
+
+## 1. Recover and preserve existing research context
+
+Review all available conversation history, previous research reports, local documentation, experiment artifacts, source reviews and design discussions.
+
+Include our work from the earlier OLMoE experiments through the latest Qwen3-Next research design.
+
+Preserve original reports wherever available. Do not replace detailed scientific findings with superficial summaries.
+
+If some conversation history is inaccessible, explicitly identify what is missing. Do not reconstruct unavailable conversations as if they were original records.
+
+## 2. Create a permanent research documentation structure
+
+Use the existing local research repository and its current documentation conventions.
+
+Create or extend a structure equivalent to:
+
+docs/research/moe-autoscaling/
+- README.md
+- RESEARCH_HISTORY.md
+- RESEARCH_OBJECTIVE.md
+- DECISION_LOG.md
+- PRIOR_EXPERIMENTAL_EVIDENCE.md
+- MODEL_SELECTION.md
+- DEPLOYMENT_CONFIGURATION.md
+- BOTTLENECK_GENERATION.md
+- PHYSICAL_OBSERVATION_MAP.md
+- MECHANISM_INTERACTIONS.md
+- EXPERIMENT_PROTOCOL.md
+- SIGNAL_DISCOVERY_AND_VALIDATION.md
+- SCALING_LATENCY_AND_INTEGRATION.md
+- OPEN_QUESTIONS.md
+- RESEARCH_PROGRESS.md
+- archive/
+
+Adapt this structure to existing files rather than duplicating documentation unnecessarily.
+
+The archive should retain available original research discussions, prompts, reports and superseded proposals.
+
+## 3. Preserve the complete research evolution
+
+Document at least the following:
+
+- Original motivation and llm-d issue #1525.
+- Earlier CPU-only scaling-mechanics findings.
+- Previous OLMoE experiments and their physical evidence.
+- The unresolved approximately 300 ms content-dependent execution difference.
+- The distinction between request ownership and actual distributed expert execution.
+- Why we initially considered BLIS.
+- Why physical H100 access allowed us to remove BLIS from the active research plan.
+- Why Qwen3-30B-A3B was initially selected.
+- Why we reconsidered that decision and selected Qwen3-Next-80B-A3B-Instruct-FP8.
+- Model, precision, memory and GPU topology comparisons.
+- Our six-H100 P+D1+D2 deployment.
+- Minimum-latency resident-D2 intervention and its scientific purpose.
+- The separation between signal discovery and actual scaling latency.
+- The eventual integration of both into a validated autoscaling strategy.
+- All discussions about natural execution mechanisms and avoiding artificial bottlenecks.
+- The revised A/B research design.
+- Controlled E0-A and heterogeneous E0-B workloads.
+- Physical observation requirements and mechanism interactions.
+- All known compatibility, instrumentation and physical qualification limitations.
+
+Do not omit earlier findings just because our current direction has changed.
+
+## 4. Preserve scientific distinctions
+
+Clearly distinguish:
+
+- Physically verified findings.
+- Static/source-level findings.
+- Unverified hypotheses.
+- Accepted research decisions.
+- Proposed configurations awaiting physical qualification.
+- Superseded decisions and the reasons they changed.
+- Unresolved scientific questions.
+- Engineering blockers.
+
+Do not mark a model, backend, optimization or deployment as physically verified merely because it is supported in source code.
+
+Retain exact source references, model revisions, runtime revisions, experiment commits and artifact references wherever available.
+
+## 5. Make the documentation operational
+
+The documentation must become an active part of our future workflow, not merely an archive.
+
+Update or create repository-level AGENTS.md instructions requiring future agents to:
+
+1. Read the research index, current objective, decision log, experimental evidence and open questions before performing research-related work.
+2. Consult the relevant detailed documents before modifying an experiment or its instrumentation.
+3. Preserve earlier evidence and scientific distinctions.
+4. Update the relevant Markdown files after each meaningful experiment, finding or research decision.
+5. Record why decisions change instead of silently rewriting research history.
+6. Keep the progress tracker synchronized with actual verified results.
+7. Link every important experimental result to its configuration, commit and evidence artifacts.
+8. Never silently remove an unresolved mechanism or research question from scope.
+
+Merge these instructions with existing AGENTS.md requirements without overwriting unrelated repository guidance.
+
+## 6. Commit and push
+
+Inspect the existing Git working tree and remote configuration first.
+
+Preserve unrelated local changes.
+
+Do not commit credentials, access tokens, private infrastructure details, large model weights or unnecessary binary artifacts.
+
+Add the research documentation to Git, create a dedicated documentation commit and push it to the appropriate existing remote branch.
+
+Verify that:
+
+- All intended Markdown documents are tracked.
+- The commit exists on the remote repository.
+- The remote branch contains the expected commit.
+- Existing experimental evidence and code have not been accidentally modified or removed.
+- No research documentation remains unintentionally untracked.
+
+Do not force-push.
+
+## Required final report
+
+Report:
+
+- Repository and branch.
+- Created and updated Markdown files.
+- Preserved original source materials.
+- Any unavailable conversation history.
+- Current research status.
+- Commit SHA.
+- Remote GitHub links.
+- Confirmation of successful push and remote verification.
+- Any remaining documentation gaps.
+
+Do not implement E0 or launch GPU jobs during this task.
+
+This task is specifically about preserving our accumulated scientific knowledge and establishing a durable, version-controlled research workflow.
+
+Respond in Turkish.

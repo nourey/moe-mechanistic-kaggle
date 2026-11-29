@@ -1,0 +1,9 @@
+{
+  "syntax": "PASS",
+  "metadata_totals": "PASS",
+  "tiny_scratch_probe": "PASS",
+  "existing_file_preserved": true,
+  "quota_claimed": false,
+  "model_downloaded": false,
+  "GPU_used": false
+}

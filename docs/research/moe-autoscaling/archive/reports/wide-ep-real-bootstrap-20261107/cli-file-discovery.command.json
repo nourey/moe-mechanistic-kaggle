@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/private/tmp/wide-ep-real-bootstrap-20261107/real-epp",
+    "--pool-name=wide-ep",
+    "--pool-namespace=research",
+    "--endpoint-target-ports=8000,8001",
+    "--config-file=/private/tmp/real-bootstrap-cli-p2os8ock/file-mode.yaml",
+    "--research-control-port=18080",
+    "--research-control-token-file=/private/tmp/real-bootstrap-cli-p2os8ock/token",
+    "--research-bootstrap-file=/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/wide-ep-real-bootstrap-20261107/BOOTSTRAP_EXAMPLE.json"
+  ],
+  "cwd": "/Users/ayberk/dev/inference-sim",
+  "environment": {},
+  "exit_code": 1,
+  "elapsed_seconds": 0.03121018409729004
+}

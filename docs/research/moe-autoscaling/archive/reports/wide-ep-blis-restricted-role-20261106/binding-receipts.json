@@ -1,0 +1,2510 @@
+[
+  {
+    "origin": {
+      "log": "final-regressions.stdout",
+      "line": 1774,
+      "test": "TestEligibilityDirectorBothOrdersAndComposition/decode-first/none"
+    },
+    "receipt": {
+      "P": {
+        "Request": {
+          "RequestID": "after",
+          "Snapshot": {
+            "Valid": true,
+            "AuthorityIncarnation": "request-test-authority",
+            "ProviderIdentity": "request-test-store",
+            "Scope": "cpu-discovery-metadata",
+            "Provenance": "group_eligibility_integration_test: synthetic Pod upserts; no live inference qualification",
+            "Generation": 4,
+            "Epoch": 1,
+            "D2Admitted": true,
+            "D2Effective": true,
+            "D2Reason": "COMMITTED",
+            "ExpectedDigest": "58c2be32c1fe523538ab4f3de1698388c81a825bac00c97c9467b380bb196ddd",
+            "EffectiveDigest": "aedac0aa7c094d9b0ad705a43969b038aed7d56dd1291c49e449697bc172cbf0",
+            "InferenceReadinessVerified": false,
+            "Members": [
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-0"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-1"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-0"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-1"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-0"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-1"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 1
+                }
+              }
+            ]
+          },
+          "SyntheticReadinessAccepted": true,
+          "ReadinessProvenance": "synthetic CPU rank readiness only",
+          "ReadinessReason": "synthetic-cpu-readiness"
+        },
+        "Role": "P",
+        "Members": [
+          {
+            "Group": "P",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "p-rank-0"
+              },
+              "Name": "p",
+              "Address": "ADDRESS_562ae54e8151",
+              "PodUID": "synthetic-p",
+              "NodeAddress": "",
+              "Port": "8000",
+              "MetricsHost": "ADDRESS_562ae54e8151:8000",
+              "Labels": {
+                "llm-d.ai/role": "prefill",
+                "model": "qwen-fixture",
+                "research.group": "p"
+              },
+              "RankIndex": 0
+            }
+          },
+          {
+            "Group": "P",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "p-rank-1"
+              },
+              "Name": "p",
+              "Address": "ADDRESS_562ae54e8151",
+              "PodUID": "synthetic-p",
+              "NodeAddress": "",
+              "Port": "8001",
+              "MetricsHost": "ADDRESS_562ae54e8151:8001",
+              "Labels": {
+                "llm-d.ai/role": "prefill",
+                "model": "qwen-fixture",
+                "research.group": "p"
+              },
+              "RankIndex": 1
+            }
+          }
+        ],
+        "ObservedDiscoveryGeneration": 4
+      },
+      "D": {
+        "Request": {
+          "RequestID": "after",
+          "Snapshot": {
+            "Valid": true,
+            "AuthorityIncarnation": "request-test-authority",
+            "ProviderIdentity": "request-test-store",
+            "Scope": "cpu-discovery-metadata",
+            "Provenance": "group_eligibility_integration_test: synthetic Pod upserts; no live inference qualification",
+            "Generation": 4,
+            "Epoch": 1,
+            "D2Admitted": true,
+            "D2Effective": true,
+            "D2Reason": "COMMITTED",
+            "ExpectedDigest": "58c2be32c1fe523538ab4f3de1698388c81a825bac00c97c9467b380bb196ddd",
+            "EffectiveDigest": "aedac0aa7c094d9b0ad705a43969b038aed7d56dd1291c49e449697bc172cbf0",
+            "InferenceReadinessVerified": false,
+            "Members": [
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-0"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-1"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-0"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-1"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-0"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-1"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 1
+                }
+              }
+            ]
+          },
+          "SyntheticReadinessAccepted": true,
+          "ReadinessProvenance": "synthetic CPU rank readiness only",
+          "ReadinessReason": "synthetic-cpu-readiness"
+        },
+        "Role": "D1",
+        "Members": [
+          {
+            "Group": "D1",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d1-rank-0"
+              },
+              "Name": "d1",
+              "Address": "ADDRESS_cbb122b02f23",
+              "PodUID": "synthetic-d1",
+              "NodeAddress": "",
+              "Port": "8000",
+              "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d1"
+              },
+              "RankIndex": 0
+            }
+          },
+          {
+            "Group": "D1",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d1-rank-1"
+              },
+              "Name": "d1",
+              "Address": "ADDRESS_cbb122b02f23",
+              "PodUID": "synthetic-d1",
+              "NodeAddress": "",
+              "Port": "8001",
+              "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d1"
+              },
+              "RankIndex": 1
+            }
+          },
+          {
+            "Group": "D2",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d2-rank-0"
+              },
+              "Name": "d2",
+              "Address": "ADDRESS_4e50f98a756e",
+              "PodUID": "synthetic-d2",
+              "NodeAddress": "",
+              "Port": "8000",
+              "MetricsHost": "ADDRESS_4e50f98a756e:8000",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d2"
+              },
+              "RankIndex": 0
+            }
+          },
+          {
+            "Group": "D2",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d2-rank-1"
+              },
+              "Name": "d2",
+              "Address": "ADDRESS_4e50f98a756e",
+              "PodUID": "synthetic-d2",
+              "NodeAddress": "",
+              "Port": "8001",
+              "MetricsHost": "ADDRESS_4e50f98a756e:8001",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d2"
+              },
+              "RankIndex": 1
+            }
+          }
+        ],
+        "ObservedDiscoveryGeneration": 4
+      },
+      "Endpoint": "ADDRESS_4e50f98a756e:8000"
+    }
+  },
+  {
+    "origin": {
+      "log": "final-regressions.stdout",
+      "line": 1776,
+      "test": "TestEligibilityDirectorBothOrdersAndComposition/decode-first/screener"
+    },
+    "receipt": {
+      "P": {
+        "Request": {
+          "RequestID": "after",
+          "Snapshot": {
+            "Valid": true,
+            "AuthorityIncarnation": "request-test-authority",
+            "ProviderIdentity": "request-test-store",
+            "Scope": "cpu-discovery-metadata",
+            "Provenance": "group_eligibility_integration_test: synthetic Pod upserts; no live inference qualification",
+            "Generation": 4,
+            "Epoch": 1,
+            "D2Admitted": true,
+            "D2Effective": true,
+            "D2Reason": "COMMITTED",
+            "ExpectedDigest": "58c2be32c1fe523538ab4f3de1698388c81a825bac00c97c9467b380bb196ddd",
+            "EffectiveDigest": "aedac0aa7c094d9b0ad705a43969b038aed7d56dd1291c49e449697bc172cbf0",
+            "InferenceReadinessVerified": false,
+            "Members": [
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-0"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-1"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-0"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-1"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-0"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-1"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 1
+                }
+              }
+            ]
+          },
+          "SyntheticReadinessAccepted": true,
+          "ReadinessProvenance": "synthetic CPU rank readiness only",
+          "ReadinessReason": "synthetic-cpu-readiness"
+        },
+        "Role": "P",
+        "Members": [
+          {
+            "Group": "P",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "p-rank-0"
+              },
+              "Name": "p",
+              "Address": "ADDRESS_562ae54e8151",
+              "PodUID": "synthetic-p",
+              "NodeAddress": "",
+              "Port": "8000",
+              "MetricsHost": "ADDRESS_562ae54e8151:8000",
+              "Labels": {
+                "llm-d.ai/role": "prefill",
+                "model": "qwen-fixture",
+                "research.group": "p"
+              },
+              "RankIndex": 0
+            }
+          },
+          {
+            "Group": "P",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "p-rank-1"
+              },
+              "Name": "p",
+              "Address": "ADDRESS_562ae54e8151",
+              "PodUID": "synthetic-p",
+              "NodeAddress": "",
+              "Port": "8001",
+              "MetricsHost": "ADDRESS_562ae54e8151:8001",
+              "Labels": {
+                "llm-d.ai/role": "prefill",
+                "model": "qwen-fixture",
+                "research.group": "p"
+              },
+              "RankIndex": 1
+            }
+          }
+        ],
+        "ObservedDiscoveryGeneration": 4
+      },
+      "D": {
+        "Request": {
+          "RequestID": "after",
+          "Snapshot": {
+            "Valid": true,
+            "AuthorityIncarnation": "request-test-authority",
+            "ProviderIdentity": "request-test-store",
+            "Scope": "cpu-discovery-metadata",
+            "Provenance": "group_eligibility_integration_test: synthetic Pod upserts; no live inference qualification",
+            "Generation": 4,
+            "Epoch": 1,
+            "D2Admitted": true,
+            "D2Effective": true,
+            "D2Reason": "COMMITTED",
+            "ExpectedDigest": "58c2be32c1fe523538ab4f3de1698388c81a825bac00c97c9467b380bb196ddd",
+            "EffectiveDigest": "aedac0aa7c094d9b0ad705a43969b038aed7d56dd1291c49e449697bc172cbf0",
+            "InferenceReadinessVerified": false,
+            "Members": [
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-0"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-1"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-0"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-1"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-0"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-1"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 1
+                }
+              }
+            ]
+          },
+          "SyntheticReadinessAccepted": true,
+          "ReadinessProvenance": "synthetic CPU rank readiness only",
+          "ReadinessReason": "synthetic-cpu-readiness"
+        },
+        "Role": "D1",
+        "Members": [
+          {
+            "Group": "D1",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d1-rank-0"
+              },
+              "Name": "d1",
+              "Address": "ADDRESS_cbb122b02f23",
+              "PodUID": "synthetic-d1",
+              "NodeAddress": "",
+              "Port": "8000",
+              "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d1"
+              },
+              "RankIndex": 0
+            }
+          },
+          {
+            "Group": "D1",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d1-rank-1"
+              },
+              "Name": "d1",
+              "Address": "ADDRESS_cbb122b02f23",
+              "PodUID": "synthetic-d1",
+              "NodeAddress": "",
+              "Port": "8001",
+              "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d1"
+              },
+              "RankIndex": 1
+            }
+          }
+        ],
+        "ObservedDiscoveryGeneration": 4
+      },
+      "Endpoint": "ADDRESS_cbb122b02f23:8000"
+    }
+  },
+  {
+    "origin": {
+      "log": "final-regressions.stdout",
+      "line": 1778,
+      "test": "TestEligibilityDirectorBothOrdersAndComposition/decode-first/filter"
+    },
+    "receipt": {
+      "P": {
+        "Request": {
+          "RequestID": "after",
+          "Snapshot": {
+            "Valid": true,
+            "AuthorityIncarnation": "request-test-authority",
+            "ProviderIdentity": "request-test-store",
+            "Scope": "cpu-discovery-metadata",
+            "Provenance": "group_eligibility_integration_test: synthetic Pod upserts; no live inference qualification",
+            "Generation": 4,
+            "Epoch": 1,
+            "D2Admitted": true,
+            "D2Effective": true,
+            "D2Reason": "COMMITTED",
+            "ExpectedDigest": "58c2be32c1fe523538ab4f3de1698388c81a825bac00c97c9467b380bb196ddd",
+            "EffectiveDigest": "aedac0aa7c094d9b0ad705a43969b038aed7d56dd1291c49e449697bc172cbf0",
+            "InferenceReadinessVerified": false,
+            "Members": [
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-0"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-1"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-0"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-1"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-0"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-1"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 1
+                }
+              }
+            ]
+          },
+          "SyntheticReadinessAccepted": true,
+          "ReadinessProvenance": "synthetic CPU rank readiness only",
+          "ReadinessReason": "synthetic-cpu-readiness"
+        },
+        "Role": "P",
+        "Members": [
+          {
+            "Group": "P",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "p-rank-0"
+              },
+              "Name": "p",
+              "Address": "ADDRESS_562ae54e8151",
+              "PodUID": "synthetic-p",
+              "NodeAddress": "",
+              "Port": "8000",
+              "MetricsHost": "ADDRESS_562ae54e8151:8000",
+              "Labels": {
+                "llm-d.ai/role": "prefill",
+                "model": "qwen-fixture",
+                "research.group": "p"
+              },
+              "RankIndex": 0
+            }
+          },
+          {
+            "Group": "P",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "p-rank-1"
+              },
+              "Name": "p",
+              "Address": "ADDRESS_562ae54e8151",
+              "PodUID": "synthetic-p",
+              "NodeAddress": "",
+              "Port": "8001",
+              "MetricsHost": "ADDRESS_562ae54e8151:8001",
+              "Labels": {
+                "llm-d.ai/role": "prefill",
+                "model": "qwen-fixture",
+                "research.group": "p"
+              },
+              "RankIndex": 1
+            }
+          }
+        ],
+        "ObservedDiscoveryGeneration": 4
+      },
+      "D": {
+        "Request": {
+          "RequestID": "after",
+          "Snapshot": {
+            "Valid": true,
+            "AuthorityIncarnation": "request-test-authority",
+            "ProviderIdentity": "request-test-store",
+            "Scope": "cpu-discovery-metadata",
+            "Provenance": "group_eligibility_integration_test: synthetic Pod upserts; no live inference qualification",
+            "Generation": 4,
+            "Epoch": 1,
+            "D2Admitted": true,
+            "D2Effective": true,
+            "D2Reason": "COMMITTED",
+            "ExpectedDigest": "58c2be32c1fe523538ab4f3de1698388c81a825bac00c97c9467b380bb196ddd",
+            "EffectiveDigest": "aedac0aa7c094d9b0ad705a43969b038aed7d56dd1291c49e449697bc172cbf0",
+            "InferenceReadinessVerified": false,
+            "Members": [
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-0"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-1"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-0"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-1"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-0"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-1"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 1
+                }
+              }
+            ]
+          },
+          "SyntheticReadinessAccepted": true,
+          "ReadinessProvenance": "synthetic CPU rank readiness only",
+          "ReadinessReason": "synthetic-cpu-readiness"
+        },
+        "Role": "D1",
+        "Members": [
+          {
+            "Group": "D1",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d1-rank-0"
+              },
+              "Name": "d1",
+              "Address": "ADDRESS_cbb122b02f23",
+              "PodUID": "synthetic-d1",
+              "NodeAddress": "",
+              "Port": "8000",
+              "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d1"
+              },
+              "RankIndex": 0
+            }
+          },
+          {
+            "Group": "D1",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d1-rank-1"
+              },
+              "Name": "d1",
+              "Address": "ADDRESS_cbb122b02f23",
+              "PodUID": "synthetic-d1",
+              "NodeAddress": "",
+              "Port": "8001",
+              "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d1"
+              },
+              "RankIndex": 1
+            }
+          }
+        ],
+        "ObservedDiscoveryGeneration": 4
+      },
+      "Endpoint": "ADDRESS_cbb122b02f23:8000"
+    }
+  },
+  {
+    "origin": {
+      "log": "final-regressions.stdout",
+      "line": 1780,
+      "test": "TestEligibilityDirectorBothOrdersAndComposition/prefill-first/none"
+    },
+    "receipt": {
+      "P": {
+        "Request": {
+          "RequestID": "after",
+          "Snapshot": {
+            "Valid": true,
+            "AuthorityIncarnation": "request-test-authority",
+            "ProviderIdentity": "request-test-store",
+            "Scope": "cpu-discovery-metadata",
+            "Provenance": "group_eligibility_integration_test: synthetic Pod upserts; no live inference qualification",
+            "Generation": 4,
+            "Epoch": 1,
+            "D2Admitted": true,
+            "D2Effective": true,
+            "D2Reason": "COMMITTED",
+            "ExpectedDigest": "58c2be32c1fe523538ab4f3de1698388c81a825bac00c97c9467b380bb196ddd",
+            "EffectiveDigest": "aedac0aa7c094d9b0ad705a43969b038aed7d56dd1291c49e449697bc172cbf0",
+            "InferenceReadinessVerified": false,
+            "Members": [
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-0"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-1"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-0"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-1"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-0"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-1"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 1
+                }
+              }
+            ]
+          },
+          "SyntheticReadinessAccepted": true,
+          "ReadinessProvenance": "synthetic CPU rank readiness only",
+          "ReadinessReason": "synthetic-cpu-readiness"
+        },
+        "Role": "P",
+        "Members": [
+          {
+            "Group": "P",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "p-rank-0"
+              },
+              "Name": "p",
+              "Address": "ADDRESS_562ae54e8151",
+              "PodUID": "synthetic-p",
+              "NodeAddress": "",
+              "Port": "8000",
+              "MetricsHost": "ADDRESS_562ae54e8151:8000",
+              "Labels": {
+                "llm-d.ai/role": "prefill",
+                "model": "qwen-fixture",
+                "research.group": "p"
+              },
+              "RankIndex": 0
+            }
+          },
+          {
+            "Group": "P",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "p-rank-1"
+              },
+              "Name": "p",
+              "Address": "ADDRESS_562ae54e8151",
+              "PodUID": "synthetic-p",
+              "NodeAddress": "",
+              "Port": "8001",
+              "MetricsHost": "ADDRESS_562ae54e8151:8001",
+              "Labels": {
+                "llm-d.ai/role": "prefill",
+                "model": "qwen-fixture",
+                "research.group": "p"
+              },
+              "RankIndex": 1
+            }
+          }
+        ],
+        "ObservedDiscoveryGeneration": 4
+      },
+      "D": {
+        "Request": {
+          "RequestID": "after",
+          "Snapshot": {
+            "Valid": true,
+            "AuthorityIncarnation": "request-test-authority",
+            "ProviderIdentity": "request-test-store",
+            "Scope": "cpu-discovery-metadata",
+            "Provenance": "group_eligibility_integration_test: synthetic Pod upserts; no live inference qualification",
+            "Generation": 4,
+            "Epoch": 1,
+            "D2Admitted": true,
+            "D2Effective": true,
+            "D2Reason": "COMMITTED",
+            "ExpectedDigest": "58c2be32c1fe523538ab4f3de1698388c81a825bac00c97c9467b380bb196ddd",
+            "EffectiveDigest": "aedac0aa7c094d9b0ad705a43969b038aed7d56dd1291c49e449697bc172cbf0",
+            "InferenceReadinessVerified": false,
+            "Members": [
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-0"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-1"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-0"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-1"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-0"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-1"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 1
+                }
+              }
+            ]
+          },
+          "SyntheticReadinessAccepted": true,
+          "ReadinessProvenance": "synthetic CPU rank readiness only",
+          "ReadinessReason": "synthetic-cpu-readiness"
+        },
+        "Role": "D1",
+        "Members": [
+          {
+            "Group": "D1",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d1-rank-0"
+              },
+              "Name": "d1",
+              "Address": "ADDRESS_cbb122b02f23",
+              "PodUID": "synthetic-d1",
+              "NodeAddress": "",
+              "Port": "8000",
+              "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d1"
+              },
+              "RankIndex": 0
+            }
+          },
+          {
+            "Group": "D1",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d1-rank-1"
+              },
+              "Name": "d1",
+              "Address": "ADDRESS_cbb122b02f23",
+              "PodUID": "synthetic-d1",
+              "NodeAddress": "",
+              "Port": "8001",
+              "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d1"
+              },
+              "RankIndex": 1
+            }
+          },
+          {
+            "Group": "D2",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d2-rank-0"
+              },
+              "Name": "d2",
+              "Address": "ADDRESS_4e50f98a756e",
+              "PodUID": "synthetic-d2",
+              "NodeAddress": "",
+              "Port": "8000",
+              "MetricsHost": "ADDRESS_4e50f98a756e:8000",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d2"
+              },
+              "RankIndex": 0
+            }
+          },
+          {
+            "Group": "D2",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d2-rank-1"
+              },
+              "Name": "d2",
+              "Address": "ADDRESS_4e50f98a756e",
+              "PodUID": "synthetic-d2",
+              "NodeAddress": "",
+              "Port": "8001",
+              "MetricsHost": "ADDRESS_4e50f98a756e:8001",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d2"
+              },
+              "RankIndex": 1
+            }
+          }
+        ],
+        "ObservedDiscoveryGeneration": 4
+      },
+      "Endpoint": "ADDRESS_4e50f98a756e:8000"
+    }
+  },
+  {
+    "origin": {
+      "log": "final-regressions.stdout",
+      "line": 1782,
+      "test": "TestEligibilityDirectorBothOrdersAndComposition/prefill-first/screener"
+    },
+    "receipt": {
+      "P": {
+        "Request": {
+          "RequestID": "after",
+          "Snapshot": {
+            "Valid": true,
+            "AuthorityIncarnation": "request-test-authority",
+            "ProviderIdentity": "request-test-store",
+            "Scope": "cpu-discovery-metadata",
+            "Provenance": "group_eligibility_integration_test: synthetic Pod upserts; no live inference qualification",
+            "Generation": 4,
+            "Epoch": 1,
+            "D2Admitted": true,
+            "D2Effective": true,
+            "D2Reason": "COMMITTED",
+            "ExpectedDigest": "58c2be32c1fe523538ab4f3de1698388c81a825bac00c97c9467b380bb196ddd",
+            "EffectiveDigest": "aedac0aa7c094d9b0ad705a43969b038aed7d56dd1291c49e449697bc172cbf0",
+            "InferenceReadinessVerified": false,
+            "Members": [
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-0"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-1"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-0"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-1"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-0"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-1"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 1
+                }
+              }
+            ]
+          },
+          "SyntheticReadinessAccepted": true,
+          "ReadinessProvenance": "synthetic CPU rank readiness only",
+          "ReadinessReason": "synthetic-cpu-readiness"
+        },
+        "Role": "P",
+        "Members": [
+          {
+            "Group": "P",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "p-rank-0"
+              },
+              "Name": "p",
+              "Address": "ADDRESS_562ae54e8151",
+              "PodUID": "synthetic-p",
+              "NodeAddress": "",
+              "Port": "8000",
+              "MetricsHost": "ADDRESS_562ae54e8151:8000",
+              "Labels": {
+                "llm-d.ai/role": "prefill",
+                "model": "qwen-fixture",
+                "research.group": "p"
+              },
+              "RankIndex": 0
+            }
+          },
+          {
+            "Group": "P",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "p-rank-1"
+              },
+              "Name": "p",
+              "Address": "ADDRESS_562ae54e8151",
+              "PodUID": "synthetic-p",
+              "NodeAddress": "",
+              "Port": "8001",
+              "MetricsHost": "ADDRESS_562ae54e8151:8001",
+              "Labels": {
+                "llm-d.ai/role": "prefill",
+                "model": "qwen-fixture",
+                "research.group": "p"
+              },
+              "RankIndex": 1
+            }
+          }
+        ],
+        "ObservedDiscoveryGeneration": 4
+      },
+      "D": {
+        "Request": {
+          "RequestID": "after",
+          "Snapshot": {
+            "Valid": true,
+            "AuthorityIncarnation": "request-test-authority",
+            "ProviderIdentity": "request-test-store",
+            "Scope": "cpu-discovery-metadata",
+            "Provenance": "group_eligibility_integration_test: synthetic Pod upserts; no live inference qualification",
+            "Generation": 4,
+            "Epoch": 1,
+            "D2Admitted": true,
+            "D2Effective": true,
+            "D2Reason": "COMMITTED",
+            "ExpectedDigest": "58c2be32c1fe523538ab4f3de1698388c81a825bac00c97c9467b380bb196ddd",
+            "EffectiveDigest": "aedac0aa7c094d9b0ad705a43969b038aed7d56dd1291c49e449697bc172cbf0",
+            "InferenceReadinessVerified": false,
+            "Members": [
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-0"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-1"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-0"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-1"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-0"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-1"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 1
+                }
+              }
+            ]
+          },
+          "SyntheticReadinessAccepted": true,
+          "ReadinessProvenance": "synthetic CPU rank readiness only",
+          "ReadinessReason": "synthetic-cpu-readiness"
+        },
+        "Role": "D1",
+        "Members": [
+          {
+            "Group": "D1",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d1-rank-0"
+              },
+              "Name": "d1",
+              "Address": "ADDRESS_cbb122b02f23",
+              "PodUID": "synthetic-d1",
+              "NodeAddress": "",
+              "Port": "8000",
+              "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d1"
+              },
+              "RankIndex": 0
+            }
+          },
+          {
+            "Group": "D1",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d1-rank-1"
+              },
+              "Name": "d1",
+              "Address": "ADDRESS_cbb122b02f23",
+              "PodUID": "synthetic-d1",
+              "NodeAddress": "",
+              "Port": "8001",
+              "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d1"
+              },
+              "RankIndex": 1
+            }
+          }
+        ],
+        "ObservedDiscoveryGeneration": 4
+      },
+      "Endpoint": "ADDRESS_cbb122b02f23:8000"
+    }
+  },
+  {
+    "origin": {
+      "log": "final-regressions.stdout",
+      "line": 1784,
+      "test": "TestEligibilityDirectorBothOrdersAndComposition/prefill-first/filter"
+    },
+    "receipt": {
+      "P": {
+        "Request": {
+          "RequestID": "after",
+          "Snapshot": {
+            "Valid": true,
+            "AuthorityIncarnation": "request-test-authority",
+            "ProviderIdentity": "request-test-store",
+            "Scope": "cpu-discovery-metadata",
+            "Provenance": "group_eligibility_integration_test: synthetic Pod upserts; no live inference qualification",
+            "Generation": 4,
+            "Epoch": 1,
+            "D2Admitted": true,
+            "D2Effective": true,
+            "D2Reason": "COMMITTED",
+            "ExpectedDigest": "58c2be32c1fe523538ab4f3de1698388c81a825bac00c97c9467b380bb196ddd",
+            "EffectiveDigest": "aedac0aa7c094d9b0ad705a43969b038aed7d56dd1291c49e449697bc172cbf0",
+            "InferenceReadinessVerified": false,
+            "Members": [
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-0"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-1"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-0"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-1"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-0"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-1"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 1
+                }
+              }
+            ]
+          },
+          "SyntheticReadinessAccepted": true,
+          "ReadinessProvenance": "synthetic CPU rank readiness only",
+          "ReadinessReason": "synthetic-cpu-readiness"
+        },
+        "Role": "P",
+        "Members": [
+          {
+            "Group": "P",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "p-rank-0"
+              },
+              "Name": "p",
+              "Address": "ADDRESS_562ae54e8151",
+              "PodUID": "synthetic-p",
+              "NodeAddress": "",
+              "Port": "8000",
+              "MetricsHost": "ADDRESS_562ae54e8151:8000",
+              "Labels": {
+                "llm-d.ai/role": "prefill",
+                "model": "qwen-fixture",
+                "research.group": "p"
+              },
+              "RankIndex": 0
+            }
+          },
+          {
+            "Group": "P",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "p-rank-1"
+              },
+              "Name": "p",
+              "Address": "ADDRESS_562ae54e8151",
+              "PodUID": "synthetic-p",
+              "NodeAddress": "",
+              "Port": "8001",
+              "MetricsHost": "ADDRESS_562ae54e8151:8001",
+              "Labels": {
+                "llm-d.ai/role": "prefill",
+                "model": "qwen-fixture",
+                "research.group": "p"
+              },
+              "RankIndex": 1
+            }
+          }
+        ],
+        "ObservedDiscoveryGeneration": 4
+      },
+      "D": {
+        "Request": {
+          "RequestID": "after",
+          "Snapshot": {
+            "Valid": true,
+            "AuthorityIncarnation": "request-test-authority",
+            "ProviderIdentity": "request-test-store",
+            "Scope": "cpu-discovery-metadata",
+            "Provenance": "group_eligibility_integration_test: synthetic Pod upserts; no live inference qualification",
+            "Generation": 4,
+            "Epoch": 1,
+            "D2Admitted": true,
+            "D2Effective": true,
+            "D2Reason": "COMMITTED",
+            "ExpectedDigest": "58c2be32c1fe523538ab4f3de1698388c81a825bac00c97c9467b380bb196ddd",
+            "EffectiveDigest": "aedac0aa7c094d9b0ad705a43969b038aed7d56dd1291c49e449697bc172cbf0",
+            "InferenceReadinessVerified": false,
+            "Members": [
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-0"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "P",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "p-rank-1"
+                  },
+                  "Name": "p",
+                  "Address": "ADDRESS_562ae54e8151",
+                  "PodUID": "synthetic-p",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_562ae54e8151:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "prefill",
+                    "model": "qwen-fixture",
+                    "research.group": "p"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-0"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D1",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d1-rank-1"
+                  },
+                  "Name": "d1",
+                  "Address": "ADDRESS_cbb122b02f23",
+                  "PodUID": "synthetic-d1",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d1"
+                  },
+                  "RankIndex": 1
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-0"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8000",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8000",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 0
+                }
+              },
+              {
+                "Group": "D2",
+                "Metadata": {
+                  "ID": {
+                    "Namespace": "research",
+                    "Name": "d2-rank-1"
+                  },
+                  "Name": "d2",
+                  "Address": "ADDRESS_4e50f98a756e",
+                  "PodUID": "synthetic-d2",
+                  "NodeAddress": "",
+                  "Port": "8001",
+                  "MetricsHost": "ADDRESS_4e50f98a756e:8001",
+                  "Labels": {
+                    "llm-d.ai/role": "decode",
+                    "model": "qwen-fixture",
+                    "research.group": "d2"
+                  },
+                  "RankIndex": 1
+                }
+              }
+            ]
+          },
+          "SyntheticReadinessAccepted": true,
+          "ReadinessProvenance": "synthetic CPU rank readiness only",
+          "ReadinessReason": "synthetic-cpu-readiness"
+        },
+        "Role": "D1",
+        "Members": [
+          {
+            "Group": "D1",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d1-rank-0"
+              },
+              "Name": "d1",
+              "Address": "ADDRESS_cbb122b02f23",
+              "PodUID": "synthetic-d1",
+              "NodeAddress": "",
+              "Port": "8000",
+              "MetricsHost": "ADDRESS_cbb122b02f23:8000",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d1"
+              },
+              "RankIndex": 0
+            }
+          },
+          {
+            "Group": "D1",
+            "Metadata": {
+              "ID": {
+                "Namespace": "research",
+                "Name": "d1-rank-1"
+              },
+              "Name": "d1",
+              "Address": "ADDRESS_cbb122b02f23",
+              "PodUID": "synthetic-d1",
+              "NodeAddress": "",
+              "Port": "8001",
+              "MetricsHost": "ADDRESS_cbb122b02f23:8001",
+              "Labels": {
+                "llm-d.ai/role": "decode",
+                "model": "qwen-fixture",
+                "research.group": "d1"
+              },
+              "RankIndex": 1
+            }
+          }
+        ],
+        "ObservedDiscoveryGeneration": 4
+      },
+      "Endpoint": "ADDRESS_cbb122b02f23:8000"
+    }
+  }
+]

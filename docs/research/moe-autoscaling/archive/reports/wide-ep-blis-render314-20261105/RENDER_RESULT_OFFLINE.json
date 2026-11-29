@@ -1,0 +1,15 @@
+{
+  "has_errors": false,
+  "global": [],
+  "stacks": {
+    "wide-ep-blis": {
+      "render_errors": [],
+      "yaml_errors": [],
+      "missing_fields": [],
+      "validation_warnings": []
+    }
+  },
+  "rendered_paths": [
+    "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/wide-ep-blis-render314-20261105/plans-offline/wide-ep-blis"
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "template_schema_version": 2,
+  "protocol_id": "wide-ep-fd001-prereg-v0.2.0",
+  "status": "TEMPLATE_NOT_FROZEN",
+  "no_execution_or_approval_implied": true,
+  "partition_ownership_unit": "entire corpus/generator/source lineage and trace family, including revisions and adjacent segments",
+  "partitions": [
+    {
+      "partition_id": "QF",
+      "seed_base": 1000000000,
+      "allowed_use": "functional_only",
+      "access_state": "UNMATERIALIZED",
+      "family_ids": [
+        "QF-00"
+      ],
+      "family_registry": [],
+      "sealed_manifest_sha256": null,
+      "proposed_family_index_map": {
+        "QF-00": 0
+      }
+    },
+    {
+      "partition_id": "C",
+      "seed_base": 2000000000,
+      "allowed_use": "fit",
+      "access_state": "UNMATERIALIZED",
+      "family_ids": [
+        "C-SEARCH",
+        "C-D",
+        "C-P",
+        "C-K",
+        "C-MECH",
+        "C-REF",
+        "C-CTRL"
+      ],
+      "family_registry": [],
+      "sealed_manifest_sha256": null,
+      "proposed_family_index_map": {
+        "C-SEARCH": 0,
+        "C-D": 1,
+        "C-P": 2,
+        "C-K": 3,
+        "C-MECH": 4,
+        "C-REF": 5,
+        "C-CTRL": 6
+      }
+    },
+    {
+      "partition_id": "S",
+      "seed_base": 3000000000,
+      "allowed_use": "static_score",
+      "access_state": "UNMATERIALIZED",
+      "family_ids": [
+        "S-D",
+        "S-P",
+        "S-K"
+      ],
+      "family_registry": [],
+      "sealed_manifest_sha256": null,
+      "proposed_family_index_map": {
+        "S-D": 0,
+        "S-P": 1,
+        "S-K": 2
+      }
+    },
+    {
+      "partition_id": "I",
+      "seed_base": 4000000000,
+      "allowed_use": "intervention_score",
+      "access_state": "UNMATERIALIZED",
+      "family_ids": [
+        "I-D",
+        "I-P",
+        "I-B",
+        "I-K",
+        "I-X-reserve"
+      ],
+      "family_registry": [],
+      "sealed_manifest_sha256": null,
+      "proposed_family_index_map": {
+        "I-D": 0,
+        "I-P": 1,
+        "I-B": 2,
+        "I-K": 3,
+        "I-X-reserve": 4
+      }
+    },
+    {
+      "partition_id": "PT",
+      "seed_base": 5000000000,
+      "allowed_use": "future_policy_tune",
+      "access_state": "UNMATERIALIZED",
+      "family_ids": [],
+      "family_registry": [],
+      "sealed_manifest_sha256": null,
+      "proposed_family_index_map": {}
+    },
+    {
+      "partition_id": "PF",
+      "seed_base": 6000000000,
+      "allowed_use": "future_final_policy_evaluation",
+      "access_state": "UNMATERIALIZED",
+      "family_ids": [],
+      "family_registry": [],
+      "sealed_manifest_sha256": null,
+      "proposed_family_index_map": {}
+    }
+  ],
+  "seed_contract": {
+    "formula": "partition_base + family_index*1000000 + cell_index*10000 + replicate_index*100 + stream_index",
+    "family_range_inclusive": [
+      0,
+      99
+    ],
+    "cell_range_inclusive": [
+      0,
+      99
+    ],
+    "replicate_range_inclusive": [
+      1,
+      64
+    ],
+    "stream_range_inclusive": [
+      0,
+      9
+    ],
+    "stream_names": {
+      "0": "arrivals",
+      "1": "prompts",
+      "2": "cache-preparation",
+      "3": "sampling",
+      "4": "run-order"
+    },
+    "prng_algorithm_and_library_version": null,
+    "generator_source_digest": null,
+    "materialized_assignments": [],
+    "duplicate_seed_check_result": null
+  },
+  "family_entry_fields": [
+    "family_id",
+    "partition_id",
+    "family_index",
+    "lineage_root_id",
+    "source_and_derived_lineages",
+    "generator_version_digest",
+    "prompt_corpus_digest",
+    "token_corpus_and_tokenizer_digest",
+    "cell_index",
+    "shape_and_stop_recipe",
+    "arrival_intensity_and_fixed_N",
+    "cache_prep_recipe_digest",
+    "replicate_ids",
+    "concrete_seeds",
+    "allowed_use",
+    "exposure_log_uri",
+    "seal_hash",
+    "request_SLO_class_and_deadline_contract",
+    "prospective_delivery_cutoff_and_tolerances",
+    "independent_block_and_replacement_sequence",
+    "planned_GPU_allocation_and_followup"
+  ],
+  "post_calibration_evaluation_lock": {
+    "approved_reference_estimator_and_stability_slack_rules": null,
+    "C_only_input_manifest_hash": null,
+    "g_ref_by_cell_and_precision": null,
+    "rates_shapes_windows_N_n_by_cell": null,
+    "core_cells": [
+      "I-D",
+      "I-P"
+    ],
+    "expanded_cells": [
+      "I-B",
+      "I-K"
+    ],
+    "I_X_trigger_rule": null,
+    "fixed_claim_registry_and_budgets": null,
+    "materialized_S_I_hashes": null,
+    "sealed_at_before_S_I_outcomes": null,
+    "fixed_arrivals_rule": "N fixed across arms/replicates; round target_rate*H to mix denominator; lambda=N/H",
+    "proposed_H_rule": "max(300,ceil(200/min_eval_target_rate)) seconds before S/I outcomes",
+    "C_only_variance_mapping_floors_inflation_and_required_n": null,
+    "resource_worksheet_and_allocation_reservation_hash": null,
+    "all_request_deadline_and_followup_rules": null,
+    "workload_delivery_validity_and_replacement_rules": null,
+    "reference_estimator_frozen_before_interventions": null
+  },
+  "forbidden_uses": [
+    "Q data in any performance fit/score/budget/workload selection",
+    "two-eligible-D capacity outcomes in C",
+    "C-CTRL inference or loaded-latency overclaim",
+    "same lineage/revisions/adjacent windows in different partitions",
+    "post-outcome cell/rate/seed/n/budget replacement",
+    "failed holdout relabeled fresh validation",
+    "Q timing/throughput for performance variance, usefulness or fidelity-budget selection; allocation-cost accounting remains allowed",
+    "unsubmitted request subset as inference capacity score",
+    "invalid or unresolved delivery pair passed as confirmatory",
+    "administrative censoring imputed as known failure",
+    "resource-driven truncation of SLO-possible work"
+  ],
+  "supersedes_unaccepted_template_version": 1
+}

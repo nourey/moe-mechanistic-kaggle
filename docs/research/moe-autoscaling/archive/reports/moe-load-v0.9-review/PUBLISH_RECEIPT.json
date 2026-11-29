@@ -1,0 +1,21 @@
+{
+  "commit": "433c7316829118cac726bf7998e64a89ba08d2b7",
+  "tag": "load-v0.9.0",
+  "remote_main_verified": "433c7316829118cac726bf7998e64a89ba08d2b7",
+  "remote_tag_verified": "433c7316829118cac726bf7998e64a89ba08d2b7",
+  "files": [
+    "load_analysis.py",
+    "load_experiment.py",
+    "load_protocol.json",
+    "load_run.py",
+    "observation_contract.py",
+    "observation_scheduler.py",
+    "observation_worker.py",
+    "tests/test_load.py"
+  ],
+  "working_tree": "CLEAN",
+  "CPU_tests": "107 PASS",
+  "GPU": "NOT_RUN",
+  "native_source_guards": 23,
+  "patch_sha256": "b2f00b006e189633e510427a5545ae70f8e9cd5a229089637a5e1782d9023985"
+}

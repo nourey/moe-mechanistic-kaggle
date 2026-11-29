@@ -1,0 +1,10 @@
+{
+  "entries": 373,
+  "accepted_graph_unchanged": true,
+  "workspace_and_module_locks_unchanged": true,
+  "router_head": "3ee50d490cd99a5c7c1046b2171f4602e4c133b2",
+  "router_branch": "codex/wide-ep-d2-eligibility",
+  "real_binary_sha256": "4121fbbe4a67d87f14148a58738b9945067b3dde0f1f0cafaea5682f76ee6c48",
+  "actual_router_module_directory": "/Users/ayberk/dev/llm-d-router",
+  "toolchain": "go1.27.2 darwin/arm64"
+}

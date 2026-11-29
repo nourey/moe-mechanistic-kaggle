@@ -1,0 +1,97 @@
+{
+  "status": "PASS_BOUNDED_COLLECTION_WITH_TIMING_LIMITS",
+  "archive_sha256": "a4d40a67bf31b01a2c5de699bdfcdad4f8ccc7c49ec9e2da89f12c13448a2771",
+  "archive_files": 158,
+  "content_hashes_matched": 157,
+  "preparation_hashes_matched": 29,
+  "source_commit": "aaea832329e81a057769ed19298b2e06714e70ea",
+  "source_hashes_matched": 17,
+  "native_hashes_matched": 18,
+  "freeze_sha256": "38984fde3b849946e2c61f936fa6c50e8d3733f2c4c13e9ed517f77800a04c87",
+  "freeze_identical_to_part_A": true,
+  "main_matrix_records": 18,
+  "warmups": 3,
+  "all_requests_owner": 0,
+  "all_request_KV_released": true,
+  "KV_blocks_per_request": 2,
+  "KV_free_baseline": 2236,
+  "diagnostic_FP16_values_recomputed": 458752,
+  "diagnostic_FP16_mismatches": 0,
+  "qualified_timed_rank_reports_including_warmup": 14,
+  "main_component_intervals": 576,
+  "observed_routing_stable_within_family_across_modes": true,
+  "terminal_tokens_stable_within_family_across_modes": true,
+  "control_routing": "UNOBSERVED",
+  "logical_payload_constant": true,
+  "physical_wire_bytes": "NOT_OBSERVED",
+  "aggregate": {
+    "identifiers": {
+      "rank_assignments": [
+        2045,
+        2051
+      ],
+      "mean_active_global_experts": 31.75,
+      "host_median_ms": {
+        "control": 598.854963,
+        "timed": 599.223345,
+        "diagnostic": 600.855625
+      },
+      "terminal_token_ids": [
+        6150
+      ],
+      "per_rank": {
+        "0": {
+          "mean_active_local_experts": 16.4375,
+          "expert_median_ms": 550.5455360412598,
+          "combine_median_ms": 30.575903668999672
+        },
+        "1": {
+          "mean_active_local_experts": 15.3125,
+          "expert_median_ms": 513.7706241607666,
+          "combine_median_ms": 67.27884824201465
+        }
+      }
+    },
+    "narrative": {
+      "rank_assignments": [
+        2171,
+        1925
+      ],
+      "mean_active_global_experts": 50.375,
+      "host_median_ms": {
+        "control": 899.943498,
+        "timed": 900.082977,
+        "diagnostic": 900.478156
+      },
+      "terminal_token_ids": [
+        949
+      ],
+      "per_rank": {
+        "0": {
+          "mean_active_local_experts": 24.8125,
+          "expert_median_ms": 827.8438415527344,
+          "combine_median_ms": 53.72163217514753
+        },
+        "1": {
+          "mean_active_local_experts": 25.5625,
+          "expert_median_ms": 853.9895401000977,
+          "combine_median_ms": 27.22563225030899
+        }
+      }
+    }
+  },
+  "heldout_expert_TV": 0.620361328125,
+  "heldout_rank_TV": 0.09765625,
+  "exploratory_interval_per_active_expert": {
+    "n": 192,
+    "minimum": 2.0765032334761186,
+    "median": 2.0896576786041257,
+    "maximum": 2.1365218529334435,
+    "units": "ms per observed active local expert, per layer",
+    "status": "POST_HOC_DESCRIPTIVE_ONLY",
+    "limits": "Not a calibrated cost, causal test or held-out validation of this derived relationship"
+  },
+  "sitecustomize_wrapt_errors": 7,
+  "interpretation": "A retained within-fixture timing contrast, not established routing causality or a prospective model",
+  "GPU_execution_by_auditor": false
+}

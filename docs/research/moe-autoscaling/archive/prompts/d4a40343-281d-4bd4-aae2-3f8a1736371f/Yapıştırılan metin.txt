@@ -1,0 +1,150 @@
+# MoE Mechanistic Research — GitHub + Kaggle Experimental Workflow
+
+We are ready to begin the first physical experiment using OLMoE-1B-7B on Kaggle T4 ×2.
+
+We will use a Git repository as our development and experiment delivery mechanism.
+
+**You will develop and update the experiment locally. I will execute your code manually in Kaggle and return the results.**
+
+You do not need direct access to Kaggle.
+
+## 1. Establish the Git workflow
+
+Inspect the existing local repositories and available Git remotes.
+
+Prepare a clean, dedicated experimental workspace for our Kaggle MoE experiments.
+
+You may reuse a suitable existing repository or create a dedicated repository if access permits, but do not disturb the existing llm-d research baseline.
+
+The repository must contain:
+
+- Executable Kaggle experiment code.
+- A Kaggle-compatible notebook or minimal runner.
+- Dependency and configuration definitions.
+- Environment diagnostic scripts.
+- Instructions for obtaining and returning experimental evidence.
+- Clear separation between qualification and physical measurement.
+
+Commit and push the prepared experiment.
+
+Give me the actual Git repository URL, branch or commit, and the exact Kaggle commands required to clone and run it.
+
+Do not invent repository URLs or claim a push succeeded without verification.
+
+## 2. Kaggle environment information
+
+You do not know the exact current Kaggle runtime configuration.
+
+Whenever you need information about Kaggle, ask me.
+
+For every question:
+
+1. Explain what you need to know.
+2. Explain why it matters.
+3. Provide the exact Kaggle command or notebook cell I should execute.
+4. Tell me which output I should send back.
+
+Prepare a small environment diagnostic script that collects the minimum essential information, including:
+
+- GPU model, count, compute capability and VRAM.
+- CUDA driver/runtime availability.
+- Python, PyTorch, vLLM and Triton versions.
+- NCCL availability and relevant communication capabilities.
+- Relevant package compatibility.
+- Available disk space and model-cache configuration.
+
+Do not require me to manually investigate dependencies or interpret technical outputs.
+
+Do not assume that previously observed Kaggle versions are still current.
+
+## 3. First technical qualification
+
+The initial goal is to determine whether we can execute a genuine FP16 MoE model with DP2/EP2 using both T4 GPUs.
+
+Use OLMoE-1B-7B and investigate a compatible `allgather_reducescatter` expert-parallel backend.
+
+Perform qualification incrementally:
+
+A. Environment and dependency check.
+
+B. Genuine FP16 MoE kernel execution.
+
+C. Two-GPU communication verification.
+
+D. Model loading and memory verification.
+
+E. Actual DP2/EP2 serving verification.
+
+Verify expert sharding, independent DP-rank scheduling/KV ownership and real cross-rank expert communication.
+
+Two visible GPUs or TP2 alone do not establish successful EP2 execution.
+
+If any step fails, stop at the relevant boundary, preserve the evidence and suggest the smallest appropriate correction.
+
+Avoid extensive dependency rebuilding without discussing the reason with me.
+
+## 4. First mechanistic experiment
+
+Once qualification succeeds, prepare a small workload experiment using:
+
+- Low offered load.
+- Increasing offered load.
+- Reduced offered load and recovery.
+- Balanced and asymmetric DP-rank request ownership.
+
+Our research concerns the physical state transitions of a MoE serving system.
+
+Record available information about:
+
+- Request/scheduler state.
+- KV ownership and allocation.
+- Batch composition and progress.
+- Expert routing and expert workload where observable.
+- Cross-rank execution and communication.
+- Execution timing and request completion.
+
+Use the existing Stage 1 state-transition contract and measurement definitions as the scientific reference.
+
+Do not reduce evaluation to throughput or latency alone.
+
+Do not claim that overload recovery is equivalent to adding D2.
+
+Do not calibrate BLIS during the initial qualification.
+
+## 5. Evidence and iteration
+
+Each Kaggle run should produce a compact evidence package containing:
+
+- Exact Git commit and runtime configuration.
+- Workload definition.
+- Diagnostic results.
+- Raw measurements and logs.
+- PASS/FAIL/UNKNOWN for each qualification step.
+- Relevant errors and missing observability.
+
+Give me simple instructions to retrieve the package from Kaggle.
+
+I will return the evidence to you.
+
+Then you will interpret it, identify the next useful experiment or correction, update the repository and push the next version.
+
+Keep this process iterative. Do not build the entire experiment infrastructure before the first GPU result.
+
+## 6. Your immediate task
+
+Start with the **Git repository setup and Kaggle environment diagnostic stage**.
+
+Prepare and push the minimum runnable files.
+
+Do not assume the GPU experiment has already succeeded.
+
+Do not proceed into full model-serving experiments before reviewing the actual environment results.
+
+When ready, respond in Turkish with:
+
+1. Git repository URL and branch/commit.
+2. Exact commands to run in Kaggle.
+3. What results I should send you.
+4. Any additional environment questions and how I can obtain the answers.
+
+Our priority is to obtain real physical evidence quickly while preserving scientific correctness.

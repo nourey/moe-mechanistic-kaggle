@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/nourey/moe-mechanistic-kaggle",
+  "commit": "f9c26266581955d4c87d47bfac9d02dd73ac9816",
+  "tag": "runtime-v0.2.1",
+  "remote_refs_verified": {
+    "refs/heads/main": "f9c26266581955d4c87d47bfac9d02dd73ac9816",
+    "refs/tags/runtime-v0.2.0^{}": "64a09a6b92753ef91a657efe233328da914a7819",
+    "refs/tags/runtime-v0.2.1^{}": "f9c26266581955d4c87d47bfac9d02dd73ac9816"
+  },
+  "worktree_clean": true,
+  "changed_files": [
+    "Kaggle_Isolated_Runtime.ipynb",
+    "README.md",
+    "prepare_runtime.py",
+    "tests/test_prepare_runtime.py"
+  ],
+  "changed_source_sha256": {
+    "Kaggle_Isolated_Runtime.ipynb": "0b6f92834b3cefe816b91fc0f8e1cdbaec35c2938999ac3f567fc3ea1d4323ac",
+    "README.md": "99a9b10aaa92b2fb937ea0a8cbcb6417a70d9e3cc34953f27cad34142de50ce0",
+    "prepare_runtime.py": "09c963d36a1a71ef43eb38540d48413ddcc0d6b2c1eafda683dade8bc9e4b13b",
+    "tests/test_prepare_runtime.py": "611dd49cbb6aabd711e6d2db0242ec4c4efcf2d9d8746baf22293819b301666b"
+  },
+  "local_CPU_tests_passed": 25,
+  "actual_corrected_Kaggle_native_import": "NOT_EXECUTED",
+  "new_dependency_installations_executed": "NONE",
+  "next_action": "Run the no-install resume cell in the same Kaggle session; return its new evidence ZIP."
+}

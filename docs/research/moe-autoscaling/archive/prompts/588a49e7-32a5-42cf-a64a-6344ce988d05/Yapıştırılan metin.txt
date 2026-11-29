@@ -1,0 +1,943 @@
+# llm-d #1525 — Research Continuity, Knowledge Preservation, and Experimental Evidence Handoff
+
+## CRITICAL TASK: Preserve the complete research context before further implementation
+
+We have reached an important transition in our llm-d Wide-EP MoE autoscaling research.
+
+Over multiple discussions and Codex research rounds, we developed a progressively refined understanding of:
+
+- Wide-EP MoE serving architecture and execution.
+- DP-rank scheduling and KV ownership.
+- Expert routing and expert-parallel computation.
+- DeepEP communication and synchronization.
+- Physical bottlenecks and their causal interactions.
+- How to distinguish bottleneck causes from symptoms.
+- How admitting a second decode group can change system behavior.
+- The potential role and limitations of BLIS.
+- The scientific evidence required to support our claims.
+- GPU qualification, physical characterization, calibration, validation and intervention.
+- The first P+D1 GPU Measurement Contract v0.1.
+- The remaining instrumentation and measurement gaps.
+
+**I do not want any of this reasoning, technical context, experimental design or decision history to be lost.**
+
+This is not merely a request to summarize the latest conversation.
+
+Your responsibility is to preserve the intellectual and technical continuity of the entire research effort.
+
+A future Codex session, contributor or maintainer should be able to read the canonical research documents and understand:
+
+1. What we are trying to achieve.
+2. Why the problem matters.
+3. How our understanding evolved.
+4. What we know from source code.
+5. What remains hypothetical.
+6. Which causal relationships matter.
+7. Why specific measurements are necessary.
+8. What our experiments are designed to establish.
+9. What each experiment cannot establish.
+10. What remains to be done and why.
+
+Do not proceed to implementation until this preservation and consistency task has been completed and reviewed.
+
+---
+
+# 1. Research objective and scientific motivation
+
+Our overarching question is:
+
+**Can we understand and eventually predict when admitting new decode requests to another complete Wide-EP MoE decode group improves SLO-compliant goodput?**
+
+However, this question must not be simplified into finding a correlation between pressure metrics and scaling benefit.
+
+Our research has evolved toward a physical, mechanism-driven problem definition:
+
+> Wide-EP MoE decode serving capacity is shaped by interacting rank-local scheduling and KV constraints, attention and batching costs, expert execution, communication, synchronization and P/D transfer dependencies. We want to understand which dependencies constrain useful progress, how they interact, and under what conditions adding another complete decode group can relieve those constraints and improve SLO-compliant goodput.
+
+This definition is important because:
+
+- A pressure metric is not necessarily a bottleneck.
+- A bottleneck is not necessarily the initiating cause.
+- An initiating cause is not necessarily what D2 must relieve.
+- Relieving a constraint does not necessarily improve SLO-goodput.
+- Similar aggregate observations can arise from different physical mechanisms.
+- Different physical mechanisms can respond differently to the same intervention.
+
+The eventual BLIS-based predictive approach must be justified by the physical dependencies it represents, not by the complexity of the simulator.
+
+**BLIS is a candidate scientific instrument, not an assumption or the definition of the problem.**
+
+A simpler model may prove sufficient. That is an acceptable research outcome.
+
+---
+
+# 2. First audit all existing research records
+
+Before creating or modifying documents, inspect the existing research directory:
+
+`/Users/ayberk/dev/llm-d/docs/research/wide-ep-blis/`
+
+Pay particular attention to:
+
+- `PREREGISTRATION.md`
+- `ROADMAP.md`
+- `EVIDENCE.md`
+- `PD1_4GPU_SMOKE.md`
+- Existing experiment contracts.
+- Existing provenance and evidence records.
+- Relevant artifact directories.
+- Previous design and decision notes.
+- Any existing research handoff documents.
+
+Also inspect the relevant repositories:
+
+- `/Users/ayberk/dev/llm-d`
+- `/Users/ayberk/dev/llm-d-benchmark`
+- `/Users/ayberk/dev/vllm`
+- `/Users/ayberk/dev/blis-vllm`
+- `/Users/ayberk/dev/inference-sim`
+- `/Users/ayberk/dev/llm-d-router`
+
+Read the latest available Codex research reports, including:
+
+- Initial causal mechanism investigation.
+- Causal bottleneck identification and potential operating patterns.
+- Causal discrimination research.
+- Measurement feasibility and evidence analysis.
+- P+D1 GPU Measurement Contract v0.1.
+
+If these reports are only present in conversation history rather than repository files, distinguish that source from version-controlled records.
+
+If a source is unavailable, explicitly record that limitation. Do not reconstruct unverified technical details from memory.
+
+Inspect repository state and existing uncommitted changes before editing anything.
+
+**Never overwrite historical evidence, previously accepted research decisions or existing experimental artifacts merely to make the current narrative cleaner.**
+
+---
+
+# 3. Preserve MoE-specific architectural knowledge
+
+This is one of the most important requirements.
+
+We must retain the physical distinction between DP request ownership and expert-parallel computation.
+
+Our intended configuration uses Qwen3-30B-A3B with DP2/EP2 execution.
+
+In the pinned vLLM implementation:
+
+- Each DP EngineCore has local scheduling responsibilities.
+- Request ownership and KV state are rank-local.
+- The MoE expert world extends across participating ranks.
+- Experts are placed across the EP group.
+- Tokens may require computation on a GPU other than the request-owning rank.
+- An apparently idle local DP rank may still perform expert computation for peer-owned requests.
+- Group progression depends on shared execution and communication relationships.
+
+Therefore, **two DP ranks must not be modeled as two completely independent decode servers**.
+
+Preserve and verify the distinctions among:
+
+### DP/request imbalance
+
+Unequal request ownership, context lengths, active decode work, scheduler states or KV pressure.
+
+### Expert-routing imbalance
+
+Unequal distribution of routed tokens across experts and physical placements.
+
+### Expert execution imbalance
+
+Unequal computational work or kernel execution time across experts and ranks.
+
+### Critical-path imbalance
+
+Unequal execution and synchronization dependencies that actually delay useful group progression.
+
+These quantities are related but not equivalent.
+
+In particular:
+
+**Expert token skew is not automatically a performance bottleneck.**
+
+A hot expert matters to serving capacity when its execution or resulting dependencies contribute to a relevant critical path.
+
+Also preserve:
+
+- DeepEP HT dispatch/combine behavior.
+- Collective communication and arrival dependencies.
+- The possibility of synchronization waiting caused by delayed peer computation.
+- The difference between transport time and collective waiting.
+- Dummy rank participation.
+- Conditional graph padding and its actual activation requirements.
+- Batch-size and context-dependent execution costs.
+- The effects of expert placement and routing.
+- The potential implications of EPLB and whether enabling measurement-related functionality changes execution behavior.
+
+Our current four-GPU smoke candidate uses `cudagraph_mode=NONE` and has DBO disabled.
+
+Do not attribute performance behavior in this particular configuration to graph-driven DP padding without evidence that the relevant code path is active.
+
+Preserve this distinction between implementation-supported mechanisms and mechanisms actually enabled by the experiment.
+
+For every architectural claim, identify its source and whether it is source-verified or hypothetical.
+
+---
+
+# 4. Preserve the complete causal reasoning
+
+The following distinctions must remain explicit in the research documents.
+
+## 4.1 Initiating cause
+
+The workload or system condition that initiates a change in behavior.
+
+For example, a change in context distribution or expert execution cost.
+
+## 4.2 Currently binding constraint
+
+The actual resource or dependency preventing useful progress at a particular moment.
+
+For example, a failed KV allocation or delayed required GPU completion.
+
+## 4.3 D2-relievable dependency
+
+A constraint whose effects may change when new requests can be admitted to another resident EP2 decode group.
+
+These three concepts must not be collapsed.
+
+Also preserve the distinction between:
+
+1. A request being blocked by a specific scheduler decision.
+2. An operation contributing to physical execution time.
+3. A mechanism constraining effective serving capacity.
+4. A change to that mechanism producing a measurable service or SLO benefit.
+
+One evidence level does not automatically establish the next.
+
+## 4.4 KV-related causal ambiguity
+
+Preserve the following competing possibilities:
+
+- KV allocation pressure directly prevents admission.
+- Slow execution extends request lifetime and may produce secondary KV pressure.
+- A workload change simultaneously increases execution cost and KV demand.
+- Several constraints become binding together.
+
+Do not assume that slower execution always increases KV occupancy.
+
+Longer residency and slower KV growth may oppose each other. Net occupancy depends on admission, token production, context distribution, reservations and releases.
+
+High KV usage alone does not establish a KV bottleneck.
+
+An allocation rejection may identify a local binding constraint without explaining system-wide capacity loss.
+
+## 4.5 Scheduler-related ambiguity
+
+Preserve distinctions among:
+
+- Waiting request.
+- Deferred request.
+- Running request.
+- Eligible request.
+- Request actually considered by the scheduler.
+- Attempted KV allocation.
+- Successful or failed allocation.
+- Positive token grant.
+- Worker submission.
+- Actual GPU execution.
+- Generated token.
+- Delivered token.
+
+These are different states or events.
+
+For example, `running` membership does not imply positive work in a particular iteration.
+
+`capacity` waiting metrics must not be interpreted as proof of KV allocation failure.
+
+## 4.6 Execution-related ambiguity
+
+Preserve the relationships among:
+
+- Batch composition.
+- Context length.
+- Attention work.
+- Expert routing and computation.
+- Dispatch/combine.
+- Synchronization.
+- GPU execution time.
+- Decode service rate.
+- TPOT and terminal outcomes.
+
+Do not assume that a long GPU operation necessarily lies on the critical path.
+
+Do not sum individual operation times as if all execution were sequential.
+
+Do not use CPU-side `iteration elapsed` as a substitute for GPU kernel execution time without verifying its actual measurement semantics.
+
+## 4.7 Remote KV lifecycle
+
+Preserve the distinct transitions:
+
+Prefill completion → source KV hold → destination allocation/reservation → handshake/READ → worker completion → scheduler consumption → first positive decode grant.
+
+Source notification and KV release must also be handled explicitly.
+
+Transfer completion does not automatically imply scheduler readiness.
+
+A log indicating entry into a release path does not necessarily prove that all relevant blocks have already been released.
+
+## 4.8 Coupled constraints and feedback
+
+Preserve relationships such as:
+
+- Execution delays affecting request lifetime and KV residency.
+- KV availability affecting scheduler grants and batch shape.
+- Batch shape affecting expert execution efficiency.
+- Routing distribution affecting rank work and synchronization.
+- Transfer delays affecting readiness, KV reservations and upstream ownership.
+- Shared resources coupling prefill, transfer and decode behavior.
+
+Some relationships may be conditional, nonlinear or bidirectional.
+
+Do not force every degradation to have a single root cause.
+
+---
+
+# 5. Preserve our position on scenario-based reasoning
+
+We previously considered whether recurring bottleneck patterns might eventually be grouped into scenario families.
+
+**This was an intuition, not an established framework.**
+
+The research must not be organized around predefined bottleneck classes.
+
+Do not impose an allocation-first/execution-first/common-cause taxonomy as an accepted physical classification.
+
+These are competing causal explanations, not mandatory categories.
+
+If evidence eventually reveals recurring conditions with common physical dependencies and similar intervention responses, a scenario-oriented abstraction may be useful.
+
+But this must emerge from evidence.
+
+If it provides no explanatory advantage, it should be abandoned.
+
+The main lens remains:
+
+**Physical mechanism → observable evidence → competing explanation → causal discrimination → possible intervention effect.**
+
+---
+
+# 6. Preserve the D2 intervention semantics
+
+The intended controlled intervention is not simply starting an additional process.
+
+Both conditions contain the same resident resources:
+
+**E0:** P + D1 + D2 resident, with D2 ineligible for new decode bindings.
+
+**E1:** Same resident resources, with D2 eligible for new decode bindings.
+
+The relevant change is new request eligibility and subsequent actual binding/dispatch.
+
+Existing D1 requests and their KV allocations are not migrated to D2.
+
+The causal chain of interest is:
+
+D2 eligibility → actual binding distribution → scheduler/KV/batch/expert/transfer changes → service behavior → latency → SLO-goodput.
+
+Preserve the distinction between:
+
+- Command or authority receipt.
+- Effective routing configuration.
+- Candidate selection.
+- Actual request binding.
+- Successful dispatch.
+- Physical D2 execution.
+- Terminal SLO outcome.
+
+An eligibility receipt does not prove D2 received work.
+
+A routing selection receipt does not prove execution succeeded.
+
+D2 can provide new scheduler, KV and expert execution capacity, but it does not necessarily eliminate D1's existing expert skew or shared network constraints.
+
+D2 may also change batch amortization or shared-resource contention.
+
+Do not assume linear scaling.
+
+**This resident-D2 intervention measures the benefit of admitting work to available capacity. It does not by itself validate cold-start scaling, scale-down, GPU cost savings or full KEDA/HPA/DSRS/LWS closed-loop behavior.**
+
+Those are later research questions.
+
+---
+
+# 7. Preserve the experimental roadmap and evidence boundaries
+
+The staged research program must remain understandable.
+
+## Q — Functional qualification
+
+Target:
+
+Four physical GPU topology:
+
+- P: DP2/EP2, two GPUs.
+- D1: DP2/EP2, two GPUs.
+
+Qwen3-30B-A3B BF16.
+
+Verify:
+
+- Actual EP2 execution.
+- Real DeepEP HT kernels.
+- Correct P/D separation.
+- Valid rank bindings.
+- NIXL READ and transfer integrity.
+- All relevant P→D rank-pair paths.
+- Correct terminal outcomes.
+
+Q establishes functional correctness, not model calibration or capacity improvement.
+
+Current status: offline preparation exists; target four-GPU physical qualification has not yet been completed.
+
+## M — Physical characterization
+
+Study real P+D1 serving behavior.
+
+Obtain:
+
+- Request-level outcomes.
+- Correct identity correlation.
+- Bounded scheduler and KV decision evidence.
+- Real disaggregated request-linked GPU execution traces.
+- All-rank EP execution evidence.
+- Transfer/readiness boundaries.
+- Unprofiled serving measurements.
+
+Separate diagnostic profiling from performance runs.
+
+M should establish which physical measurements can support or reject specific mechanism claims.
+
+Do not claim that a descriptive execution trace alone proves a causal capacity limitation.
+
+## C — BLIS calibration
+
+Use independent physical measurements to estimate the simulator's relevant physical parameters.
+
+Preserve:
+
+- Actual scheduler/KV capacities and configuration.
+- Batch/context execution characteristics.
+- Expert distribution and cost assumptions.
+- DP/EP progression.
+- Communication costs.
+- NIXL ownership/transfer timing.
+
+Do not freely fit physically fixed configuration values merely to improve aggregate queue agreement.
+
+Do not use future intervention outcomes to fit a supposedly D1-calibrated simulator.
+
+## S — Independent validation
+
+Freeze the calibrated model and evaluate it using independent workload lineage.
+
+Calibration and validation data must not overlap.
+
+Evaluate mechanism behavior and performance outcomes, not merely one aggregate queue or latency metric.
+
+Keep simple rank-aware, service-rate and work-rate approaches as strong alternatives.
+
+## Signal discovery
+
+Only after physical model credibility is established should we investigate whether additional state information improves prediction of useful D2 admission.
+
+Do not introduce oracle future output lengths or retrospective profiling results as if they were available before a decision.
+
+Online-signal cost and observation windows are later design questions, not the primary criteria for understanding physical mechanisms.
+
+## I — D2 intervention
+
+Six GPU topology:
+
+- P EP2.
+- D1 EP2.
+- D2 EP2.
+
+Compare resident E0/E1 under controlled, matched workload and topology conditions.
+
+The intervention outcome includes:
+
+ΔG(H) = G(E1,H) − G(E0,H)
+
+where H is a defined evaluation horizon.
+
+Preserve that short- and long-horizon effects may differ because existing D1 bindings are not moved.
+
+Establish the total E0/E1 effect separately from attribution to particular mediating mechanisms.
+
+## Later closed-loop policy validation
+
+KEDA/HPA/DSRS/LWS actuation, warm/cold scale behavior, drain and safe scale-down are separate downstream requirements.
+
+Increasing and decreasing staircase load, fresh test standups, SLO-knee capacity and repeated independent validation remain important.
+
+Do not present them as already validated.
+
+---
+
+# 8. Preserve the latest P+D1 Measurement Contract v0.1
+
+The latest contract is a review draft, not an approved GPU execution release.
+
+Its scope and acceptance boundaries must be preserved.
+
+Important requirements:
+
+### Client ledger
+
+Every planned offer and attempt must be accounted for.
+
+Preserve:
+
+- Run and workload identity.
+- Offer/attempt identity.
+- Planned and actual arrival/submission times.
+- Streaming content receipt information.
+- Terminal/error/timeout/cancellation status.
+- Output length and count semantics.
+- TTFT, TPOT and E2E measurement basis.
+- Joint SLO validity.
+- Missing or unknown outcomes.
+
+A streaming chunk is not necessarily one token.
+
+Client delivery TPOT is not the same as GPU token-generation timing.
+
+Do not invent timestamps for tokens merged into a chunk.
+
+Single-token TPOT must not silently become zero.
+
+SLO definitions, deadlines, treatment of missing outcomes, observation horizon and goodput denominator require explicit preregistered semantics.
+
+Do not retrospectively discard unsuccessful offers or alter SLO criteria after seeing scored outcomes.
+
+### P/D identity correlation
+
+Preserve the relationship between:
+
+Client attempt → sidecar/frontend → P child → remote descriptor → D child/core/rank → receive completion → positive decode grant → outcome.
+
+Different ID namespaces must not be assumed equal.
+
+Record run, attempt, endpoint, rank, process/incarnation and restart boundaries.
+
+Do not assume timestamps from different processes and GPUs share a clock.
+
+Use explicit causal ordering, validated event links or calibrated alignment where appropriate.
+
+### Bounded scheduler/KV evidence
+
+Capture only the information required to establish whether relevant work was:
+
+- Evaluated.
+- Skipped.
+- Deferred.
+- Blocked by allocation.
+- Limited by scheduling budget.
+- Granted positive work.
+- Submitted for execution.
+
+The intent is targeted diagnostic evidence, not unbounded logging.
+
+### Real P/D GPU profiling
+
+The current smoke obtains separate direct-rank profiler probes before the disaggregated request-pair checks.
+
+Those traces must not be interpreted as profiling the actual NIXL-backed disaggregated requests.
+
+For M, profiling must be linked to the relevant real P/D work and the participating EP ranks.
+
+Preserve the progression:
+
+Expert token-count difference → kernel work difference → execution-time difference → critical-path contribution.
+
+If a link is unverified, do not claim the next stage.
+
+### NIXL evidence
+
+Separate payload transfer, worker completion, scheduler readiness, grant and source ownership release.
+
+Aggregate NIXL histograms alone cannot establish a complete per-request timeline.
+
+### Diagnostic/performance separation
+
+Profiling may alter performance.
+
+Diagnostic traces and unprofiled serving-performance results must not be pooled as interchangeable measurements.
+
+### Explicit results
+
+Preserve distinctions among:
+
+- PASS.
+- FAIL.
+- BLOCKED.
+- NOT_OBSERVED.
+- INCONCLUSIVE.
+- UNSUPPORTED.
+- UNKNOWN, where applicable to request outcomes.
+
+Do not silently convert missing evidence to success.
+
+### SLO and saturation knee
+
+Numerical SLO limits and knee criteria must be established before scored measurements.
+
+A descriptive throughput curve is not automatically an SLO capacity curve.
+
+An unbracketed knee cannot be claimed to have been measured.
+
+Queue stability and SLO attainment are different criteria.
+
+---
+
+# 9. Preserve the current BLIS-specific research findings
+
+Do not reduce BLIS to a generic queue simulator.
+
+The existing implementation appears to represent several relevant mechanisms:
+
+- Rank-local scheduling.
+- KV state and ownership.
+- Positive token grant versus running request distinction.
+- DP-group execution and progression.
+- Batch/context dependent costs.
+- Approximate expert-routing imbalance.
+- Approximate DeepEP costs.
+- P/D hold, transfer, reservation and landing behavior.
+- Optional shared-resource modeling.
+
+However, implementation coverage does not establish calibration or physical accuracy.
+
+Preserve known limitations:
+
+- Expert-routing distributions can be supplied externally rather than generated from actual Qwen gating.
+- An observed expert distribution used for explanatory replay is not necessarily a valid prospective input.
+- Effective latency costs may collapse physically different mechanisms.
+- Real stream and collective critical paths may be simplified.
+- Physical EP/NIXL resource contention may be incompletely represented.
+- Some real notification, scheduler and ownership transitions may not correspond exactly to simulated event timing.
+- Similar E0 measurements can be explained by different parameter combinations with different E1 implications.
+
+Keep these four claims separate:
+
+**Mechanism representation → physical calibration → independent prediction → decision usefulness.**
+
+Success at one level does not prove the next.
+
+Compare against appropriate simple models.
+
+Maintain the scientific rule:
+
+**If the simpler model achieves equivalent decision performance, prefer the simpler model.**
+
+---
+
+# 10. Preserve negative results, caveats and abandoned assumptions
+
+This is essential.
+
+Do not record only our currently preferred explanation.
+
+Create a clear record of assumptions we rejected, narrowed or left unresolved.
+
+Examples include:
+
+- High KV occupancy automatically means KV bottleneck — rejected.
+- Slower decode necessarily increases KV occupancy — rejected.
+- Expert token imbalance automatically implies critical-path imbalance — rejected.
+- A long collective operation automatically implies a network bandwidth bottleneck — rejected.
+- An idle DP request queue means an idle GPU — incompatible with the target EP architecture.
+- Graph padding necessarily explains DP imbalance in the current smoke — unsupported.
+- D2 eliminates existing D1 expert skew — rejected.
+- D2 reduces queue, therefore goodput improves — invalid implication.
+- A successful Q smoke validates physical capacity — rejected.
+- BLIS matching E0 aggregates proves correct D2 prediction — rejected.
+- Full expert instrumentation must precede every first-characterization measurement — not required.
+- A predetermined set of scenario families should organize the research — not accepted.
+- Online observation-window design is the immediate primary objective — deferred.
+
+For each item, distinguish a logical/implementation contradiction from an untested empirical hypothesis.
+
+Document why the assumption was changed and what evidence would alter our position.
+
+Do not rewrite earlier reasoning as if we had always known the final answer.
+
+---
+
+# 11. Preserve the current state of experimental evidence
+
+Separate completed evidence from planned work.
+
+Relevant historical evidence includes:
+
+- CPU-only KEDA/LWS and autoscaling mechanics work.
+- Existing test and PR/issue history.
+- Offline four-GPU Q qualification preparation.
+- A bounded Kaggle T4×2 small-model NIXL READ diagnostic.
+- Existing local negative tests and configuration validation.
+
+The Kaggle result is not evidence of Qwen3-30B-A3B BF16 EP2 performance, physical Wide-EP capacity or BLIS calibration.
+
+The target four-GPU GPU qualification is still pending.
+
+Do not infer a successful GPU run from prepared manifests, successful CPU tests or correct source-level logic.
+
+Preserve relevant source revisions, model revisions, image requirements, GPU/network assumptions, artifact hashes and precise evidence references where available.
+
+Record which capabilities remain unverified, which access requirements remain unmet, and the difference between local research patches and upstream-merged functionality.
+
+Current release/permission status must be read from actual canonical records before being stated.
+
+Do not silently convert draft preparation into execution approval.
+
+---
+
+# 12. Preserve upstream alignment and maintainer constraints
+
+Keep the research connected to:
+
+- llm-d autoscaling issue #1525.
+- The work-rate based KEDA baseline in PR #1610.
+- Existing related mechanics/actuation work.
+- Maintainer feedback on rank and expert imbalance.
+- SLO saturation knee methodology.
+- Per-rank aggregation semantics.
+- Calibration/validation separation.
+- Fresh standups and stale metric prevention.
+- Increasing and decreasing staircase workload requirements.
+- Deployment layout sensitivity.
+- The distinction between observability research and real scale actuation.
+
+Do not transfer work-rate coefficients or SLO thresholds calibrated for a different model or hardware directly to Qwen3-30B-A3B.
+
+Do not assume a GitHub issue, PR or component is in the same state as an older research note. Verify current status before updating a factual status claim.
+
+Distinguish source-supported history from current verified upstream state.
+
+---
+
+# 13. Required documentation work
+
+After the audit, preserve the research in the version-controlled canonical research directory.
+
+Reuse and link existing authoritative documents rather than creating contradictory copies.
+
+I want the resulting documentation to provide these capabilities.
+
+## A. Research state and continuity handoff
+
+A document that another Codex session can read first.
+
+It should explain:
+
+- The central scientific question.
+- The current physical problem definition.
+- The evolution of our thinking.
+- Established facts.
+- Leading hypotheses.
+- Key rejected assumptions.
+- The current experiment plan.
+- Pending work.
+- Current evidence and approval boundaries.
+- Where to find the detailed technical documents.
+
+## B. MoE causal mechanism reference
+
+A detailed and source-grounded explanation of:
+
+- DP/EP architecture.
+- Scheduling and KV ownership.
+- Expert compute and routing.
+- Communication and synchronization.
+- Physical critical paths.
+- Competing bottleneck explanations.
+- Required distinguishing evidence.
+- D2 intervention implications.
+
+This should preserve the actual causal relationships, not merely a catalog of metrics.
+
+## C. Experimental design and evidence contract
+
+Make the stages Q, M, C, S and I explicit.
+
+Preserve:
+
+- Required resources and topology.
+- Measurement intent.
+- Evidence requirements.
+- Acceptance/failure boundaries.
+- Data identity and correlation.
+- Profiling validity constraints.
+- SLO and knee methodology.
+- Calibration/validation separation.
+- D2 counterfactual semantics.
+- Deferred closed-loop policy work.
+
+Retain the latest P+D1 contract as a v0.1 review draft unless it has actually been approved.
+
+## D. Decision and uncertainty register
+
+Maintain a distinction between:
+
+- Accepted research principles.
+- Source-verified facts.
+- Proposed decisions.
+- Unresolved questions.
+- Deferred work.
+- Superseded assumptions.
+- Experimentally unsupported hypotheses.
+
+For each consequential item, record its rationale and supporting evidence.
+
+## E. Evidence and provenance references
+
+Provide links to canonical evidence and the exact code or artifacts supporting implementation claims.
+
+Do not invent citations, paths, test results or commits.
+
+Preserve experimental provenance and immutable historical results.
+
+You may choose the most maintainable file organization.
+
+Do not create unnecessary duplicate documents.
+
+A small number of clear, interlinked documents is preferable to many inconsistent files.
+
+---
+
+# 14. Consistency and loss-prevention audit
+
+After documentation, perform a structured cross-check.
+
+For each major research topic, answer:
+
+1. Is it represented in the canonical documents?
+2. Is its evidence status correct?
+3. Does the document explain why it matters?
+4. Are competing explanations preserved?
+5. Is the connection to D2 or BLIS clear where relevant?
+6. Are source references present?
+7. Is it consistent with the existing preregistration and roadmap?
+8. Does it accidentally imply unperformed GPU validation?
+9. Does it prematurely elevate a hypothesis into an accepted fact?
+10. Can a future session identify the correct next action without reconstructing previous conversations?
+
+Create a coverage checklist for at least:
+
+- MoE DP/EP semantics.
+- Expert routing and critical path.
+- Scheduler/KV causality.
+- Communication versus peer waiting.
+- P/D transfer lifecycle.
+- Coupled bottlenecks.
+- D2 intervention semantics.
+- Scenario intuition and its noncentral status.
+- BLIS representation and limitations.
+- Q/M/C/S/I stages.
+- Measurement Contract v0.1.
+- Client timing and identity correlation.
+- Diagnostic GPU profiling.
+- SLO-goodput and knee methodology.
+- Calibration versus validation.
+- Strong simple-model baselines.
+- Open hypotheses and falsification.
+- Hardware and GPU access constraints.
+- Evidence readiness and approval state.
+- Latest implementation gaps.
+
+If any topic is missing or ambiguous, identify and resolve the documentary gap using available evidence.
+
+If evidence is unavailable, mark it unresolved rather than filling it with assumptions.
+
+---
+
+# 15. Boundaries for this task
+
+You are authorized to inspect the repositories and prepare or update research documentation for continuity.
+
+Do not:
+
+- Change serving implementation code.
+- Add scheduler instrumentation.
+- Modify the benchmark harness.
+- Implement the client ledger.
+- Change routing or sidecar behavior.
+- Run GPU experiments.
+- Start BLIS calibration.
+- Modify production deployment settings.
+- Open issues or pull requests.
+- Commit or push without separate approval.
+- Rewrite historical experimental evidence.
+- Expand the scientific scope without justification.
+
+Do not silently replace established preregistration decisions.
+
+If new material conflicts with an existing canonical document, record the conflict and explain the proposed resolution rather than overwriting it.
+
+Preserve existing unrelated local changes.
+
+The current priority is **research continuity and loss prevention**, not implementation velocity.
+
+---
+
+# 16. Required final response — Turkish
+
+When finished, report:
+
+### 1. Research continuity summary
+Explain the scientific question and current state concisely.
+
+### 2. Files reviewed
+Identify the authoritative sources, code revisions and research reports you consulted.
+
+### 3. Documentation created or updated
+Provide exact paths and explain what each document now preserves.
+
+### 4. Coverage audit
+Show that the MoE-specific physical mechanisms, causal explanations, experimental design and evidence constraints have all been recorded.
+
+### 5. Conflicts and uncertainties
+Identify anything that remains contradictory, unavailable or empirically unsupported.
+
+### 6. Current readiness
+State what is ready and what is not, without implying unperformed validation.
+
+### 7. Exact next step
+After research preservation, identify the smallest justified implementation task.
+
+Our current candidate is:
+
+**Client request ledger + P/D identity correlation**, followed by bounded scheduler/KV diagnostic receipts and real disaggregated-request-linked all-rank profiling.
+
+Do not implement these yet.
+
+### 8. Future-session handoff
+Provide a short, exact onboarding instruction that a new Codex session can use to load the canonical research state before continuing.
+
+---
+
+## Final principle
+
+**Preserve not only the conclusions, but also the reasoning that made those conclusions defensible.**
+
+Our research is not a generic autoscaling exercise.
+
+It is an investigation of the interacting physical mechanisms of Wide-EP MoE serving and their response to adding another complete decode group.
+
+The causal explanations, MoE-specific execution semantics, competing hypotheses, experimental controls, evidence limitations and BLIS assumptions are all essential research assets.
+
+Losing any of them could lead us to design the wrong GPU experiment, incorrectly interpret the measurements or calibrate a simulator against the wrong physical explanation.
+
+**Do not proceed to implementation until the research record is sufficiently complete, internally consistent and reviewable.**

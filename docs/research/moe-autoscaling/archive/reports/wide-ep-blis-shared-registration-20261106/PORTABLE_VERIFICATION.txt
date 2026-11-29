@@ -1,0 +1,1 @@
+PASS: inventory; six-file incremental and seventeen-file cumulative reconstruction; preserved locks/source; 325 normal/race functions; expected loader mutation failure; optional Embedded block; 35 exact receipt joins.

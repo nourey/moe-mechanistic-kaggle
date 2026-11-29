@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/nourey/moe-mechanistic-kaggle",
+  "commit": "0297fbc9e677c4a4d66605748e97b49b48623a52",
+  "tag": "moe-kernel-v0.3.0",
+  "verified_remote_refs": {
+    "refs/heads/main": "0297fbc9e677c4a4d66605748e97b49b48623a52",
+    "refs/tags/moe-kernel-v0.3.0^{}": "0297fbc9e677c4a4d66605748e97b49b48623a52",
+    "refs/tags/runtime-v0.2.1^{}": "f9c26266581955d4c87d47bfac9d02dd73ac9816"
+  },
+  "source_sha256": {
+    "README.md": "4d14fa4b8d1c511899f24472f3ae991a2e81170a1a3fd2402dee53a15f7f032e",
+    "kernel.json": "8c1ff8394ef76d578821f61f9d3fa9bd1e343d81ded01f5612a215b658f5f33a",
+    "moe_kernel.py": "980f0ed218c7ed02532a98ac8ffe6501396c3f9b4fa9a02087e62a16a7626521",
+    "tests/test_moe_kernel.py": "8d873995d4e7fea4fa213455a7e2583294061849a9e5bc1fa2f4e5801378b100"
+  },
+  "local_CPU_tests_passed": 32,
+  "actual_stage_B_GPU_execution": "NOT_EXECUTED",
+  "dependency_installations_executed": "NONE",
+  "accepted_A_implementation_and_requirements": "UNCHANGED"
+}

@@ -1,0 +1,17 @@
+{
+  "host": {
+    "head": "5281fc964fb6053af40ffea24ddb3307374f1943",
+    "branch": "cp-001-m1-001",
+    "status": "M cmd/engine_build.go\n M sim/cluster/cluster.go\n M sim/cluster/dp_replica.go\n M sim/cluster/pd_kv_hold.go\n M sim/llmd/gateway.go\n M sim/llmd/server.go\n M sim/llmd/support.go\n?? cmd/testdata/wide-ep-blis/fd001-cpu-inputs.json\n?? cmd/wide_ep_blis_accounting_test.go\n?? cmd/wide_ep_blis_fixture.go\n?? cmd/wide_ep_blis_fixture_test.go\n?? cmd/wide_ep_blis_intervention_test.go\n?? cmd/wide_ep_blis_linkage_test.go\n?? cmd/wide_ep_blis_ownership_test.go\n?? cmd/wide_ep_blis_static_topology_test.go\n?? sim/cluster/pd_inflight_accounting_test.go\n?? sim/cluster/static_pods_test.go\n?? sim/llmd/eligibility.go\n?? sim/llmd/eligibility_test.go\n?? sim/llmd/hosted_eligibility_test.go\n?? sim/llmd/rank_topology_test.go\n?? testdata/scenarios/qwen3-30b-a3b-h100-1p1d-dp2-v031.yaml"
+  },
+  "router": {
+    "head": "3ee50d490cd99a5c7c1046b2171f4602e4c133b2",
+    "branch": "codex/wide-ep-d2-eligibility",
+    "status": "M cmd/epp/runner/embed.go\n M cmd/epp/runner/runner.go\n M pkg/embed/route.go\n M pkg/embed/router.go\n M pkg/embed/support.go\n M pkg/epp/config/loader/configloader.go\n M pkg/epp/config/loader/configloader_test.go\n M pkg/epp/controller/pod_reconciler.go\n M pkg/epp/controller/pod_reconciler_test.go\n M pkg/epp/datastore/datastore.go\n M pkg/epp/datastore/datastore_test.go\n M pkg/epp/framework/interface/datalayer/endpoint_metadata.go\n M pkg/epp/framework/interface/datalayer/endpoint_metadata_test.go\n M pkg/epp/scheduling/scheduler_profile.go\n?? cmd/epp/runner/research_eligibility_test.go\n?? pkg/embed/eligibility.go\n?? pkg/embed/hosted_eligibility_test.go\n?? pkg/embed/rank_topology_test.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/authority.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/authority_test.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/rank_picker.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/rank_picker_test.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/registration.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/registration_test.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/request.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/request_test.go\n?? pkg/epp/requestcontrol/group_eligibility_integration_test.go"
+  },
+  "native": {
+    "head": "99d3fd73d0814bfcb54ff263d7f79accbaccba2e",
+    "branch": "codex/cp003-native-waiting",
+    "status": "M compat/contract/contract.go\n M compat/contract/dpgroup.go\n M compat/contract/handoff.go\n M compat/engine/engine.go\n M compat/engine/engine_metrics.go\n?? compat/contract/native_kv_drain_test.go\n?? compat/contract/waiting_classification_test.go\n?? compat/engine/waiting_classification_test.go"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "command": [
+    "/private/tmp/host-gate-recovery-20261104.xUzvU8/downloads/golang.org/toolchain@v0.0.1-go1.27.2.darwin-arm64/bin/go",
+    "test",
+    "-p",
+    "2",
+    "-count=1",
+    "-timeout=240s",
+    "-v",
+    "./cmd",
+    "./sim/llmd",
+    "./sim/cluster",
+    "github.com/llm-d/llm-d-router/pkg/embed",
+    "github.com/inference-sim/blis-schemas/embed",
+    "-run",
+    "^Test(WideEP|Static|Synthetic|PDInFlightAccounting|DPLockstep|DPReplica|PD_Disagg|Gateway_|Determinism_|RouterImports|MultipleTargetPorts|DisaggregatedDecision|UnsupportedPluginIsRefusedBeforeItsConstructorRuns|RefusalPrecedence|FactoriesRestored|CheckRunsFirstAndUnwrapped|RunCmd_KernelBackend_DisaggregatedDataParallel)"
+  ],
+  "cwd": "/Users/ayberk/dev/inference-sim",
+  "environment": {
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "/private/tmp/wide-ep-static-topology-20261106/go.work",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOFLAGS": "-mod=readonly",
+    "GOENV": "off",
+    "CGO_ENABLED": "0",
+    "GOMAXPROCS": "4",
+    "GOMODCACHE": "/private/tmp/wide-ep-discovery-witness-20261105/modcache",
+    "GOCACHE": "/private/tmp/wide-ep-eligibility-kernel-20261106/buildcache"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 17.54474711418152
+}

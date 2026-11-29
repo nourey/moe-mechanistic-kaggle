@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "checkpoint": "2026-11-29",
+  "validation_level": "STATIC_SOURCE_REVIEW; no runtime/config/test instantiation in this task",
+  "native_repo": "/Users/ayberk/dev/vllm",
+  "native_head": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
+  "files": [
+    {
+      "path": "vllm/model_executor/models/qwen3_next.py",
+      "sha256": "5b5ec10a81777057f9bc8160df99b1b77e17813647cf90d2cd69966e6201c99c",
+      "bytes": 34532,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/model_executor/models/qwen3_next.py"
+    },
+    {
+      "path": "vllm/model_executor/models/qwen3_next_mtp.py",
+      "sha256": "4e7a677133ca90706e32a3e796d53b1f1a5c3c20746d4fc480b7adf0770fa9b9",
+      "bytes": 8889,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/model_executor/models/qwen3_next_mtp.py"
+    },
+    {
+      "path": "vllm/config/vllm.py",
+      "sha256": "057b0a7f80db28522ee46b41f9ae5bd7a0c1998a08e111c5a6ddcb8c08f07f8d",
+      "bytes": 163374,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/config/vllm.py"
+    },
+    {
+      "path": "vllm/config/cache.py",
+      "sha256": "a9b2a804c9c353e7bded64081bf920c79432d4e44ca180c05e275c69e642a280",
+      "bytes": 18023,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/config/cache.py"
+    },
+    {
+      "path": "vllm/config/scheduler.py",
+      "sha256": "82bc6805ecf30a9b3d1b678d3270dad919abed011782ad16f1e805a78aa6c241",
+      "bytes": 16178,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/config/scheduler.py"
+    },
+    {
+      "path": "vllm/config/parallel.py",
+      "sha256": "eee9418488deb7945562c3127106109bac632471a2c1a08a58169a48cd15684c",
+      "bytes": 49130,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/config/parallel.py"
+    },
+    {
+      "path": "vllm/config/compilation.py",
+      "sha256": "9e005aee4e8d74b23636312e9c9be796d8fc3b43ce483937cf3795fcbcaf18e5",
+      "bytes": 69688,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/config/compilation.py"
+    },
+    {
+      "path": "vllm/model_executor/layers/quantization/fp8.py",
+      "sha256": "24d0885dc6425909090b36d3ff731b82460436881ce5bac1e06c77393f192387",
+      "bytes": 33583,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/model_executor/layers/quantization/fp8.py"
+    },
+    {
+      "path": "vllm/model_executor/layers/fused_moe/router/base_router.py",
+      "sha256": "c909924fcfa461ccdaa6290d215d4d35bd4062fb02feeb23619b234da993f6bf",
+      "bytes": 11936,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/model_executor/layers/fused_moe/router/base_router.py"
+    },
+    {
+      "path": "vllm/model_executor/layers/fused_moe/runner/shared_experts.py",
+      "sha256": "59cd2cf13c1e0d6301566f5b415807bb674b6786336d394c01c1473b4740e314",
+      "bytes": 6279,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/model_executor/layers/fused_moe/runner/shared_experts.py"
+    },
+    {
+      "path": "vllm/model_executor/layers/fused_moe/runner/moe_runner.py",
+      "sha256": "2c6e1fffba1f4fd2e4c5d3981c4d26f7c0de802fc9c35865748b113c30235da5",
+      "bytes": 39964,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/model_executor/layers/fused_moe/runner/moe_runner.py"
+    },
+    {
+      "path": "vllm/model_executor/layers/fused_moe/routed_experts.py",
+      "sha256": "78bff37911f17cb4cf77a09861dd11fc9bdbf59e7dadb422b4f3fe9e9d526812",
+      "bytes": 55336,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/model_executor/layers/fused_moe/routed_experts.py"
+    },
+    {
+      "path": "vllm/v1/worker/gpu_model_runner.py",
+      "sha256": "bb903dffcb5a6e5b8a477daf0854b3812e135349d61fc20c6133f91cd3c9752a",
+      "bytes": 335342,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/v1/worker/gpu_model_runner.py"
+    },
+    {
+      "path": "vllm/v1/worker/gpu_input_batch.py",
+      "sha256": "e7e57887b396014a84d64cab26bf678f982844fea15361b09d95f36bd78bc58d",
+      "bytes": 48691,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/v1/worker/gpu_input_batch.py"
+    },
+    {
+      "path": "vllm/v1/worker/gpu/model_states/mamba_hybrid.py",
+      "sha256": "1ddd7dc921d74789e77d3319dc167820ad7fc47ed51d8d9a35ba3938f5c6a079",
+      "bytes": 18650,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/v1/worker/gpu/model_states/mamba_hybrid.py"
+    },
+    {
+      "path": "vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py",
+      "sha256": "3bd2f805f0f4b821e6902ef18da8ba66ad42a7e5a633b76abe96892532293d9c",
+      "bytes": 73599,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py"
+    },
+    {
+      "path": "vllm/v1/core/sched/scheduler.py",
+      "sha256": "f820bee4f42b878b262a30f3728a97d7413477b2a277748e20f2528ac2ec2f2a",
+      "bytes": 159016,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/v1/core/sched/scheduler.py"
+    },
+    {
+      "path": "vllm/v1/core/block_pool.py",
+      "sha256": "05c73052934a9d4664ccd5df562ce71011278d9a511932da102ef2efff00e934",
+      "bytes": 36404,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/v1/core/block_pool.py"
+    },
+    {
+      "path": "vllm/v1/core/kv_cache_manager.py",
+      "sha256": "bd9bf46a2101f9368d4941867415a239d18d95e0b956f82f885ce25e10e69f3b",
+      "bytes": 41801,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/v1/core/kv_cache_manager.py"
+    },
+    {
+      "path": "vllm/v1/kv_cache_interface.py",
+      "sha256": "99ca1d725c949b216d6911fb846c6f3333873fe79852c579a8505fdfcd447e47",
+      "bytes": 62580,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/v1/kv_cache_interface.py"
+    },
+    {
+      "path": "vllm/v1/core/single_type_kv_cache_manager.py",
+      "sha256": "3a3cb20bd6aa1e0ad46471fc9e5e01ee5797ab4bb759e00ef5fb309d2830db13",
+      "bytes": 117148,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/v1/core/single_type_kv_cache_manager.py"
+    },
+    {
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py",
+      "sha256": "348be8df3f089e774ecbc7289c40662b5b6930c8a39399a2c81d238e34acab30",
+      "bytes": 172502,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py"
+    },
+    {
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_scheduler.py",
+      "sha256": "39defde0f1a9d49b940ef9480998ead8ca600e45821f9b2bf071396733180831",
+      "bytes": 23044,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_scheduler.py"
+    },
+    {
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py",
+      "sha256": "99d01087a209dc292245231a899edecaf66c5f8ef82707f025c6e3f4633a4cc7",
+      "bytes": 12305,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_scheduler.py"
+    },
+    {
+      "path": "vllm/compilation/cuda_graph.py",
+      "sha256": "e09f694f4f50cda891b2db09d48993a9248f5a1318795b3798cd5478c268ca84",
+      "bytes": 14295,
+      "permalink": "https://github.com/vllm-project/vllm/blob/db9527a46873454610df6dbedf79a36d6bf1a7f6/vllm/compilation/cuda_graph.py"
+    }
+  ],
+  "native_worktree_note": "Accepted EngineCore producer patch is present; these selected scientific source hashes are not proof of a published wheel/image identity.",
+  "experiment_head": "1d274fcc12057fe1c6b91803fba8cef04128460e",
+  "llmd_head": "4722fa3984dd4ec5cdb264adc16afbd6194d549b",
+  "model_memory_calculation": {
+    "provenance": "Reconstructed calculation receipt from previously observed official API/tensor-header inputs in this chat; original HTTP response bytes were not retained here. No weight payload or runtime allocation measured.",
+    "fp8_revision": "c5f5f263bdd5cc134092897864e8905d8fe7b928",
+    "bf16_revision": "9c7f2fbe84465e40164a94cc16cd30b6999b0cc7",
+    "checkpoint_total_bf16_parameters_including_mtp": 81324862720,
+    "mtp_parameters_excluding_scales": 1650471424,
+    "main_parameters": 79674391296,
+    "main_routed_parameters": 77309411328,
+    "replicated_parameters": 2364979968,
+    "fp8_checkpoint_dtype_elements_including_mtp": {
+      "F8_E4M3": 80636542976,
+      "BF16": 688319744,
+      "F32": 4921664
+    },
+    "mtp_dtype_elements": {
+      "F8_E4M3": 1641021440,
+      "BF16": 9449984,
+      "F32_scales": 100160
+    },
+    "assumption": "TP1 PP1, expert weights sharded, remaining weights replicated, draft/MTP not loaded",
+    "bf16_ep2_GiB": 76.40511846542358,
+    "bf16_ep4_GiB": 40.405118465423584,
+    "fp8_ep2_GiB": 38.84397840499878,
+    "fp8_ep4_GiB": 20.83958387374878,
+    "exclusions": [
+      "cache/state/checkpoints",
+      "activation/workspace",
+      "graph pools",
+      "communication buffers",
+      "repacking",
+      "EPLB extra copies"
+    ]
+  }
+}

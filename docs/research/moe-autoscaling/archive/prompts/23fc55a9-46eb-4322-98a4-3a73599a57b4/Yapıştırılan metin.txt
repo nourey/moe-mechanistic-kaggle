@@ -1,0 +1,638 @@
+# Research Task: Extending BLIS for GPU-Calibrated Wide-EP Autoscaling Simulation
+
+## Role
+
+Act as a principal inference infrastructure engineer and simulation researcher with expertise in vLLM, MoE serving, expert parallelism, distributed scheduling, llm-d, BLIS, Kubernetes autoscaling, and performance-model validation.
+
+Your task is to perform a **deep, source-code-grounded feasibility and architecture assessment** of extending BLIS into a realistic, GPU-calibrated simulation environment for Wide-EP autoscaling research.
+
+Do not implement changes yet. This is a read-only investigation intended to determine exactly what we would need to build, whether it is technically achievable, and how we would validate its fidelity.
+
+**If the proposed approach is feasible and sufficiently trustworthy, we intend to implement it.** Therefore, avoid high-level recommendations that are not backed by actual code inspection.
+
+---
+
+## 1. Research context and our actual objective
+
+We are working on llm-d autoscaling issue:
+
+https://github.com/llm-d/llm-d-autoscaling/issues/1525
+
+Relevant prior work:
+
+- https://github.com/llm-d/llm-d-autoscaling/pull/1577
+- https://github.com/llm-d/llm-d-benchmark/pull/2079
+- https://github.com/inference-sim/inference-sim
+- https://github.com/inference-sim/blis-vllm
+- https://github.com/inference-sim/blis-latency-kernel
+
+Our previous feasibility assessment concluded:
+
+**GPU experimentation is feasible, but a reliable dynamic Wide-EP simulation is not yet established.**
+
+The earlier assessment identified potential gaps in:
+
+- Dynamic whole-group addition/removal for MoE DP > 1.
+- P/D-aware autoscaling.
+- Group readiness and activation.
+- Realistic DP synchronization and expert imbalance.
+- Cross-node EP communication and DeepEP behavior.
+- NIXL KV-transfer modeling.
+- Serving-side metric exposure.
+- GPU-calibrated latency and service-capacity response.
+- Integration with KEDA, HPA, DSRS, LWS, and EPP.
+
+These are previous findings, **not assumptions to repeat without verification**. Reinspect current upstream code and determine whether they still hold.
+
+### The research we actually want to conduct
+
+We want to study the following sequence:
+
+**A. Real small-GPU observations**
+
+Deploy a genuine MoE/EP inference setup, preferably retaining P/D separation.
+
+Run controlled workloads with a fixed topology and collect:
+
+- Per-rank scheduler and queue behavior.
+- Capacity/deferred waiting.
+- KV allocation, utilization, and preemption.
+- Prefill/decode service behavior.
+- Expert routing and DP synchronization.
+- KV-transfer and communication behavior.
+- EPP distribution decisions.
+- TTFT, TPOT, throughput, and SLO-compliant goodput.
+
+**B. Controlled capacity intervention**
+
+Under matched workloads, compare:
+
+- P + D1: one eligible decode group.
+- P + D1 + D2: two eligible, identical decode groups.
+
+Initially keep D2 already loaded and ready but excluded from traffic in the control arm, so we can isolate the benefit of available capacity from startup time.
+
+Measure how queueing, KV pressure, throughput, latency, and bottlenecks respond to the intervention.
+
+The scaling unit is a **complete MoE/EP serving group**, not an individual expert, rank, or GPU.
+
+**C. GPU-grounded simulation**
+
+Use the measured behavior to calibrate BLIS and test whether it can predict how inference state changes when a serving group is added, removed, or made eligible to receive requests.
+
+The simulator must reproduce **causal response to scaling**, not merely replay recorded telemetry.
+
+**D. Low-cost autoscaling research**
+
+After the simulation is validated, evaluate different scaling signals and policies across workload shapes, thresholds, observation windows, cold-start times, and resource constraints.
+
+Potential signals:
+
+- `vllm:num_requests_waiting`
+- `vllm:num_requests_waiting_by_reason{reason="capacity"}`
+- Deferred waiting.
+- KV-cache utilization.
+- EPP in-flight requests.
+- Temporal or composite signals derived from these.
+
+**E. Real GPU validation**
+
+Test the most promising policies on independent GPU workloads and, ultimately, on the actual larger Wide-EP deployment.
+
+The primary reason for building the simulator is to avoid requiring expensive GPU experiments for every candidate policy and workload.
+
+---
+
+## 2. Audit the actual BLIS architecture
+
+Inspect the current upstream repositories and the relevant source code.
+
+Determine:
+
+1. How BLIS represents model instances, DP ranks, EP groups, P/D roles, scheduling, and routing.
+2. How execution time and latency are calculated.
+3. How KV allocation, waiting, freeing, preemption, and remote KV transfers are modeled.
+4. How the simulator represents hardware resources and network capacity.
+5. How the current autoscaling actuator changes capacity.
+6. How EPP is integrated and what runtime state it can observe.
+7. Whether the simulator can already represent multiple independent MoE groups with the same model.
+8. Which configuration, identity, and topology constraints prevent dynamic whole-group scaling.
+
+For every relevant mechanism, provide:
+
+- Repository and exact file/function.
+- What is currently implemented.
+- What is missing or approximate.
+- Whether the limitation is architectural or simply an unsupported configuration.
+- Evidence from implementation and existing tests.
+- Version and compatibility constraints.
+
+Distinguish carefully between:
+
+**Implemented, tested internally, calibrated against GPUs, and validated for the target deployment.**
+
+These are not equivalent.
+
+---
+
+## 3. Can BLIS dynamically scale complete MoE/EP groups?
+
+This is our most important implementation question.
+
+Suppose the simulated system starts with:
+
+- One prefill DP2/EP2 group.
+- One decode DP2/EP2 group.
+
+During execution, the scaling system requests another decode group with the same parallelism.
+
+We need BLIS to represent:
+
+1. A new complete decode group being requested.
+2. GPU/resource allocation for the entire group.
+3. Placement and startup delay.
+4. Each rank becoming initialized.
+5. The group becoming Ready.
+6. The group becoming routable.
+7. EPP recognizing its endpoints.
+8. Requests beginning to flow to the new group.
+9. The new group affecting queueing, KV pressure, service capacity, and end-to-end performance.
+10. Optionally, complete-group scale-in with appropriate draining semantics.
+
+Please determine:
+
+**Can the current BLIS architecture support this through extensions, or would it require fundamental redesign?**
+
+In particular, inspect whether current restrictions on DP>1 or P/D autoscaling originate from:
+
+- CLI validation.
+- Configuration assumptions.
+- Static group construction.
+- Scheduler initialization.
+- Resource ownership and model residency.
+- Routing identity.
+- Event-loop lifecycle.
+- DP synchronization.
+- Connection or transfer management.
+- Model-state invariants.
+
+For each restriction, identify the exact changes required to remove it safely.
+
+Explain how to avoid accidentally modeling a new group as:
+
+- An extra independent rank.
+- An increased EP degree.
+- A new unrelated model deployment.
+- A simple multiplier on throughput.
+
+The new group must preserve the original per-group parallelism and execution semantics.
+
+Also evaluate whether warm group activation can be implemented independently of cold-start modeling.
+
+---
+
+## 4. Can BLIS reproduce the actual GPU-observed performance response?
+
+**This is the most important scientific question.**
+
+Adding another group in the simulator must change runtime behavior in approximately the same way that adding another group changes behavior on real GPUs.
+
+Investigate the following mechanisms separately.
+
+### A. Scheduler and queue dynamics
+
+Can BLIS accurately represent:
+
+- Request admission.
+- Prefill scheduling.
+- Continuous batching.
+- Decode iteration timing.
+- Scheduling budgets.
+- Capacity waiting versus deferred waiting.
+- Preemption and recovery.
+- Queue accumulation and draining.
+
+What validation already exists against vLLM, and which relevant gaps remain?
+
+### B. MoE and expert parallelism
+
+Can BLIS represent:
+
+- Real DP/EP execution semantics.
+- Synchronized steps across DP ranks.
+- Expert-routing imbalance.
+- Idle or partially utilized ranks.
+- All-to-all dispatch/combine costs.
+- Collective communication.
+- Rank-level stragglers.
+- Expert placement and load-balancing effects.
+
+Can a DP2/EP2 GPU experiment meaningfully calibrate these components?
+
+Which parameters are topology dependent and cannot simply transfer to DP16/EP16?
+
+### C. Prefill/decode disaggregation
+
+Can it accurately model:
+
+- Different prefill and decode group counts.
+- Prefill/decode capacity imbalance.
+- Remote KV reservation and transfer.
+- NIXL transfer delay and contention.
+- Backpressure across roles.
+- Changes in bottleneck location after decode scale-out.
+
+Could a simulator incorrectly predict useful decode scale-out simply because it omits a prefill or transfer bottleneck?
+
+How would we detect that failure?
+
+### D. Hardware and latency model
+
+Examine how the latency kernel estimates:
+
+- Compute duration.
+- Prefill/decode timing.
+- Batch-size dependence.
+- Sequence-length dependence.
+- Memory pressure.
+- Network communication.
+- Accelerator capacity and utilization.
+
+Which parameters could be obtained from actual GPU measurements?
+
+Which parameters would require additional microbenchmarks or profiling?
+
+Which effects are not identifiable from request-level traces alone?
+
+### E. EPP and serving-capacity adoption
+
+Can simulated EPP distribute requests across newly available groups consistently with actual llm-d routing semantics?
+
+Can it distinguish:
+
+- Loaded groups.
+- Ready groups.
+- Routable groups.
+- Groups actually serving requests.
+
+Can it expose the per-rank state needed by candidate autoscaling policies?
+
+---
+
+## 5. GPU calibration: what data must we collect?
+
+Design a minimal but sufficient GPU measurement protocol that could calibrate the proposed simulation.
+
+Do not recommend collecting every possible metric without explaining its purpose.
+
+For each required measurement, specify:
+
+- Exact metric or instrumentation point.
+- Granularity: request, rank, group, role, or cluster.
+- Required timestamp precision.
+- Collection method.
+- Which simulator parameter or mechanism it identifies.
+- Whether the measurement exists in current vLLM/llm-d.
+- Whether additional instrumentation or profiling is required.
+
+Distinguish:
+
+**Parameters directly measurable on GPUs**
+
+from
+
+**Parameters requiring estimation or fitting**
+
+from
+
+**Parameters that cannot be reliably identified from our proposed experiment.**
+
+Address the issue of using GPU data from one and two groups without overfitting to those same conditions.
+
+Determine whether additional interventions are needed, such as:
+
+- Different arrival rates.
+- Different ISL/OSL distributions.
+- Decode-heavy versus prefill-heavy workloads.
+- KV-intensive workloads.
+- Short bursts versus sustained demand.
+- Different request mixes.
+- Cross-node versus single-node execution.
+
+Recommend the smallest workload/intervention matrix that provides enough information to distinguish competing bottleneck explanations.
+
+---
+
+## 6. How should we validate simulation fidelity?
+
+Do not treat matching a few throughput averages as proof of correctness.
+
+Design a rigorous validation method.
+
+The simulation should be evaluated against **GPU experiments not used to calibrate it**.
+
+At minimum, compare:
+
+1. Queue trajectories and backlog growth/drain.
+2. Per-rank and group-level waiting behavior.
+3. KV occupancy and preemption events.
+4. TTFT and TPOT distributions.
+5. SLO-compliant goodput.
+6. Request completion and failure accounting.
+7. P/D bottleneck transitions.
+8. Routing distribution after group activation.
+9. Marginal capacity gain when a new group becomes available.
+10. Startup and readiness dynamics, once modeled.
+
+Most importantly:
+
+**Can a model calibrated using limited GPU observations predict the outcome of an additional-capacity intervention it has not already seen?**
+
+Propose validation experiments that distinguish real causal prediction from memorization.
+
+Provide quantitative acceptance criteria, including tolerances, uncertainty, and decision-relevant failure conditions. Justify any proposed numerical thresholds rather than inventing arbitrary fidelity guarantees.
+
+Assess:
+
+- Absolute prediction error.
+- Trend and direction accuracy.
+- Sensitivity to workload changes.
+- Identification of useful versus useless scale-out.
+- Uncertainty in candidate policy ranking.
+
+Explicitly define what evidence would be enough to trust BLIS for comparing scaling policies in the small tested topology.
+
+Also define what would **not** justify transferring findings to production Wide-EP.
+
+---
+
+## 7. How would candidate scaling signals actually be tested?
+
+Assume we have a sufficiently validated simulation.
+
+We want to compare signals and policies, not merely plot their time series.
+
+Design the experiment harness for:
+
+- Candidate signal selection.
+- Aggregation across ranks and groups.
+- Threshold selection.
+- Observation/evaluation windows.
+- Cooldowns and hysteresis.
+- Pending-capacity accounting.
+- Scale-out rate limits.
+- Warm versus cold capacity.
+- Per-role versus cross-role decisions.
+- Scaling latency and GPU cost.
+- Different workload shapes and demand durations.
+
+Include current approaches as baselines, including EPP in-flight load, waiting-based signals, and measured serving-capacity approaches where relevant.
+
+Define how to evaluate:
+
+- SLO violations.
+- SLO-compliant goodput.
+- GPU-hours or GPU-time.
+- Excessive scale-out.
+- Missed scaling opportunities.
+- Oscillations.
+- Delayed scaling.
+- Performance under short spikes.
+- Performance under sustained load.
+
+Explain how workload-specific thresholds could be calibrated using training workloads and evaluated on held-out workloads.
+
+Avoid selecting the winning signal solely because it performs best on the same traces used for tuning.
+
+---
+
+## 8. What exactly should Kind do?
+
+We previously demonstrated the control-plane path:
+
+**Prometheus → KEDA → HPA → DSRS → DisaggregatedSet → LWS**
+
+We would like to reuse this approach if it improves realism.
+
+Investigate whether the simulation should run:
+
+**Option A — BLIS standalone**
+
+A closed-loop simulated controller and inference environment.
+
+**Option B — BLIS with actual EPP**
+
+The real EPP executes routing decisions against simulated serving endpoints.
+
+**Option C — BLIS connected to Kind**
+
+Real Kubernetes controllers make scaling decisions while BLIS models inference behavior and capacity.
+
+**Option D — A hybrid approach**
+
+A validated BLIS inference model drives policy evaluation, while a separate Kind scenario validates control-plane behavior.
+
+For each approach evaluate:
+
+- Technical feasibility.
+- Required adapters and APIs.
+- How metrics are exposed to Prometheus.
+- How KEDA scaling requests affect simulated groups.
+- Whether simulator time and Kubernetes wall-clock time can be coordinated correctly.
+- Whether real routing code can be reused.
+- Implementation effort.
+- Execution speed.
+- Fidelity advantages.
+- Sources of artificial behavior or timing distortion.
+
+**Do not assume integrating Kind automatically increases inference-model fidelity.**
+
+Recommend the most appropriate architecture for reliable, low-cost research.
+
+If standalone BLIS is sufficient for policy ranking, say so.
+
+If Kind is necessary for accurate actuation semantics, explain exactly why.
+
+---
+
+## 9. Can this approach transfer to the real Wide-EP topology?
+
+Our initial GPU environment may be DP2/EP2, while the real deployment could involve DP16/EP16, DeepEP, multiple nodes, different communication fabric, and substantially longer cold starts.
+
+Evaluate whether it is realistic to calibrate the simulator on small GPU experiments and then extrapolate to large Wide-EP.
+
+For each important mechanism, classify:
+
+- Mechanism transferable with the same implementation.
+- Transferable only after recalibration.
+- Requires new topology-specific modeling.
+- Cannot be trusted without target-scale GPU measurements.
+
+Pay particular attention to:
+
+- Large-group DP synchronization.
+- Expert imbalance distributions.
+- Network contention and DeepEP.
+- MLA/KV differences between models.
+- NIXL and RDMA.
+- Memory residency.
+- Group startup and placement.
+- Marginal scaling efficiency.
+- P/D interactions.
+- GPU fragmentation and availability.
+
+Do not claim production fidelity solely from small-GPU validation.
+
+Determine the minimum target-relevant GPU evidence needed before making useful scaling recommendations for the real Wide-EP guide.
+
+---
+
+## 10. Concrete implementation plan
+
+If extending BLIS appears feasible, produce a **source-level implementation proposal**.
+
+For each proposed code change include:
+
+- Repository.
+- File/module.
+- Required API, data structure, or event-loop change.
+- New simulation state or lifecycle transitions.
+- Configuration changes.
+- Required tests.
+- Dependencies on other changes.
+- Expected technical difficulty.
+- Likely compatibility risks.
+
+Organize implementation into milestones:
+
+**M1 — Static MoE/EP and P/D fidelity**
+
+Ensure the fixed-topology model produces credible inference behavior.
+
+**M2 — Dynamic whole-group activation**
+
+Support adding a complete, internally synchronized serving group during a simulation.
+
+**M3 — Group lifecycle and cold-start**
+
+Model group-level startup, placement, readiness, and routing adoption.
+
+**M4 — Runtime metrics and autoscaling policies**
+
+Expose meaningful group/rank signals and support policy evaluation.
+
+**M5 — Kind/KEDA/DSRS integration, if justified**
+
+Connect real controller behavior without compromising simulation semantics.
+
+**M6 — Independent GPU validation**
+
+Demonstrate accurate predictions on held-out scaling interventions and workloads.
+
+Adjust these milestones if the codebase suggests a better dependency order.
+
+For every milestone provide:
+
+- Minimum implementation scope.
+- Clear acceptance tests.
+- CPU-only testing possibilities.
+- GPU validation requirements.
+- Estimated engineering effort with uncertainty.
+- Conditions that would justify stopping.
+
+Most importantly, identify the **smallest proof-of-concept implementation** that would establish whether this research direction is viable before committing to a large simulator development project.
+
+---
+
+## 11. Evaluate alternatives honestly
+
+Compare extending BLIS against:
+
+1. A simpler GPU-calibrated queueing/service-capacity model.
+2. Offline trace-driven analysis with a limited counterfactual capacity model.
+3. Direct GPU benchmark-based policy calibration without simulation.
+4. A hybrid where BLIS models inference but a simpler actuator models group scaling.
+
+Evaluate these approaches specifically for our objective:
+
+**Finding reliable Wide-EP autoscaling policies while minimizing repeated GPU experiments.**
+
+If BLIS provides sufficient incremental fidelity to justify the engineering effort, recommend extending it.
+
+If a simpler alternative can represent the relevant causal behavior with equal or better demonstrated reliability, explain that.
+
+If neither can safely represent Wide-EP, say so explicitly.
+
+Do not recommend abandoning simulation merely because the current implementation is missing features. Distinguish missing implementation work from fundamental modeling or validation limitations.
+
+---
+
+## 12. Required final deliverables
+
+Produce a technical research report with the following structure:
+
+### A. Executive decision
+
+Choose one:
+
+1. **Feasible with moderate BLIS extensions.**
+2. **Feasible but requires substantial architectural work.**
+3. **Feasible for small-GPU MoE/EP, but not trustworthy for large Wide-EP without additional modeling.**
+4. **Not currently credible as a decision-quality autoscaling simulator.**
+
+Explain the verdict and confidence level.
+
+### B. Current BLIS capability matrix
+
+Supported, partially supported, missing, and unvalidated mechanisms, with source-code evidence.
+
+### C. Exact missing functionality
+
+Specific source-level additions needed for realistic dynamic group scaling.
+
+### D. GPU data collection specification
+
+What we must measure to calibrate and validate BLIS.
+
+### E. Causal-fidelity validation design
+
+How to prove the simulator predicts actual capacity interventions rather than simply reproducing recorded metrics.
+
+### F. Kind integration assessment
+
+Whether and how BLIS should connect to the existing KEDA/HPA/DSRS/LWS path.
+
+### G. Small-to-large transfer assessment
+
+Which conclusions can transfer from DP2/EP2 to production Wide-EP, and which cannot.
+
+### H. Source-level implementation roadmap
+
+Exact modules, milestones, dependencies, tests, and engineering effort.
+
+### I. Minimum proof of concept
+
+The smallest implementation and GPU experiment that can falsify the proposed simulation approach.
+
+### J. Recommendation
+
+A clear engineering decision on whether we should proceed with implementing the simulation.
+
+Finish with a concise Turkish executive summary.
+
+---
+
+## Important research requirements
+
+- Inspect the actual current repositories, not only READMEs.
+- Use exact commit SHAs or version references.
+- Cite specific source files, functions, tests, and relevant documentation.
+- Verify whether previously reported limitations still exist.
+- Distinguish verified behavior from proposed or assumed behavior.
+- Do not present theoretical compatibility as a working deployment.
+- Do not confuse simulator feature completeness with physical fidelity.
+- Do not treat metric replay as a valid counterfactual scaling simulation.
+- Do not infer large-topology accuracy from small-topology validation.
+- Do not modify code, open PRs, or create GitHub issues during this investigation.
+
+**Our preferred outcome is a feasible, credible implementation path for a GPU-calibrated BLIS simulation. But the recommendation must be based on engineering and validation evidence, not on that preference.**

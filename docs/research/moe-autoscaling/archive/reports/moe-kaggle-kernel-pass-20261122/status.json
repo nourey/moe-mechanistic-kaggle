@@ -1,0 +1,440 @@
+{
+  "B_FP16_MOE_KERNEL": "PASS",
+  "workers": [
+    {
+      "status": "PASS",
+      "gpu_index": 0,
+      "scope": "Single-device FP16 MoE; not an EP rank or serving engine",
+      "phase": "complete",
+      "timing_use": "Functional qualification only; includes first-call JIT/profiling",
+      "package_versions": {
+        "torch": "2.13.0",
+        "vllm": "0.31.0",
+        "triton": "3.7.1",
+        "transformers": "5.17.0",
+        "numpy": "2.4.6"
+      },
+      "torch": "2.13.0+cu130",
+      "vllm": "0.31.0",
+      "triton": "3.7.1",
+      "gpu_name": "Tesla T4",
+      "torch_device_uuid": "5693fec2-3738-fadb-7bde-304f11b2424e",
+      "cuda_build": "13.0",
+      "module_paths": {
+        "fused_experts": "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/lib/python3.13/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "native": "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/lib/python3.13/site-packages/vllm/_C_stable_libtorch.abi3.so",
+        "moe_native": "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/lib/python3.13/site-packages/vllm/_moe_C_stable_libtorch.abi3.so"
+      },
+      "installed_fused_experts_source_sha256": "21860340e4b409b01666e2ba0f0edae66b0f97b859756b174b573bab895cfaf7",
+      "input_sha256": {
+        "x": "ba514fd83b65fde5b8e881f394395ebc4e04d7b78fbc3e0376b61bbb91a41a07",
+        "w13": "976d87f0b17948b76db17014ea1c48e7172cd4be9e7758e2855248a12acd9657",
+        "w2": "0d8acbabe34523a12bdca665234281bfbdea468789342de53c802caf71486e46",
+        "topk_weights": "8acc28b8717ba09c158fdefa17839b065498fb8ad844f8d394559b557c1025c3",
+        "topk_ids": "c812ca2dad9ff8c44bef4e33fb2c94d646fc7367ce0b45c0bd3ee33ef5d030a7"
+      },
+      "routing": {
+        "expert_ids": [
+          [
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          [
+            15,
+            14,
+            13,
+            12,
+            11,
+            10,
+            9,
+            8
+          ],
+          [
+            23,
+            22,
+            21,
+            20,
+            19,
+            18,
+            17,
+            16
+          ],
+          [
+            31,
+            30,
+            29,
+            28,
+            27,
+            26,
+            25,
+            24
+          ],
+          [
+            39,
+            38,
+            37,
+            36,
+            35,
+            34,
+            33,
+            32
+          ],
+          [
+            47,
+            46,
+            45,
+            44,
+            43,
+            42,
+            41,
+            40
+          ],
+          [
+            55,
+            54,
+            53,
+            52,
+            51,
+            50,
+            49,
+            48
+          ],
+          [
+            63,
+            62,
+            61,
+            60,
+            59,
+            58,
+            57,
+            56
+          ]
+        ],
+        "weights": [
+          [
+            0.15883179008960724,
+            0.143716961145401,
+            0.1300404667854309,
+            0.11766549199819565,
+            0.10646811872720718,
+            0.09633634984493256,
+            0.08716872334480286,
+            0.07887353003025055
+          ],
+          [
+            0.15883179008960724,
+            0.143716961145401,
+            0.1300404667854309,
+            0.11766549199819565,
+            0.10646811872720718,
+            0.09633634984493256,
+            0.08716872334480286,
+            0.07887353003025055
+          ],
+          [
+            0.15883179008960724,
+            0.143716961145401,
+            0.1300404667854309,
+            0.11766549199819565,
+            0.10646811872720718,
+            0.09633634984493256,
+            0.08716872334480286,
+            0.07887353003025055
+          ],
+          [
+            0.15883179008960724,
+            0.143716961145401,
+            0.1300404667854309,
+            0.11766549199819565,
+            0.10646811872720718,
+            0.09633634984493256,
+            0.08716872334480286,
+            0.07887353003025055
+          ],
+          [
+            0.15883177518844604,
+            0.1437169462442398,
+            0.13004045188426971,
+            0.11766547709703445,
+            0.10646811127662659,
+            0.09633634239435196,
+            0.08716871589422226,
+            0.07887352257966995
+          ],
+          [
+            0.15883177518844604,
+            0.1437169462442398,
+            0.13004045188426971,
+            0.11766547709703445,
+            0.10646811127662659,
+            0.09633634239435196,
+            0.08716871589422226,
+            0.07887352257966995
+          ],
+          [
+            0.15883177518844604,
+            0.1437169462442398,
+            0.13004045188426971,
+            0.11766547709703445,
+            0.10646811127662659,
+            0.09633634239435196,
+            0.08716871589422226,
+            0.07887352257966995
+          ],
+          [
+            0.15883177518844604,
+            0.1437169462442398,
+            0.13004045188426971,
+            0.11766547709703445,
+            0.10646811127662659,
+            0.09633634239435196,
+            0.08716871589422226,
+            0.07887352257966995
+          ]
+        ],
+        "source": "Known synthetic CPU routing, not observed model routing"
+      },
+      "comparison": {
+        "passed": true,
+        "nonfinite_pairs": 0,
+        "mismatching_values": 0,
+        "max_abs_error": 0.0004904270172119141,
+        "all_zero_negative_control_rejected": true
+      },
+      "cuda_kernel_events": {
+        "void vllm::moe::moe_align_block_size_small_batch_expert_kernel<int, 256>(int const*, int*, int*, int*, int*, int, int, unsigned long, int, int, bool, int*)": 1,
+        "fused_moe_kernel": 2,
+        "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)": 1,
+        "void vllm::moe::moe_sum_vec_kernel<c10::Half, int, 8, false>(c10::Half*, c10::Half const*, long, int, long, long, int const*, int const*, long, long)": 1
+      },
+      "fused_moe_cuda_event_count": 2,
+      "peak_torch_allocator_bytes": 805771264
+    },
+    {
+      "status": "PASS",
+      "gpu_index": 1,
+      "scope": "Single-device FP16 MoE; not an EP rank or serving engine",
+      "phase": "complete",
+      "timing_use": "Functional qualification only; includes first-call JIT/profiling",
+      "package_versions": {
+        "torch": "2.13.0",
+        "vllm": "0.31.0",
+        "triton": "3.7.1",
+        "transformers": "5.17.0",
+        "numpy": "2.4.6"
+      },
+      "torch": "2.13.0+cu130",
+      "vllm": "0.31.0",
+      "triton": "3.7.1",
+      "gpu_name": "Tesla T4",
+      "torch_device_uuid": "f1b66980-10e7-c069-1fdb-131023ad2344",
+      "cuda_build": "13.0",
+      "module_paths": {
+        "fused_experts": "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/lib/python3.13/site-packages/vllm/model_executor/layers/fused_moe/fused_moe.py",
+        "native": "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/lib/python3.13/site-packages/vllm/_C_stable_libtorch.abi3.so",
+        "moe_native": "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/lib/python3.13/site-packages/vllm/_moe_C_stable_libtorch.abi3.so"
+      },
+      "installed_fused_experts_source_sha256": "21860340e4b409b01666e2ba0f0edae66b0f97b859756b174b573bab895cfaf7",
+      "input_sha256": {
+        "x": "ba514fd83b65fde5b8e881f394395ebc4e04d7b78fbc3e0376b61bbb91a41a07",
+        "w13": "976d87f0b17948b76db17014ea1c48e7172cd4be9e7758e2855248a12acd9657",
+        "w2": "0d8acbabe34523a12bdca665234281bfbdea468789342de53c802caf71486e46",
+        "topk_weights": "8acc28b8717ba09c158fdefa17839b065498fb8ad844f8d394559b557c1025c3",
+        "topk_ids": "c812ca2dad9ff8c44bef4e33fb2c94d646fc7367ce0b45c0bd3ee33ef5d030a7"
+      },
+      "routing": {
+        "expert_ids": [
+          [
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          [
+            15,
+            14,
+            13,
+            12,
+            11,
+            10,
+            9,
+            8
+          ],
+          [
+            23,
+            22,
+            21,
+            20,
+            19,
+            18,
+            17,
+            16
+          ],
+          [
+            31,
+            30,
+            29,
+            28,
+            27,
+            26,
+            25,
+            24
+          ],
+          [
+            39,
+            38,
+            37,
+            36,
+            35,
+            34,
+            33,
+            32
+          ],
+          [
+            47,
+            46,
+            45,
+            44,
+            43,
+            42,
+            41,
+            40
+          ],
+          [
+            55,
+            54,
+            53,
+            52,
+            51,
+            50,
+            49,
+            48
+          ],
+          [
+            63,
+            62,
+            61,
+            60,
+            59,
+            58,
+            57,
+            56
+          ]
+        ],
+        "weights": [
+          [
+            0.15883179008960724,
+            0.143716961145401,
+            0.1300404667854309,
+            0.11766549199819565,
+            0.10646811872720718,
+            0.09633634984493256,
+            0.08716872334480286,
+            0.07887353003025055
+          ],
+          [
+            0.15883179008960724,
+            0.143716961145401,
+            0.1300404667854309,
+            0.11766549199819565,
+            0.10646811872720718,
+            0.09633634984493256,
+            0.08716872334480286,
+            0.07887353003025055
+          ],
+          [
+            0.15883179008960724,
+            0.143716961145401,
+            0.1300404667854309,
+            0.11766549199819565,
+            0.10646811872720718,
+            0.09633634984493256,
+            0.08716872334480286,
+            0.07887353003025055
+          ],
+          [
+            0.15883179008960724,
+            0.143716961145401,
+            0.1300404667854309,
+            0.11766549199819565,
+            0.10646811872720718,
+            0.09633634984493256,
+            0.08716872334480286,
+            0.07887353003025055
+          ],
+          [
+            0.15883177518844604,
+            0.1437169462442398,
+            0.13004045188426971,
+            0.11766547709703445,
+            0.10646811127662659,
+            0.09633634239435196,
+            0.08716871589422226,
+            0.07887352257966995
+          ],
+          [
+            0.15883177518844604,
+            0.1437169462442398,
+            0.13004045188426971,
+            0.11766547709703445,
+            0.10646811127662659,
+            0.09633634239435196,
+            0.08716871589422226,
+            0.07887352257966995
+          ],
+          [
+            0.15883177518844604,
+            0.1437169462442398,
+            0.13004045188426971,
+            0.11766547709703445,
+            0.10646811127662659,
+            0.09633634239435196,
+            0.08716871589422226,
+            0.07887352257966995
+          ],
+          [
+            0.15883177518844604,
+            0.1437169462442398,
+            0.13004045188426971,
+            0.11766547709703445,
+            0.10646811127662659,
+            0.09633634239435196,
+            0.08716871589422226,
+            0.07887352257966995
+          ]
+        ],
+        "source": "Known synthetic CPU routing, not observed model routing"
+      },
+      "comparison": {
+        "passed": true,
+        "nonfinite_pairs": 0,
+        "mismatching_values": 0,
+        "max_abs_error": 0.0004904270172119141,
+        "all_zero_negative_control_rejected": true
+      },
+      "cuda_kernel_events": {
+        "void vllm::moe::moe_align_block_size_small_batch_expert_kernel<int, 256>(int const*, int*, int*, int*, int*, int, int, unsigned long, int, int, bool, int*)": 1,
+        "fused_moe_kernel": 2,
+        "void vllm::act_and_mul_kernel<c10::Half, __half2, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&, float)), &(__half2 vllm::packed_silu_kernel<__half2>(__half2 const&, float)), true, true, false, false>(c10::Half*, c10::Half const*, int, float, float, float)": 1,
+        "void vllm::moe::moe_sum_vec_kernel<c10::Half, int, 8, false>(c10::Half*, c10::Half const*, long, int, long, long, int const*, int const*, long, long)": 1
+      },
+      "fused_moe_cuda_event_count": 2,
+      "peak_torch_allocator_bytes": 805771264
+    }
+  ],
+  "later_stages": "C/D/E/M NOT_EXECUTED",
+  "dependency_installation_attempted": false,
+  "scope": "Synthetic local FP16 MoE kernel only; no pretrained model, EP2 communication or serving",
+  "prerequisite_archive_sha256": "b37a822e0a89fdf7411c0d06d4c6b779064f267d97460afd8f44caa813699e92",
+  "isolated_python": "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/bin/python"
+}

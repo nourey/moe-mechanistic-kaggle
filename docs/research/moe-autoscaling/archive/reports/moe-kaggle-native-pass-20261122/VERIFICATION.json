@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-11-21T21:26:55.241646+00:00",
+  "original": "/Users/ayberk/Downloads/moe-runtime-20261121T212403Z-5a9e8e9a.zip",
+  "preserved": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/moe-kaggle-native-pass-20261122/moe-runtime-20261121T212403Z-5a9e8e9a.zip",
+  "sha256": "b37a822e0a89fdf7411c0d06d4c6b779064f267d97460afd8f44caa813699e92",
+  "crc": "PASS",
+  "internal_hashes_verified": 92,
+  "source_hashes_verified": 11,
+  "runner_commit": "f9c26266581955d4c87d47bfac9d02dd73ac9816",
+  "embedded_previous_archive_sha256": "d58dd1416e8fbc20105f82e2b6dd8d418fcb2c3ec7c615ed8445a9ca207e2772",
+  "stage_A": "PASS: isolated imports/device enumeration only",
+  "dependency_installation_attempted": false,
+  "physical_MoE_kernel": "NOT_EXECUTED",
+  "two_GPU_collective": "NOT_EXECUTED",
+  "model_or_EP2_serving": "NOT_EXECUTED",
+  "nonfatal_warning": "sitecustomize ModuleNotFoundError for wrapt remains in native stderr; command exit was zero."
+}

@@ -1,0 +1,8 @@
+{
+  "single_agent_elapsed_hours_since_source_snapshot": 2.172758454216851,
+  "accounting": "elapsed proxy; no independent human engineer-hour measurement; includes implementation/tests/review/packaging, plus initial preflight allowance",
+  "initial_preflight_allowance_hours": 0.5,
+  "ceiling_hours": 10,
+  "reported_charge_hours_rounded_up": 2.75,
+  "remaining_ceiling_hours": 7.25
+}

@@ -1,0 +1,220 @@
+Repository: https://github.com/nourey/moe-mechanistic-kaggle
+
+Existing validated commit: 1d274fcc12057fe1c6b91803fba8cef04128460e
+
+We have decided to migrate our primary four-GPU experiment from OLMoE-1B-7B to Qwen3-30B-A3B, BF16.
+
+Do not stop after producing an assessment. Inspect the existing code, make the necessary changes, implement tests, and prepare the new experimental version.
+
+Respond in Turkish.
+Do not break or overwrite the validated OLMoE experiments.
+
+Reuse:
+- Open-loop workload generation.
+- Frozen arrival schedules and content.
+- Request/owner/KV accounting.
+- C0/C1 experiment structure.
+- Reference and diagnostic modes.
+- Reproducible evidence archives.
+- Source hashes and runtime verification.
+- GPU identity and process cleanup checks.
+Introduce a separate Qwen experiment profile or version.
+
+Avoid rewriting the experiment framework.
+Model: Qwen/Qwen3-30B-A3B
+
+Precision: BF16.
+
+Target hardware: four dedicated H100 80GB GPUs on one host.
+
+Primary topology:
+- D1: GPU0 + GPU1, DP2/EP2.
+- D2: GPU2 + GPU3, DP2/EP2.
+Both groups must use separate GPU allocations and independent EP communication groups.
+
+Primary comparison:
+
+C0: D1 and D2 are resident, but new requests are sent only to D1.
+
+C1: Same topology and total offered workload; after the predefined intervention boundary, new requests can also go to D2.
+
+Existing requests must not migrate.
+
+Preserve the distinction between EP scaling and decode-group activation.
+
+Prefill and decode remain collocated. Do not describe this as a disaggregated P/D deployment.
+Inspect the actual pinned vLLM implementation and the current model observer.
+
+Verify:
+- Qwen3-30B-A3B model compatibility.
+- BF16 model loading.
+- Expert count, MoE layer count and top-k routing.
+- Physical expert placement under DP2/EP2.
+- Supported expert execution kernels.
+- Native request, scheduler and KV hooks.
+- Required tokenizer/chat-template behavior.
+- A fixed thinking-mode policy.
+- Model weight and per-GPU memory requirements.
+Replace OLMoE-specific assumptions with verified Qwen-compatible logic.
+
+Do not simply change the model name and expert count.
+
+Pin the exact model revision and verify source/configuration identity.
+
+If the old runtime is incompatible, select and pin a compatible runtime explicitly. Preserve the previous environment for OLMoE experiments.
+We prefer studying Qwen using a relevant DeepEP backend if supported by the proposed H100 topology.
+
+Investigate the actual compatibility requirements for:
+- DeepEP high-throughput.
+- DeepEP low-latency.
+- Available fallback communication backends.
+Choose the technically justified initial backend based on our workload and actual implementation support.
+
+Do not silently substitute one backend for another.
+
+If DeepEP cannot be established without physical GPU testing, implement the necessary configuration and preflight checks, and mark its status as UNVERIFIED_GPU.
+
+Do not claim that successful CPU tests establish DeepEP functionality.
+The previous 32-input/8-output workload is only a functional smoke profile.
+
+Implement a bounded capacity workload appropriate for Qwen.
+
+Suggested initial profiles:
+- Functional smoke: short input and output.
+- Decode-oriented: 128 input / 128 generated tokens.
+- Optional mixed prefill/decode control: 1024 input / 128 generated tokens.
+Treat these as initial candidates, not validated saturation settings.
+
+Make output-length policy explicit, including EOS and thinking behavior. Verify actual generated lengths.
+
+Use a constant-rate open-loop workload for the primary intervention.
+
+The C1 activation boundary must not coincide with a change in offered request rate.
+
+Implement a small, bounded capacity-range discovery procedure on the future hardware. Do not transfer the old Kaggle RPS values.
+
+Avoid automatically preserving max_num_seqs=4 if that would create an artificial admission bottleneck. Select and record defensible initial scheduler/KV limits, and retain explicit evidence of any binding configuration restriction.
+The experiment must help explain which physical restrictions change when D2 receives work.
+
+Retain or adapt:
+- Request → actual batch → token mapping.
+- Layer-specific top-k expert assignments.
+- EP-rank expert placement and actual work.
+- Active-expert distribution.
+- Native padding/tile work.
+- Expert execution intervals.
+- Dispatch/combine and collective dependencies.
+- Request-owner progress.
+- Scheduler waiting/grant transitions.
+- KV ownership and release.
+Do not interpret expert imbalance, padding or long collective durations as proven bottlenecks without supporting execution dependencies.
+
+If some hooks cannot support Qwen or a new backend, mark them UNKNOWN and document the smallest required physical qualification. Never fabricate equivalent observations.
+Maintain:
+- Identical frozen offered workload between C0/C1.
+- Full actual submission/admission/terminal accounting.
+- Independent repetitions.
+- Prespecified SLO thresholds.
+- SLO-goodput and completion progress.
+- Separate reference and diagnostic measurements.
+- Bounded runtime and safe cleanup.
+- Complete provenance and evidence ZIP.
+Analyze the same post-intervention time windows across C0 and C1, including the effect of previously accumulated D1 backlog.
+
+Do not claim D2's benefit before running the physical comparison.
+
+Preserve the historical approximately 300 ms OLMoE content/routing finding as prior evidence, not a Qwen result.
+Implement the migration and run all available CPU/static tests.
+
+The existing Kaggle T4×2 environment cannot be assumed to support BF16 Qwen3-30B-A3B EP2 loading.
+
+Do not introduce quantization or model substitution merely to make a Kaggle GPU smoke pass.
+
+Provide a GPU-free preparation/validation procedure when appropriate.
+
+Prepare a precise four-H100 smoke and main-run procedure for the future allocated environment.
+
+Update our existing experiment plan and resource proposal for Qwen, without creating excessive new documentation.
+1. Exact code changes and their reasons.
+2. New pinned model/runtime/backend configuration.
+3. CPU test results.
+4. Remaining physical GPU qualification requirements.
+5. Four-H100 launch commands.
+6. Updated workload and C0/C1 comparison procedure.
+7. Updated concise llm-d GPU request.
+8. Git commit SHA and tag.
+9. A list of genuine blockers, if any.
+Commit and push to the existing research repository.
+
+Do not execute the full GPU experiments. Do not start BLIS calibration.
+
+Our priority is a rapid, technically sound migration that preserves the existing verified infrastructure and prepares a real four-H100 MoE-specific capacity-intervention experiment.
+
+Do not create an extended research detour. Implement everything that can safely be implemented now and explicitly identify what requires physical H100 evidence.
+
+Before finalizing the Qwen3-30B-A3B migration, I want to strengthen one critical requirement.
+
+Our previous OLMoE experiments established real physical mechanisms, not merely serving performance metrics.
+
+The migration must preserve our ability to observe and validate those mechanisms.
+
+Do not declare the Qwen experiment physically qualified merely because the model loads, requests complete, or CPU tests pass.
+Preserve or re-establish the following evidence chain:
+1. Actual request and KV ownership per DP rank.
+2. Actual InputBatch request/token mapping, including prefill/decode distinction.
+3. Layer-level top-k expert routing.
+4. Global expert ID to physical GPU/EP rank placement.
+5. Real expert execution on ranks that do not own the request.
+6. Real token assignments versus dummy and padding work.
+7. Native expert execution shapes and padded/tiled workload.
+8. Dispatch, expert computation, combine and collective participation.
+9. Cross-rank dependencies and synchronization associated with group progress.
+10. Completion, scheduler progress and KV release linked to the same request identities.
+The following must remain explicit:
+- Expert assignment count is not executed computational work.
+- Active expert count is not equivalent to padded/tiled work.
+- Padded rows are not measured FLOPs or instructions.
+- Collective duration is not necessarily pure network transfer time.
+- Rank-local request ownership is not rank-local expert execution.
+- Shared batch execution cost cannot be arbitrarily assigned to individual requests.
+- Retrospectively observed routing cannot be treated as a prospective autoscaling input.
+Inspect the actual Qwen model implementation, expert kernel, routing backend, and collective paths.
+
+The existing OLMoE instrumentation was validated for TritonExperts and AllGather/ReduceScatter.
+
+Do not assume its hooks, padding formula, communication observations, or timing semantics automatically transfer to Qwen or DeepEP.
+
+For each required observation, report:
+- Existing implementation and hook.
+- Qwen-compatible implementation.
+- Static/CPU validation available now.
+- Physical GPU qualification still required.
+- Evidence coverage and limitations.
+Where possible, include a small physical numerical check establishing that remote expert computation contributes to the request owner's result, similar to our earlier OLMoE verification.
+For the primary C0/C1 comparison, ensure that diagnostics can relate:
+
+Request → Batch → Layer → Expert → EP rank → Physical execution/dependency → Request progress.
+
+At minimum, meaningful request-bearing diagnostic coverage must exist for D1 before and after D2 activation and D2 after activation, with coverage and missing observations explicitly reported.
+
+We need to investigate whether MoE-specific execution pressure actually changes when new requests are distributed to D2.
+
+Simply observing improved throughput or shorter queues is insufficient to establish a MoE-specific physical explanation.
+Classify each essential observation as:
+- VERIFIED_STATIC
+- VERIFIED_PHYSICAL
+- UNVERIFIED_GPU
+- UNSUPPORTED
+Do not silently replace unsupported measurements with inferred values.
+
+If a change of model or backend removes an essential mechanistic observation, treat that as a scientific qualification blocker for the corresponding causal claim.
+
+You may still deliver runnable experimental code, but explicitly distinguish:
+1. Functional readiness.
+2. Mechanistic observability readiness.
+3. Physical four-GPU qualification.
+Do not claim that a functional GPU smoke test proves all three.
+
+Our objective is not simply to run Qwen on four H100 GPUs. It is to retain the physical evidence necessary to explain which MoE-specific restrictions change when D2 begins processing requests.
+
+Integrate these requirements into the migration implementation and report any genuine observability gaps before declaring the experiment ready for scientific interpretation.

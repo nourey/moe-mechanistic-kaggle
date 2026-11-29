@@ -1,0 +1,10 @@
+# Verify the portable host linkage closure
+
+The outer ZIP and its SHA-256 receipt are siblings of this directory in the research artifacts. Preserve the receipt alongside the ZIP. On another machine, use Python 3, Git, unzip and shasum (or an equivalent SHA-256 utility).
+
+1. In the archive's download directory, run `shasum -a 256 -c host-gate-closure-20261104-review.zip.sha256`.
+2. Extract `unzip host-gate-closure-20261104-review.zip` into a fresh directory. Run `python3 host-gate-closure-20261104/VERIFY.py`.
+3. Inspect `runtime/REVIEW_PACKET.md`, `runtime/host-linkage.patch`, `runtime/before.json`, `runtime/after.json`, `runtime/observations.json` and the complete per-attempt logs. The original resolver archive contains module graphs, the download and checksum records, package paths and binary build information. Its inventory and source receipts allow review independently of the temporary build environment.
+4. The runtime archive retains the test commands, environment, exit codes, observed data and comparator source. Review `runtime/seeded-*/commands` and `runtime/final-replacement/runtime.command`. The existing matched regressions use Rapid seed 1104. Compile-only evidence is separate from executed tests. Rerunning the engines would require the pinned host/native baselines, accepted source deltas, catalog/registry/fixtures, Go 1.27.2, exact archived dependency inputs and fresh authorization. The portable verification itself never builds or runs either engine.
+
+SHA256SUMS inventories all payload files except itself. The outer receipt covers the whole ZIP including SHA256SUMS. The verifier checks both original archives, reconstructs the two-file patch in a temporary directory and checks retained acceptance records. Both source repositories were compared read-only during closure. The original binaries, caches and toolchain are scratch build outputs and are represented by their recorded provenance and hashes in this bundle. The gate disposition is provisional pending independent bundle examination.

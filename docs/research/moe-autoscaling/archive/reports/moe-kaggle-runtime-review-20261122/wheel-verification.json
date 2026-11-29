@@ -1,0 +1,5 @@
+{
+  "vllm_wheel": "vllm-0.31.0-cp38-abi3-manylinux_2_28_x86_64.whl",
+  "sha256": "39132b433967f0962d03d8a5f633b9bee6b32708f566c7d5637b79f8d0ef3433",
+  "dependency_selection": "See full pip-install-report.json; transitive versions recorded, not a frozen lock."
+}

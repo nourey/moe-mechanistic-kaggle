@@ -1,0 +1,50 @@
+{
+  "module_selection_identical_to_accepted_static_gate": true,
+  "module_list_byte_identical": false,
+  "module_metadata_difference": "only 14 newly reported GoModSum metadata fields; no selected version/path/other metadata change",
+  "selected": {
+    "github.com/llm-d/llm-d-router": {
+      "Path": "github.com/llm-d/llm-d-router",
+      "Version": "v0.0.0-00010101000000-000000000000",
+      "Replace": {
+        "Path": "/Users/ayberk/dev/llm-d-router",
+        "Dir": "/Users/ayberk/dev/llm-d-router",
+        "GoMod": "/Users/ayberk/dev/llm-d-router/go.mod",
+        "GoVersion": "1.27.2"
+      },
+      "Dir": "/Users/ayberk/dev/llm-d-router",
+      "GoMod": "/Users/ayberk/dev/llm-d-router/go.mod",
+      "GoVersion": "1.27.2"
+    },
+    "github.com/inference-sim/blis-schemas": {
+      "Path": "github.com/inference-sim/blis-schemas",
+      "Version": "v0.8.0",
+      "Replace": {
+        "Path": "/private/tmp/wide-ep-static-topology-20261106/schemas",
+        "Dir": "/private/tmp/wide-ep-static-topology-20261106/schemas",
+        "GoMod": "/private/tmp/wide-ep-static-topology-20261106/schemas/go.mod",
+        "GoVersion": "1.24"
+      },
+      "Dir": "/private/tmp/wide-ep-static-topology-20261106/schemas",
+      "GoMod": "/private/tmp/wide-ep-static-topology-20261106/schemas/go.mod",
+      "GoVersion": "1.24"
+    },
+    "github.com/inference-sim/blis-vllm": {
+      "Path": "github.com/inference-sim/blis-vllm",
+      "Version": "v0.32.0",
+      "Replace": {
+        "Path": "/Users/ayberk/dev/blis-vllm",
+        "Dir": "/Users/ayberk/dev/blis-vllm",
+        "GoMod": "/Users/ayberk/dev/blis-vllm/go.mod",
+        "GoVersion": "1.27.2"
+      },
+      "Dir": "/Users/ayberk/dev/blis-vllm",
+      "GoMod": "/Users/ayberk/dev/blis-vllm/go.mod",
+      "GoVersion": "1.27.2"
+    }
+  },
+  "build_info": "binary-build-info-final.stdout",
+  "binary_hash": "BINARY_SHA256.json",
+  "schema_release_status": "UNPUBLISHED additive patch over v0.8.0",
+  "network_dependency_acquisition": "NONE"
+}

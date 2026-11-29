@@ -1,0 +1,52 @@
+{
+  "command": [
+    "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "-B",
+    "/Users/ayberk/dev/moe-mechanistic-kaggle/diagnose.py",
+    "--output-root",
+    "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/moe-kaggle-env-20261121/local-macos"
+  ],
+  "exit_code": 0,
+  "scope": "Actual local macOS packaging/diagnostic check. No Kaggle session or GPU experiment.",
+  "receipt": {
+    "evidence_directory": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/moe-kaggle-env-20261121/local-macos/moe-env-20261121T203848Z-ed197f68",
+    "archive": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/moe-kaggle-env-20261121/local-macos/moe-env-20261121T203848Z-ed197f68.zip",
+    "sha256": "82e70dfcf09a2ca503cd0c57b6a5ba1cd1b98d06284caa0f30b62d11e35fac67",
+    "collection_status": "PASS",
+    "qualification": {
+      "A_environment": {
+        "status": "FAIL",
+        "scope": "Inventory/import preconditions only; no kernel or serving qualification.",
+        "reasons": [
+          "Expected two GPUs in NVIDIA inventory; actual count=0",
+          "PyTorch import failed or is unavailable; inspect torch.stderr.",
+          "vllm import failed or is missing; inspect vllm.stderr.",
+          "triton import failed or is missing; inspect triton.stderr."
+        ],
+        "warnings": []
+      },
+      "B_FP16_MOE_KERNEL": {
+        "status": "UNKNOWN",
+        "reason": "NOT_EXECUTED: review this environment evidence first."
+      },
+      "C_TWO_GPU_COMMUNICATION": {
+        "status": "UNKNOWN",
+        "reason": "NOT_EXECUTED: review this environment evidence first."
+      },
+      "D_MODEL_LOADING": {
+        "status": "UNKNOWN",
+        "reason": "NOT_EXECUTED: review this environment evidence first."
+      },
+      "E_GENUINE_DP2_EP2_SERVING": {
+        "status": "UNKNOWN",
+        "reason": "NOT_EXECUTED: review this environment evidence first."
+      },
+      "M_MECHANISTIC_MEASUREMENT": {
+        "status": "UNKNOWN",
+        "reason": "NOT_EXECUTED: review this environment evidence first."
+      }
+    }
+  },
+  "stdout": "local-diagnostic.stdout",
+  "stderr": "local-diagnostic.stderr"
+}

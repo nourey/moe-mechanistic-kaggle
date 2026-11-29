@@ -1,0 +1,102 @@
+OLMoE Stage 2 — retained physical GPU load evidence audit
+Audit date: 2026-11-23 (Europe/Istanbul)
+
+DECISION
+PASS: bounded mixed-prefill/decode load/recovery observation, request identity,
+worker-input accounting, KV ownership/release, sampled routing/padding correspondence.
+PARTIAL/OPEN: physical limiting mechanism, observer overhead, hardware capacity.
+No BLIS calibration, D2 benefit, Qwen/DeepEP qualification, M1-002 closure or G0 approval.
+
+PROVENANCE
+Original: /Users/ayberk/Downloads/moe-load-20261123T170150Z-e65b60bf.zip
+SHA256: 2c88c18c1819493a8f2e309028a25f1546dbbb500c08b3a2cf1573a3855fb40f
+78 files; ZIP CRC PASS; internal manifest 77/77.
+Nested runtime preparation CRC PASS; internal manifest 36/36.
+20 experiment source files match archived copies, Git 433c7316829118cac726bf7998e64a89ba08d2b7
+and current local source bytes. 23 guarded native files match pinned vLLM
+Git db9527a46873454610df6dbedf79a36d6bf1a7f6. This does not audit every installed source file.
+Runtime lock SHA256: 3713cff8f0c02e5e5c77d5b0ec5271c9c4cf565aea50583d08f86387f6f2e558
+Two Tesla T4s, 15360 MiB each, driver 580.178.04. FP16, DP2/EP2,
+TP1/PP1, TritonExperts + AllGather/ReduceScatter, eager, async scheduler, APC off.
+Model allenai/OLMoE-1B-7B-0924 @ 6d84c48581ece794365f2b8e9cfb043c68ade9c5.
+
+RECONSTRUCTION
+All seven retained assessments and phase/drain reports reproduced from raw records.
+127 requests completed normally, each with 8 generated tokens: 42 preparatory + 85 main.
+Actual owner, native acceptance, grant/worker InputBatch, sampled prompt/decode token rows,
+output application and request KV allocation/release chains verified by retained joins.
+Sampled decode tokens are retrospective audit information, not prospective model inputs.
+No orphan terminals or unreleased/duplicate live KV ownership in the observed domain.
+Main multi-request batches: 173. 38 sampled decode rows verified, no unknown lookahead rows.
+Common Linux CLOCK_MONOTONIC domain checked via boot ID, time namespace and clock implementation.
+This is not a globally atomic cross-rank state snapshot.
+
+TRAJECTORY
+Four phases, 25 seconds each; planned rates derived from preliminary probes:
+low_initial 0.362619 req/s: submitted 10, completed in window 9; pending 0 -> 1.
+medium 1.087858 req/s: submitted 28, completed 19; pending 1 -> 10.
+high 1.450477 req/s: submitted 37, completed 25; pending 10 -> 22.
+low_recovery 0.362619 req/s: submitted 10, completed 26; pending 22 -> 6.
+No-offer drain completed remaining six in 3.915958 seconds; pending -> 0.
+Peak outstanding was 23, distinct from the phase-boundary value 22.
+Main scheduled offer lateness: median 1.008139 ms, maximum 2.317436 ms.
+Medium native acceptances 27 and recovery 11 reflect boundary-crossing acceptance;
+all request identities reconcile. Client submissions and native admissions are different events.
+The conservative automatic medium deficit flag is false because its three cuts plateau at 10;
+it does not negate the observed increase from 1 to 10 over that phase.
+Client residence median for cohorts born in each phase: 1.995, 8.662, 15.926, 13.367 seconds.
+Thus recovery arrivals still see old backlog. No new post-drain low-load episode proves
+restoration of baseline latency or steady-state capacity.
+
+OBSERVED CONSTRAINTS
+max_num_seqs=4 per rank: reached with waiting work and spare token budget.
+Waiting-loop guard conditions appear 16 / 56 / 45 times in medium / high / recovery.
+This is an explicit scheduling restriction, not proof it is the sole cause.
+Main maximum scheduled tokens: 35 per rank versus configured 512.
+Zero allocation refusals; free KV minimum 2224, initial/final 2236, physical capacity 2237
+(one permanent null block). At most 12 request-associated blocks per rank above baseline.
+No observed KV-capacity pressure or token-budget exhaustion in this run.
+
+MOE-SPECIFIC EVIDENCE
+Complete validated two-rank stream: 256 model groups, 168 request-bearing and 88 all-dummy.
+17 diagnostic groups, of which 16 request-bearing and one all-dummy; 272 layer samples.
+544 rank/layer native padding values match independent reconstruction:
+BLOCK_SIZE_M * sum_e ceil(valid_assignments_to_local_expert_e / BLOCK_SIZE_M).
+Real rows are joined to native InputBatch; dummy/padding rows are separate.
+Example root 1/layer 0: 145/111 real assignments, 28/32 active local experts,
+BLOCK_SIZE_M=32; native aligned rows 896/1024, both exact matches.
+These are aligned-row counts passed to native execution, not measured FLOPs/instructions.
+All four offered-load phases contain real request-bearing MoE samples.
+Coverage is sparse and uneven: 10 / 2 / 2 / 1 samples, plus 2 in drain.
+Both high-phase samples and the recovery sample mix prefill and decode work.
+Do not treat CUDA intervals as pure expert/kernel/network time or a global critical path.
+Do not infer full-run mean durations from this ordinal-sampled subset.
+No new numerical remote-output ablation was collected in this load run.
+The previous ~300 ms identifiers/narrative observation remains causally unresolved.
+
+LIMITS AND WARNINGS
+Observer overhead UNKNOWN under load. Cold diagnostic mapping versus warm pilot timings
+are not a valid observer-overhead estimate. No independent repetitions or content comparison.
+Seven missing-wrapt sitecustomize errors, 25 coordinator out-of-order-stat warnings retained.
+T4 attention/sampler fallback and missing tuned Tesla_T4 MoE configuration are retained.
+Source inspection places the coordinator warnings in statistics handling; request/batch/KV
+joins pass independently, but the warnings' operational effect was not separately qualified.
+No claim that every warning is harmless or that measured capacity is hardware maximum.
+
+CLEANUP
+Shutdown returned. Owned PIDs 421,422,468,469 absent afterward.
+Both GPU post-shutdown used-memory receipts are 0 MiB. Final request KV returns to baseline.
+
+REPRODUCTION
+python3 <this-directory>/audit.py
+/opt/anaconda3/bin/python <this-directory>/plot_trajectory.py
+The audit uses verified local helpers, never unverified archived executable source.
+VERIFICATION.json contains reconstructed metrics; PADDING_RECONSTRUCTION.json has all 544
+rank/layer checks. trajectory.png/pdf depicts observed host-time state changes.
+No experiment source/canonical document modified. No new GPU execution or commit/push.
+
+PROPOSED NEXT DECISION (not implemented or authorized)
+A small matched sensitivity test using the same offered workload and observation policy,
+changing only active-request limit 4 -> 8, could discriminate configuration restriction
+from remaining execution limits. Quantitative performance claims also need a matched
+light-observer overhead control. Do not expand the instrumentation framework or infer D2 gain.

@@ -1,0 +1,1 @@
+PASS: 12-file source diff and hashes, test outcomes, and retained Real/Hosted selection receipts.

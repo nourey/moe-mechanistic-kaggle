@@ -1,0 +1,118 @@
+OLMoE active-limit sensitivity — retained GPU evidence audit
+Audit date: 2026-11-23, Europe/Istanbul
+
+VERDICT
+PASS: matched collection, source/trace identity, native ownership, terminal population,
+observed-mode request/KV/worker/MoE accounting, and cleanup.
+PARTIAL: stable causal performance improvement, observer independence, and physical bottleneck attribution.
+A collection PASS does not establish capacity superiority or measurement non-interference.
+
+PROVENANCE
+Original /Users/ayberk/Downloads/moe-load-sensitivity-20261123T180709Z-c32dd920.zip
+SHA256 30be2d820291e0ac92bf0340a9ee2cb91ccd19d83967f7b363d9fa47cf591985
+165 files, CRC PASS; internal manifest 164/164.
+Source commit 18b255594a6a1037c9c3d3e6f183ee5c4090348d; 24 retained source files match
+Git and local bytes. Native vLLM base db9527a46873454610df6dbedf79a36d6bf1a7f6;
+23 guarded source hashes per cell match. This is not an audit of every installed source file.
+Nested preparation manifest 36/36; exact runtime lock unchanged.
+Model allenai/OLMoE-1B-7B-0924 @ 6d84c48581ece794365f2b8e9cfb043c68ade9c5,
+FP16, TP1/PP1/DP2/EP2, Triton/AGRS, eager, APC/DBO/EPLB off.
+Same two T4 UUIDs throughout; fixed driver/runtime, no substituted physical hardware.
+
+MATCHING AND ACCOUNTING
+All four original 85-offer schedules reproduced by integer translation; same prompts,
+request IDs, phase boundaries, owner assignments and observer policy within each comparison.
+No capacity/rate rediscovery. All original summaries reproduced from raw logs.
+404/404 normal completions including 64 warmup; 340/340 main completions.
+Each output length was eight tokens. All main output token arrays identical across four cells.
+Actual native owners verified for every request, including reduced references.
+Balanced main ownership: DP0 43, DP1 42. Cross-process host clock provenance validated.
+Observed cells pass full request/grant/actual InputBatch/output-application/KV ownership joins.
+Reference cells intentionally expose no schedule/KV/worker/MoE observations; these are UNKNOWN,
+not zeros. They retain native acceptance and common frontend ID/chunk/terminal logs.
+Maximum client offer lateness <3.8 ms. Some native acceptance delays are seconds; these
+must not be mislabeled as slow client offering or native scheduler waiting.
+
+RESULTS (seconds; descriptive only, linear-interpolated p95)
+seq4_observed: mean=11.262935s, median=9.993234s, p95=19.500525s; high-end pending=21, peak=22; post-window drain=2.274154s
+seq8_observed: mean=10.504870s, median=9.623661s, p95=22.098133s; high-end pending=16, peak=18; post-window drain=1.817564s
+seq4_reference: mean=11.118194s, median=10.001171s, p95=19.503838s; high-end pending=21, peak=22; post-window drain=2.277479s
+seq8_reference: mean=9.751152s, median=10.741001s, p95=15.071529s; high-end pending=22, peak=23; post-window drain=1.783614s
+
+The mean decreased in both observer policies. Median changed -3.7% in observed mode,
+but +7.4% in reference mode. p95 became worse in observed mode and better in reference mode.
+At the end of 100s: each 4 cell completed 82 requests; each 8 cell completed 84.
+All completed during follow-up. High-window behavior differs strongly between the two 8 cells.
+There is no uniform dominance on all trajectory/latency metrics.
+The 85 correlated requests are not 85 independent experimental repetitions.
+
+MECHANISTIC FINDINGS (observed cells)
+Actual running limit reached 4 and 8 respectively. Source-derived active-guard conditions:
+4-cell medium/high/recovery 16/58/42; 8-cell all zero. These are guard-condition evidence,
+not a separately instrumented native branch counter or proof of an exclusive bottleneck.
+Maximum native waiting: 7 per rank at 4, 2 at 8.
+Acceptance to first positive grant call-return median: 1.829514 s vs 0.001296 s.
+Mean host-lifecycle decomposition (submit -> accept -> first positive grant call-return -> terminal):
+4 observed: 0.335235 + 3.840701 + 7.086999 = 11.262935 s.
+8 observed: 0.629012 + 0.001472 + 9.874386 = 10.504870 s.
+The post-grant remainder includes all execution, synchronization, subsequent scheduling and
+frontend return work; it is NOT pure GPU execution cost.
+This demonstrates why native waiting alone is an insufficient pressure signal.
+
+Same positive real-request token grants: 3315 in BOTH observed cells (DP0 1677, DP1 1638).
+Maximum issued tokens per rank grew from 35 to 69/70, with budget 512 unchanged.
+This counts request-owned work; dummy EP work is separate, not assumed nonexistent.
+Zero observed allocation refusals or token/input-budget exhaustion.
+KV pool capacity changed from 2237 to 2238 blocks per rank under native profiling (+1).
+Request-associated use above baseline reached 12 blocks at 4 and 23/24 at 8; drained back
+to 2236/2237 free respectively. KV capacity was not observed binding.
+992 sampled rank/layer native padding values equal independent expert-count/tile reconstruction.
+Every load phase has real request-bearing diagnostics, but high coverage is only two groups
+for 4 and one for 8. Mixed prefill/decode samples are not pure decode capacity measurements.
+No GPU FLOP/instruction or pure-network-cost claim follows from aligned-row counts.
+
+HOST INTERVALS AND CONFOUNDERS
+8 observed root 198, starting ~75.383s: host execute intervals 8.485s/8.454s on the two ranks.
+Nearly all lies after layer-0 dispatch returned and before the next layer dispatch.
+Actual native InputBatch has 38/69 real rows, seven request members per rank.
+This forward was UNSAMPLED: exact expert/compile/collective timing and routing are unavailable.
+One request submitted at 77.761s was accepted natively at 88.222s (10.461s gap).
+Do not call the 8.5s host interval a measured GPU kernel or network duration.
+
+4 observed also has a first-forward transient: host expert calls ~4.182s/3.832s,
+with same-device forward intervals ~5.034s (including possible host enqueue gaps).
+Equal 16-request warmup did not demonstrate that every later batch shape was warm.
+First-use Triton compilation/cache/host or peer waits are plausible, NOT established causes.
+Fresh processes do not by themselves prove equivalent compilation/cache state.
+The intervals and possible timing-dependent batch formation confound a simple overhead estimate.
+In particular, observed 8 has lower median but worse p95 than reference 8: do not interpret
+this as negative observer overhead or subtract it as a correction.
+
+max_num_seqs also sizes runner buffers; this is not an admission-only intervention.
+One deterministic block, fixed order, automatic cache profiling and possible clocks/thermal/JIT
+variation remain. GPU snapshots are not continuous clock/thermal measurements.
+Warnings retained: missing-wrapt 7 per cell; out-of-order coordinator stats 23/14/18/10 in
+execution order. Request/KV joins pass, but warning non-interference was not independently proven.
+Previous ~300 ms content/routing result remains causally unresolved.
+
+CLEANUP AND SCOPE
+All owned Core/worker processes absent afterward; clean shutdown in all cells.
+Original ZIP copied unchanged. No experiment source or canonical document modified.
+No new tests/GPU execution/commit/push. M1-002 remains IN_PROGRESS; G0 unapproved.
+No BLIS calibration, D2 treatment benefit, pure-decode maximum, or Qwen/DeepEP claim.
+
+NEXT DECISION (proposal only)
+Keep the mechanistic result: increasing the limit removes the observed admission restriction
+and changes batching/progress without KV exhaustion. Do not select 8 as a generally superior
+baseline or claim a measured hardware maximum from this block.
+The smallest useful follow-up should distinguish first-use/host stalls from sustained execution
+and test repeatability of the existing fixed trace. Prefer a targeted compilation/wait check and
+prespecified representative warmup/repetition over new rates, new prompts or a profiling framework.
+No new experiment or source change has been initiated by this audit.
+
+REPRODUCTION
+python3 <this directory>/audit.py
+/opt/anaconda3/bin/python <this directory>/plot.py
+Audit imports only local helpers after their bytes match the reviewed commit and archive.
+VERIFICATION.json contains raw reconstructions; PADDING_RECONSTRUCTION.json all 992 checks.
+comparison.png/pdf shows backlog and request residence versus fixed offer time.

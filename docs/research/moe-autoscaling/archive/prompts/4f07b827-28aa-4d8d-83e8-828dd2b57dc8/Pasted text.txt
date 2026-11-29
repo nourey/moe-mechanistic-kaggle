@@ -1,0 +1,155 @@
+# llm-d #1525 — Draft the First P+D1 GPU Measurement Contract
+
+We have completed four rounds of causal-mechanism and measurement-feasibility research.
+
+The latest analysis concluded that we are ready to draft a narrow physical measurement contract, but not yet ready to claim that the current functional smoke provides causal capacity characterization.
+
+**Your task is now to produce the first concrete, reviewable P+D1 GPU measurement contract.**
+
+This is a specification task only. Do not modify code, run experiments, create deployment configurations, or change canonical research files.
+
+## Objective
+
+Define the minimum reproducible GPU measurements needed to distinguish:
+
+1. Requests that cannot progress due to scheduler, KV allocation or readiness constraints.
+2. Work that is scheduled but progresses slowly due to the physical EP execution path.
+3. Transfer/readiness delays that affect decode admission.
+4. The effects of these mechanisms on actual serving performance.
+
+Do not assume a single root cause or impose predefined bottleneck scenario classes.
+
+## Scope
+
+Target the pinned Qwen3-30B-A3B P+D1, DP2/EP2, NIXL and DeepEP configuration.
+
+Preserve the distinction between:
+
+- Q: functional EP/NIXL qualification.
+- M: physical serving characterization.
+- C: later BLIS calibration.
+- S: independent simulator validation.
+- I: later six-GPU D2 intervention.
+
+The first measurement contract concerns Q-to-M readiness and M only.
+
+Do not expand it into the full D2 benchmark or a KEDA autoscaling test.
+
+## Required contract
+
+### 1. Explicit physical claims
+
+Define exactly what the first GPU measurements should establish and what they cannot establish.
+
+Separate functional correctness, scheduler-decision evidence, EP execution evidence, serving-performance evidence and causal-capacity evidence.
+
+### 2. Measurement requirements
+
+For each essential observation, specify:
+
+- Exact measured quantity and unit.
+- Source component and function.
+- Request, rank, batch or group scope.
+- Required event identity and correlation.
+- Whether the observation is already exported, internal or profiling-dependent.
+- Sampling and timestamp semantics.
+- The physical claim it can support.
+- Its limitations.
+
+Do not invent existing metrics or collectors.
+
+### 3. Client outcomes
+
+Define a request-level record including unique attempt identity, offered arrival time, streaming token timestamps, terminal status, errors, output count, TTFT and TPOT.
+
+Specify how request-level joint SLO attainment can be calculated, including the treatment of failed and timed-out requests.
+
+Do not silently assume the existing inference-perf wrapper already exports all required fields.
+
+### 4. Scheduler and KV evidence
+
+Specify the minimum bounded scheduler-decision evidence required to distinguish:
+
+- Allocation rejection.
+- Scheduler budget restriction.
+- Remote KV deferral.
+- No positive token grant.
+- Work granted but not yet executed.
+
+Avoid blanket logging of every internal operation.
+
+### 5. EP execution evidence
+
+Specify how diagnostic GPU traces from both EP ranks can be connected to the actual disaggregated request/batch being examined.
+
+Do not treat the current separate direct-rank profiler probes as traces of the P/D requests.
+
+Distinguish expert token imbalance, expert execution-time imbalance, collective waiting and actual critical-path delay.
+
+If existing profiling cannot support one of these claims, explicitly mark it unsupported and state the minimum missing information.
+
+### 6. P/D correlation
+
+Define the evidence linking client attempt, EPP/sidecar where applicable, P/D child requests, EngineCore rank, NIXL descriptor, scheduler receive completion and first positive decode grant.
+
+Do not assume identifiers or clocks from different processes are directly interchangeable.
+
+### 7. Minimal measurement phases
+
+Propose the smallest logical sequence of measurement phases, with clear entry criteria, required observations, acceptance criteria and failure conditions.
+
+Keep diagnostic profiling separate from repeated serving-performance measurements to avoid profiler-induced distortion.
+
+Do not invent performance thresholds. Define how SLO limits and the saturation knee should later be selected and measured.
+
+### 8. BLIS mapping
+
+Map each measurement to the physical BLIS component it could calibrate or independently validate.
+
+Clearly state which parameters cannot be identified from the proposed measurements.
+
+Do not begin calibration.
+
+### 9. Gaps and smallest required changes
+
+List only necessary changes, if any, to the existing measurement path.
+
+For each gap provide:
+
+- Why it blocks a specific evidence claim.
+- The smallest proposed remedy.
+- Whether existing infrastructure can be reused.
+- Whether the change belongs in the functional smoke, a separate characterization harness or a targeted diagnostic hook.
+
+Do not implement these changes.
+
+### 10. Readiness and execution environments
+
+Assess the measurement contract for:
+
+- An authorized llm-d GPU environment.
+- A technically compatible independently provided GPU environment.
+- The existing Kaggle T4×2 environment.
+
+Do not treat the Kaggle result as target EP2 performance calibration.
+
+Specify what must be true of hardware, software, model, routing, monitoring and access before the measurements are valid.
+
+## Output
+
+Respond in Turkish.
+
+Provide:
+
+1. A concise measurement-contract specification.
+2. A prioritized evidence table.
+3. Explicit pass/fail and unsupported-claim rules.
+4. The smallest implementation gaps.
+5. A clear distinction between measurements required for first P+D1 characterization and those deferred to D2 intervention.
+6. A final readiness verdict.
+
+Be precise and implementation-grounded. Reference the pinned source code and prior findings.
+
+**Do not start coding. Do not broaden the scope into another general research exercise.**
+
+The next stage after reviewing this contract will be deciding which minimal instrumentation or harness changes to implement, followed by authorized GPU execution.

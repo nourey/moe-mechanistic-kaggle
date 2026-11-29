@@ -1,0 +1,5219 @@
+{
+  "scope": "CPU fixtures with equivalent P/D1 candidate sequences",
+  "normal_log": "regression-normal.stdout",
+  "real": [
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/prefill-first",
+      "line": 1940,
+      "record": {
+        "Role": "prefill",
+        "Cursor": 0,
+        "SelectedIndex": 0,
+        "OrderedCandidates": [
+          {
+            "Group": "P",
+            "Rank": 0,
+            "Address": "ADDRESS_562ae54e8151:8000"
+          },
+          {
+            "Group": "P",
+            "Rank": 1,
+            "Address": "ADDRESS_562ae54e8151:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "P",
+          "Rank": 0,
+          "Address": "ADDRESS_562ae54e8151:8000"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/prefill-first",
+      "line": 1941,
+      "record": {
+        "Role": "decode",
+        "Cursor": 0,
+        "SelectedIndex": 0,
+        "OrderedCandidates": [
+          {
+            "Group": "D1",
+            "Rank": 0,
+            "Address": "ADDRESS_cbb122b02f23:8000"
+          },
+          {
+            "Group": "D1",
+            "Rank": 1,
+            "Address": "ADDRESS_cbb122b02f23:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "D1",
+          "Rank": 0,
+          "Address": "ADDRESS_cbb122b02f23:8000"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/prefill-first",
+      "line": 1942,
+      "record": {
+        "Role": "prefill",
+        "Cursor": 1,
+        "SelectedIndex": 1,
+        "OrderedCandidates": [
+          {
+            "Group": "P",
+            "Rank": 0,
+            "Address": "ADDRESS_562ae54e8151:8000"
+          },
+          {
+            "Group": "P",
+            "Rank": 1,
+            "Address": "ADDRESS_562ae54e8151:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "P",
+          "Rank": 1,
+          "Address": "ADDRESS_562ae54e8151:8001"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/prefill-first",
+      "line": 1943,
+      "record": {
+        "Role": "decode",
+        "Cursor": 1,
+        "SelectedIndex": 1,
+        "OrderedCandidates": [
+          {
+            "Group": "D1",
+            "Rank": 0,
+            "Address": "ADDRESS_cbb122b02f23:8000"
+          },
+          {
+            "Group": "D1",
+            "Rank": 1,
+            "Address": "ADDRESS_cbb122b02f23:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "D1",
+          "Rank": 1,
+          "Address": "ADDRESS_cbb122b02f23:8001"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/prefill-first",
+      "line": 1944,
+      "record": {
+        "Role": "prefill",
+        "Cursor": 2,
+        "SelectedIndex": 0,
+        "OrderedCandidates": [
+          {
+            "Group": "P",
+            "Rank": 0,
+            "Address": "ADDRESS_562ae54e8151:8000"
+          },
+          {
+            "Group": "P",
+            "Rank": 1,
+            "Address": "ADDRESS_562ae54e8151:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "P",
+          "Rank": 0,
+          "Address": "ADDRESS_562ae54e8151:8000"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/prefill-first",
+      "line": 1945,
+      "record": {
+        "Role": "decode",
+        "Cursor": 2,
+        "SelectedIndex": 0,
+        "OrderedCandidates": [
+          {
+            "Group": "D1",
+            "Rank": 0,
+            "Address": "ADDRESS_cbb122b02f23:8000"
+          },
+          {
+            "Group": "D1",
+            "Rank": 1,
+            "Address": "ADDRESS_cbb122b02f23:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "D1",
+          "Rank": 0,
+          "Address": "ADDRESS_cbb122b02f23:8000"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/prefill-first",
+      "line": 1946,
+      "record": {
+        "Role": "prefill",
+        "Cursor": 3,
+        "SelectedIndex": 1,
+        "OrderedCandidates": [
+          {
+            "Group": "P",
+            "Rank": 0,
+            "Address": "ADDRESS_562ae54e8151:8000"
+          },
+          {
+            "Group": "P",
+            "Rank": 1,
+            "Address": "ADDRESS_562ae54e8151:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "P",
+          "Rank": 1,
+          "Address": "ADDRESS_562ae54e8151:8001"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/prefill-first",
+      "line": 1947,
+      "record": {
+        "Role": "decode",
+        "Cursor": 3,
+        "SelectedIndex": 1,
+        "OrderedCandidates": [
+          {
+            "Group": "D1",
+            "Rank": 0,
+            "Address": "ADDRESS_cbb122b02f23:8000"
+          },
+          {
+            "Group": "D1",
+            "Rank": 1,
+            "Address": "ADDRESS_cbb122b02f23:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "D1",
+          "Rank": 1,
+          "Address": "ADDRESS_cbb122b02f23:8001"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/prefill-first",
+      "line": 1948,
+      "record": {
+        "Role": "prefill",
+        "Cursor": 4,
+        "SelectedIndex": 0,
+        "OrderedCandidates": [
+          {
+            "Group": "P",
+            "Rank": 0,
+            "Address": "ADDRESS_562ae54e8151:8000"
+          },
+          {
+            "Group": "P",
+            "Rank": 1,
+            "Address": "ADDRESS_562ae54e8151:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "P",
+          "Rank": 0,
+          "Address": "ADDRESS_562ae54e8151:8000"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/prefill-first",
+      "line": 1949,
+      "record": {
+        "Role": "decode",
+        "Cursor": 4,
+        "SelectedIndex": 0,
+        "OrderedCandidates": [
+          {
+            "Group": "D1",
+            "Rank": 0,
+            "Address": "ADDRESS_cbb122b02f23:8000"
+          },
+          {
+            "Group": "D1",
+            "Rank": 1,
+            "Address": "ADDRESS_cbb122b02f23:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "D1",
+          "Rank": 0,
+          "Address": "ADDRESS_cbb122b02f23:8000"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/prefill-first",
+      "line": 1950,
+      "record": {
+        "Role": "prefill",
+        "Cursor": 5,
+        "SelectedIndex": 1,
+        "OrderedCandidates": [
+          {
+            "Group": "P",
+            "Rank": 0,
+            "Address": "ADDRESS_562ae54e8151:8000"
+          },
+          {
+            "Group": "P",
+            "Rank": 1,
+            "Address": "ADDRESS_562ae54e8151:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "P",
+          "Rank": 1,
+          "Address": "ADDRESS_562ae54e8151:8001"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/prefill-first",
+      "line": 1951,
+      "record": {
+        "Role": "decode",
+        "Cursor": 5,
+        "SelectedIndex": 1,
+        "OrderedCandidates": [
+          {
+            "Group": "D1",
+            "Rank": 0,
+            "Address": "ADDRESS_cbb122b02f23:8000"
+          },
+          {
+            "Group": "D1",
+            "Rank": 1,
+            "Address": "ADDRESS_cbb122b02f23:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "D1",
+          "Rank": 1,
+          "Address": "ADDRESS_cbb122b02f23:8001"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/decode-first",
+      "line": 1953,
+      "record": {
+        "Role": "prefill",
+        "Cursor": 0,
+        "SelectedIndex": 0,
+        "OrderedCandidates": [
+          {
+            "Group": "P",
+            "Rank": 0,
+            "Address": "ADDRESS_562ae54e8151:8000"
+          },
+          {
+            "Group": "P",
+            "Rank": 1,
+            "Address": "ADDRESS_562ae54e8151:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "P",
+          "Rank": 0,
+          "Address": "ADDRESS_562ae54e8151:8000"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/decode-first",
+      "line": 1954,
+      "record": {
+        "Role": "decode",
+        "Cursor": 0,
+        "SelectedIndex": 0,
+        "OrderedCandidates": [
+          {
+            "Group": "D1",
+            "Rank": 0,
+            "Address": "ADDRESS_cbb122b02f23:8000"
+          },
+          {
+            "Group": "D1",
+            "Rank": 1,
+            "Address": "ADDRESS_cbb122b02f23:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "D1",
+          "Rank": 0,
+          "Address": "ADDRESS_cbb122b02f23:8000"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/decode-first",
+      "line": 1955,
+      "record": {
+        "Role": "prefill",
+        "Cursor": 1,
+        "SelectedIndex": 1,
+        "OrderedCandidates": [
+          {
+            "Group": "P",
+            "Rank": 0,
+            "Address": "ADDRESS_562ae54e8151:8000"
+          },
+          {
+            "Group": "P",
+            "Rank": 1,
+            "Address": "ADDRESS_562ae54e8151:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "P",
+          "Rank": 1,
+          "Address": "ADDRESS_562ae54e8151:8001"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/decode-first",
+      "line": 1956,
+      "record": {
+        "Role": "decode",
+        "Cursor": 1,
+        "SelectedIndex": 1,
+        "OrderedCandidates": [
+          {
+            "Group": "D1",
+            "Rank": 0,
+            "Address": "ADDRESS_cbb122b02f23:8000"
+          },
+          {
+            "Group": "D1",
+            "Rank": 1,
+            "Address": "ADDRESS_cbb122b02f23:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "D1",
+          "Rank": 1,
+          "Address": "ADDRESS_cbb122b02f23:8001"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/decode-first",
+      "line": 1957,
+      "record": {
+        "Role": "prefill",
+        "Cursor": 2,
+        "SelectedIndex": 0,
+        "OrderedCandidates": [
+          {
+            "Group": "P",
+            "Rank": 0,
+            "Address": "ADDRESS_562ae54e8151:8000"
+          },
+          {
+            "Group": "P",
+            "Rank": 1,
+            "Address": "ADDRESS_562ae54e8151:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "P",
+          "Rank": 0,
+          "Address": "ADDRESS_562ae54e8151:8000"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/decode-first",
+      "line": 1958,
+      "record": {
+        "Role": "decode",
+        "Cursor": 2,
+        "SelectedIndex": 0,
+        "OrderedCandidates": [
+          {
+            "Group": "D1",
+            "Rank": 0,
+            "Address": "ADDRESS_cbb122b02f23:8000"
+          },
+          {
+            "Group": "D1",
+            "Rank": 1,
+            "Address": "ADDRESS_cbb122b02f23:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "D1",
+          "Rank": 0,
+          "Address": "ADDRESS_cbb122b02f23:8000"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/decode-first",
+      "line": 1959,
+      "record": {
+        "Role": "prefill",
+        "Cursor": 3,
+        "SelectedIndex": 1,
+        "OrderedCandidates": [
+          {
+            "Group": "P",
+            "Rank": 0,
+            "Address": "ADDRESS_562ae54e8151:8000"
+          },
+          {
+            "Group": "P",
+            "Rank": 1,
+            "Address": "ADDRESS_562ae54e8151:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "P",
+          "Rank": 1,
+          "Address": "ADDRESS_562ae54e8151:8001"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/decode-first",
+      "line": 1960,
+      "record": {
+        "Role": "decode",
+        "Cursor": 3,
+        "SelectedIndex": 1,
+        "OrderedCandidates": [
+          {
+            "Group": "D1",
+            "Rank": 0,
+            "Address": "ADDRESS_cbb122b02f23:8000"
+          },
+          {
+            "Group": "D1",
+            "Rank": 1,
+            "Address": "ADDRESS_cbb122b02f23:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "D1",
+          "Rank": 1,
+          "Address": "ADDRESS_cbb122b02f23:8001"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/decode-first",
+      "line": 1961,
+      "record": {
+        "Role": "prefill",
+        "Cursor": 4,
+        "SelectedIndex": 0,
+        "OrderedCandidates": [
+          {
+            "Group": "P",
+            "Rank": 0,
+            "Address": "ADDRESS_562ae54e8151:8000"
+          },
+          {
+            "Group": "P",
+            "Rank": 1,
+            "Address": "ADDRESS_562ae54e8151:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "P",
+          "Rank": 0,
+          "Address": "ADDRESS_562ae54e8151:8000"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/decode-first",
+      "line": 1962,
+      "record": {
+        "Role": "decode",
+        "Cursor": 4,
+        "SelectedIndex": 0,
+        "OrderedCandidates": [
+          {
+            "Group": "D1",
+            "Rank": 0,
+            "Address": "ADDRESS_cbb122b02f23:8000"
+          },
+          {
+            "Group": "D1",
+            "Rank": 1,
+            "Address": "ADDRESS_cbb122b02f23:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "D1",
+          "Rank": 0,
+          "Address": "ADDRESS_cbb122b02f23:8000"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/decode-first",
+      "line": 1963,
+      "record": {
+        "Role": "prefill",
+        "Cursor": 5,
+        "SelectedIndex": 1,
+        "OrderedCandidates": [
+          {
+            "Group": "P",
+            "Rank": 0,
+            "Address": "ADDRESS_562ae54e8151:8000"
+          },
+          {
+            "Group": "P",
+            "Rank": 1,
+            "Address": "ADDRESS_562ae54e8151:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "P",
+          "Rank": 1,
+          "Address": "ADDRESS_562ae54e8151:8001"
+        }
+      }
+    },
+    {
+      "test": "TestResearchConfiguredDeterministicRankPicker/decode-first",
+      "line": 1964,
+      "record": {
+        "Role": "decode",
+        "Cursor": 5,
+        "SelectedIndex": 1,
+        "OrderedCandidates": [
+          {
+            "Group": "D1",
+            "Rank": 0,
+            "Address": "ADDRESS_cbb122b02f23:8000"
+          },
+          {
+            "Group": "D1",
+            "Rank": 1,
+            "Address": "ADDRESS_cbb122b02f23:8001"
+          }
+        ],
+        "Selected": {
+          "Group": "D1",
+          "Rank": 1,
+          "Address": "ADDRESS_cbb122b02f23:8001"
+        }
+      }
+    }
+  ],
+  "hosted": [
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/0",
+      "line": 1202,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_0",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 0,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 0,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/0",
+      "line": 1203,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_1",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 1,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 1,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/0",
+      "line": 1204,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_2",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 2,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 2,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/0",
+      "line": 1205,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_3",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 3,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 3,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/0",
+      "line": 1206,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_4",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 4,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 4,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/0",
+      "line": 1207,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_5",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 5,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 5,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/0",
+      "line": 1208,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_6",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 6,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 6,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/0",
+      "line": 1209,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_7",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 7,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 7,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/0",
+      "line": 1210,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_8",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 8,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 8,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/0",
+      "line": 1211,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_9",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 9,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 9,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/0",
+      "line": 1212,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_10",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 10,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 10,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/0",
+      "line": 1213,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_11",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 11,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 11,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/1",
+      "line": 1222,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_0",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 0,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 0,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/1",
+      "line": 1223,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_1",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 1,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 1,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/1",
+      "line": 1224,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_2",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 2,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 2,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/1",
+      "line": 1225,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_3",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 3,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 3,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/1",
+      "line": 1226,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_4",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 4,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 4,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/1",
+      "line": 1227,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_5",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 5,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 5,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/1",
+      "line": 1228,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_6",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 6,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 6,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/1",
+      "line": 1229,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_7",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 7,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 7,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/1",
+      "line": 1230,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_8",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 8,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 8,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/1",
+      "line": 1231,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_9",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 9,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 9,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/1",
+      "line": 1232,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_10",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 10,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 10,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/decode-first/1",
+      "line": 1233,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_11",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 11,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 11,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/0",
+      "line": 1243,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_0",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 0,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 0,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/0",
+      "line": 1244,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_1",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 1,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 1,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/0",
+      "line": 1245,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_2",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 2,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 2,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/0",
+      "line": 1246,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_3",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 3,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 3,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/0",
+      "line": 1247,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_4",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 4,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 4,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/0",
+      "line": 1248,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_5",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 5,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 5,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/0",
+      "line": 1249,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_6",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 6,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 6,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/0",
+      "line": 1250,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_7",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 7,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 7,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/0",
+      "line": 1251,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_8",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 8,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 8,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/0",
+      "line": 1252,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_9",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 9,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 9,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/0",
+      "line": 1253,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_10",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 10,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 10,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/0",
+      "line": 1254,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_11",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 11,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 11,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/1",
+      "line": 1263,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_0",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 0,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 0,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/1",
+      "line": 1264,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_1",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 1,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 1,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/1",
+      "line": 1265,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_2",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 2,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 2,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/1",
+      "line": 1266,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_3",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 3,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 3,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/1",
+      "line": 1267,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_4",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 4,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 4,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/1",
+      "line": 1268,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_5",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 5,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 5,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/1",
+      "line": 1269,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_6",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 6,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 6,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/1",
+      "line": 1270,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_7",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 7,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 7,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/1",
+      "line": 1271,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_8",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 8,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 8,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/1",
+      "line": 1272,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_9",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 9,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 9,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/1",
+      "line": 1273,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_10",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 10,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 0,
+                "Address": "ADDRESS_562ae54e8151:8000"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 10,
+              "SelectedIndex": 0,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 0,
+                "Address": "ADDRESS_cbb122b02f23:8000"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          },
+          "ADDRESS_cbb122b02f23:8000": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 0
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8000",
+        "Prefill": "ADDRESS_562ae54e8151:8000",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    },
+    {
+      "test": "TestHostedE0DeterministicRankPicker/prefill-first/1",
+      "line": 1274,
+      "record": {
+        "HostedEligibility": {
+          "RequestID": "request_11",
+          "Scope": "blis-hosted-e0-v1",
+          "AuthorityIncarnation": "simulated-authority-run-1",
+          "ProviderIdentity": "simulated-discovery-run-1",
+          "Provenance": "explicit CPU run; restart invalidates run and requires new authority incarnation",
+          "Generation": 4,
+          "Epoch": 0,
+          "PrefillObservedGeneration": 4,
+          "DecodeObservedGeneration": 4,
+          "PrefillCandidates": [
+            "ADDRESS_562ae54e8151:8000",
+            "ADDRESS_562ae54e8151:8001"
+          ],
+          "DecodeCandidates": [
+            "ADDRESS_cbb122b02f23:8000",
+            "ADDRESS_cbb122b02f23:8001"
+          ],
+          "RankSelections": [
+            {
+              "Role": "prefill",
+              "Cursor": 11,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                },
+                {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "P",
+                "Rank": 1,
+                "Address": "ADDRESS_562ae54e8151:8001"
+              }
+            },
+            {
+              "Role": "decode",
+              "Cursor": 11,
+              "SelectedIndex": 1,
+              "OrderedCandidates": [
+                {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                },
+                {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              ],
+              "Selected": {
+                "Group": "D1",
+                "Rank": 1,
+                "Address": "ADDRESS_cbb122b02f23:8001"
+              }
+            }
+          ]
+        },
+        "SyntheticRanks": {
+          "ADDRESS_562ae54e8151:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "p",
+            "Group": "P",
+            "Incarnation": "static-fixture-p",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          },
+          "ADDRESS_cbb122b02f23:8001": {
+            "Scope": "blis-synthetic-pod-v1",
+            "Pod": "d1",
+            "Group": "D1",
+            "Incarnation": "static-fixture-d1",
+            "Provenance": "synthetic logical address fixture; no inference readiness",
+            "Rank": 1
+          }
+        },
+        "Endpoint": "ADDRESS_cbb122b02f23:8001",
+        "Prefill": "ADDRESS_562ae54e8151:8001",
+        "Encoders": null,
+        "Scores": null,
+        "IncomingModel": "test-model",
+        "TargetModel": "test-model"
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "stage_order": "decode-first",
+      "hosted_repeat": 0,
+      "matched_requests": 6,
+      "matched_role_receipts": 12
+    },
+    {
+      "stage_order": "decode-first",
+      "hosted_repeat": 1,
+      "matched_requests": 6,
+      "matched_role_receipts": 12
+    },
+    {
+      "stage_order": "prefill-first",
+      "hosted_repeat": 0,
+      "matched_requests": 6,
+      "matched_role_receipts": 12
+    },
+    {
+      "stage_order": "prefill-first",
+      "hosted_repeat": 1,
+      "matched_requests": 6,
+      "matched_role_receipts": 12
+    }
+  ],
+  "legacy_maxscore_decisions_equal": 48
+}

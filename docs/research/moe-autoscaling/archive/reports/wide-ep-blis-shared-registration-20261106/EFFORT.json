@@ -1,0 +1,10 @@
+{
+  "precheck_started_utc": "2026-11-06T15:46:22.194827+00:00",
+  "packaging_time_utc": "2026-11-06T17:21:26.572830+00:00",
+  "measured_elapsed_hours": 1.5845494452777777,
+  "pre_precheck_unmeasured_preflight_allowance_hours": 0.25,
+  "conservative_budget_charge_hours_rounded_up": 2.0,
+  "budget_ceiling_hours": 8,
+  "remaining_hours_on_conservative_charge": 6.0,
+  "basis": "Single-agent elapsed session time, including waits; 15-minute allowance covers initial context/preflight before timestamped receipt. No claim of separately measured human labor."
+}

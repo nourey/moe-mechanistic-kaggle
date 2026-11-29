@@ -1,0 +1,92 @@
+{
+  "template_schema_version": 2,
+  "protocol_id": "wide-ep-fd001-prereg-v0.2.0",
+  "status": "TEMPLATE_NOT_FROZEN",
+  "no_execution_or_approval_implied": true,
+  "freeze_id": null,
+  "stage": "S_OR_I",
+  "protocol_and_approval_manifest_sha256": null,
+  "post_C_eval_lock_sha256": null,
+  "allowed_C_inputs_and_static_manifest_sha256": null,
+  "forbidden_outcome_inputs": [
+    "Q performance",
+    "S/I outcome state or batching",
+    "realized treatment route/completion/expert trajectory",
+    "measured heldout prehistory queues",
+    "actual heldout send timestamps as replacement arrival input",
+    "successful-admission-only or sent-only outcome subset",
+    "intervention observations to select g_ref or usefulness margin"
+  ],
+  "models": [
+    {
+      "model_id": "BLIS",
+      "source_build_parameter_and_analysis_hashes": null,
+      "information_budget_hash": null,
+      "deterministic_given_inputs": null,
+      "fixed_final_MC_K": null,
+      "MC_seeds_and_coupling_hash": null,
+      "Q_MC_primitive_registry": null,
+      "calibration_parameter_sensitivity_recipe": null,
+      "arm_and_effect_prediction_artifact_hash": null,
+      "classification_and_uncertainty_artifact_hash": null
+    },
+    {
+      "model_id": "SIMPLER_BASELINE",
+      "source_build_parameter_and_analysis_hashes": null,
+      "information_budget_hash": null,
+      "deterministic_given_inputs": null,
+      "fixed_final_MC_K": null,
+      "MC_seeds_and_coupling_hash": null,
+      "Q_MC_primitive_registry": null,
+      "calibration_parameter_sensitivity_recipe": null,
+      "arm_and_effect_prediction_artifact_hash": null,
+      "classification_and_uncertainty_artifact_hash": null
+    }
+  ],
+  "prediction_required_fields": [
+    "all_arm_absolute_GP_and_deadline_outcomes",
+    "TTFT_TPOT_and_censoring",
+    "queue_rank_group_traces_and_peaks",
+    "KV_reservations_free_pressure_and_preemption",
+    "source_pin_transfer_and_admission_times",
+    "intent_aligned_effects",
+    "primitive_composite_inputs",
+    "usefulness_harm_or_inconclusive_class",
+    "MC_bounds_and_unsupported_flags",
+    "frozen_u_h_reference_and_error_budgets",
+    "guarded_pre_GPU_classification_using_same_u",
+    "ascertainment_bounds_and_censoring_assumptions",
+    "fixed_n_precision_and_resource_plan_hash",
+    "37_claim_or_approved_expanded_registry_hash"
+  ],
+  "confidence_registry": {
+    "alpha_run_proposal": 0.04,
+    "alpha_mc_proposal": 0.01,
+    "I_GPU_effect_claims": 4,
+    "I_model_signed_effect_error_claims": 8,
+    "I_model_absolute_effect_error_claims": 8,
+    "I_model_mechanism_composite_claims": 8,
+    "S_model_physical_composite_claims": 6,
+    "total_GPU_scalar_claims": 37,
+    "primitive_budgets_and_normalizers": null,
+    "chosen_CI_method_and_sensitivity_rule": null,
+    "BLIS_only_internal_physics_composite_claims": 3,
+    "GPU_sampling_MC_and_observation_bounds_applied_once": true,
+    "harm_claims_default": "DESCRIPTIVE_UNLESS_PROSPECTIVELY_REGISTERED",
+    "final_methodological_signoff": null
+  },
+  "access_control": {
+    "sealed_before_outcome_access_at": null,
+    "signoff_reference": null,
+    "outcome_owner_or_custodian": null,
+    "unblinding_authorization_and_time": null,
+    "append_only_exposure_log_hash": null
+  },
+  "failed_or_revised_release": {
+    "supersedes_freeze_id": null,
+    "reason": null,
+    "consumed_holdout_lineages": [],
+    "fresh_unexposed_evaluation_manifest_sha256": null
+  },
+  "supersedes_unaccepted_template_version": 1
+}

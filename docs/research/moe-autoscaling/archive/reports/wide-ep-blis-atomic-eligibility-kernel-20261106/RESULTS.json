@@ -1,0 +1,56 @@
+{
+  "seam-before": {
+    "exit_code": 1,
+    "pass_functions": 0,
+    "fail_functions": 0,
+    "skip_functions": 0
+  },
+  "focused": {
+    "exit_code": 1,
+    "pass_functions": 1,
+    "fail_functions": 0,
+    "skip_functions": 0
+  },
+  "focused-fixed": {
+    "exit_code": 0,
+    "pass_functions": 12,
+    "fail_functions": 0,
+    "skip_functions": 0
+  },
+  "regressions": {
+    "exit_code": 0,
+    "pass_functions": 163,
+    "fail_functions": 0,
+    "skip_functions": 0
+  },
+  "race": {
+    "exit_code": 0,
+    "pass_functions": 163,
+    "fail_functions": 0,
+    "skip_functions": 0
+  },
+  "mutation": {
+    "exit_code": 1,
+    "pass_functions": 0,
+    "fail_functions": 1,
+    "skip_functions": 0
+  },
+  "final-regressions": {
+    "exit_code": 0,
+    "pass_functions": 163,
+    "fail_functions": 0,
+    "skip_functions": 0
+  },
+  "final-race": {
+    "exit_code": 0,
+    "pass_functions": 163,
+    "fail_functions": 0,
+    "skip_functions": 0
+  },
+  "final-mutation": {
+    "exit_code": 1,
+    "pass_functions": 0,
+    "fail_functions": 1,
+    "skip_functions": 0
+  }
+}

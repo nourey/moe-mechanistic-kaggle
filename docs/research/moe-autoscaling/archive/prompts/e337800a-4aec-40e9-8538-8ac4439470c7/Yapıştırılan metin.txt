@@ -1,0 +1,146 @@
+We need to align on the next execution strategy for llm-d #1525 Wide-EP / BLIS and continue making progress without unnecessary waiting.
+
+We propose **two parallel GPU workstreams**, both serving the established Q → C → S → signal discovery → I research program.
+
+Your first responsibility is to **challenge the proposal independently**, not simply agree with it. If there are no blocking objections, proceed immediately with bounded local preparation.
+
+## Workstream A — Kaggle 2×T4 integration laboratory
+
+Available environment: Kaggle notebook with 2 NVIDIA T4 GPUs (16 GB VRAM each).
+
+Proposed goals:
+
+1. Verify CUDA, GPU architecture, driver, Python, PyTorch, vLLM 0.31 and NIXL/UCX compatibility.
+2. Determine whether a small Qwen model (initial candidate Qwen3-0.6B, FP16) can run in a 1P + 1D configuration.
+3. Reuse existing vLLM NIXL integration tests before introducing custom code.
+4. Test a real KV-cache transfer, preferably using the actual llm-d sidecar path if feasible.
+5. Preserve evidence: GPU/device information, effective config, exact source revision, producer/consumer identity, request ID, transfer success/failure, NIXL READ evidence and terminal output.
+
+Important constraints:
+
+- T4 does not provide the target BF16/Hopper/DeepEP HT environment.
+- Never claim that this qualifies Qwen3-30B-A3B EP2 or our physical Q experiment.
+- Do not assume the installed NIXL/UCX build supports Kaggle or that network/IPC restrictions are compatible.
+- Distinguish real GPU-backed KV transfer from HTTP completion, simulated transfer, and CPU-only fallback.
+- Establish a short feasibility gate: if the exact compatible backend cannot work on Kaggle, document the blocker and stop investigating that path. Do not spend effort on major compatibility patches.
+- Preserve existing Kaggle experiments and notebooks unrelated to #1525.
+
+## Workstream B — llm-d GitHub Actions GPU research path
+
+Reuse existing llm-d infrastructure rather than building a new framework.
+
+Relevant assets include:
+
+- Existing CKS/OpenShift Wide-EP GPU workflows.
+- Existing P/D disaggregation guide.
+- `llm-d-benchmark` Kustomize, scenario and specification mechanisms.
+- Existing NIXL microbenchmark and vLLM integration tests.
+- Our research overlay under `config/deployments/research/wide-ep-blis/`.
+
+Proposed progression:
+
+1. Minimal 2-GPU 1P/1D NIXL smoke using actual llm-d serving components.
+2. Optional separate two-GPU DeepEP diagnostic if necessary.
+3. Four-GPU P+D1 Qwen3-30B-A3B BF16, TP1/PP1/DP2/EP2 physical smoke.
+4. Six-GPU P+D1+D2 physical Q-FUNCTIONAL after real readiness and admission prerequisites are met.
+
+Investigate whether the first smoke needs a distinct workflow or whether a narrow scenario/overlay adaptation is enough.
+
+Keep existing GitHub Actions authentication, runner, teardown and benchmark infrastructure.
+
+Avoid interrupting nightly workflows or using shared namespaces.
+
+Do not assume that workflow success establishes actual NIXL READ or EP2 collective behavior without appropriate evidence.
+
+## Stage 1 — Independent decision challenge
+
+Before implementation, critically evaluate:
+
+A. Does Kaggle 2×T4 realistically support the proposed NIXL test on our pinned software stack?
+
+B. Is a separate 2-GPU P/D smoke valuable enough, or should we move directly to 4-GPU physical Q preparation?
+
+C. Can both workstreams advance independently without creating duplicate deployment logic or inconsistent source versions?
+
+D. Are we missing any critical assumptions about model support, DeepEP backends, NIXL transport, GPU placement, credentials or workflow execution?
+
+E. Does this plan preserve the scientific separation of Q, C, S and I?
+
+F. Is any proposed task unnecessary for reaching the first physical qualification?
+
+Return a clear verdict per workstream:
+
+- ACCEPT
+- ACCEPT WITH CHANGES
+- REJECT
+
+Identify blocking versus nonblocking objections.
+
+## Stage 2 — Continue immediately if not blocked
+
+If a workstream is ACCEPT or ACCEPT WITH CHANGES and the changes are within the established scope, proceed with its **minimal local preparation**. Do not wait for the other workstream.
+
+For Kaggle:
+
+- Prepare a reproducible, uploadable compatibility/smoke notebook or equivalent minimal test bundle.
+- First run static and CPU-side checks available locally.
+- Document the exact Kaggle GPU settings, dependency requirements, test commands, expected artifacts, and explicit success/failure assertions.
+- Do not claim tests ran on Kaggle unless they actually ran.
+- Do not access or alter unrelated Kaggle experiments.
+
+For GitHub Actions:
+
+- Identify the smallest implementation brief and exact file changes for the selected 2-GPU smoke.
+- Prepare the isolated research scenario/overlay locally if no blocking architecture decision remains.
+- Run available local Kustomize/render/static validation.
+- Do not alter production/nightly behavior.
+- Do not introduce a generic CI framework.
+- Preserve existing research source pins and distinguish the small-model diagnostic stack from the Qwen3-30B target stack.
+
+Use one writer per repository/file area and independent read-only review after changes. Preserve unrelated working-tree modifications.
+
+If an important architecture choice cannot be resolved from evidence, stop that particular implementation and report the decision needed. Continue independent safe tasks.
+
+## Non-negotiable authorization boundaries
+
+- No GitHub Actions dispatch.
+- No actual cluster allocation or GPU consumption.
+- No paid resource usage.
+- No commits, pushes, PR creation or GitHub comments.
+- No silently approved G0, FD-001, preregistration or Q execution.
+- No production ENABLE_D2 activation.
+- No fitting BLIS on Q qualification evidence.
+- Do not rewrite historical evidence or broaden research scope.
+
+Our approval here is for **the two-track preparation strategy and bounded local work**, not for GPU execution or unreviewed architecture changes.
+
+## Stage 3 — Research plan and acceptance gates
+
+Reconfirm the exact milestones:
+
+**Q:** Physical correctness of serving topology, EP2, NIXL, identity, ownership and complete-group E0/E1 behavior.
+
+**C:** Calibrate BLIS only using approved D1-only training/calibration data.
+
+**S:** Evaluate frozen BLIS predictions against independent D1-only holdout data and simple comparators.
+
+**Signal discovery:** Freeze the candidate prediction of incremental SLO-goodput from admitting D2, using only allowed information available before the intervention.
+
+**I:** Use matched, repeated, six-GPU resident E0/E1 interventions. Compare predicted and observed incremental SLO-goodput, error intervals and decision usefulness against simple baselines.
+
+Explicitly distinguish physical qualification, predictive validity, causal intervention and future cold-start autoscaling control-loop validation.
+
+## Final report (Turkish)
+
+Provide:
+
+1. Your independent verdict and strongest technical objections.
+2. Any changes to our proposed strategy.
+3. Workstream A status: compatibility assessment, prepared artifacts and next runnable Kaggle action.
+4. Workstream B status: reusable CI components, files prepared/validated and remaining authorization blocker.
+5. Exact source and test revisions.
+6. What you actually executed versus what remains untested.
+7. Next immediate tasks in both tracks.
+8. Any decision requiring user review.
+
+Do not stop after a generic analysis if useful bounded local work is possible. The goal is to reach real GPU evidence without unnecessary intermediate development.

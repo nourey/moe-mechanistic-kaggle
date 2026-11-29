@@ -1,0 +1,38 @@
+{
+  "outer": {
+    "files": 91,
+    "crc": "PASS",
+    "verified_hash_receipts": 172,
+    "missing": [],
+    "mismatch": []
+  },
+  "moe-capacity-20261126T183753Z-36d4918f.zip": {
+    "files": 83,
+    "crc": "PASS",
+    "verified_hash_receipts": 82,
+    "missing": [],
+    "mismatch": []
+  },
+  "runtime-preparation.zip": {
+    "files": 37,
+    "crc": "PASS",
+    "verified_hash_receipts": 36,
+    "missing": [
+      "SOURCE_model_qualify.py",
+      "SOURCE_native_model.py",
+      "SOURCE_model_observer.py",
+      "SOURCE_model-pin.json",
+      "SOURCE_model-qualification.json",
+      "SOURCE_runtime-lock.txt",
+      "SOURCE_prepare_runtime.py",
+      "SOURCE_diagnose.py"
+    ],
+    "mismatch": []
+  },
+  "expanded_vs_nested": "IDENTICAL",
+  "source": {
+    "commit": "1d274fcc12057fe1c6b91803fba8cef04128460e",
+    "files": 29,
+    "mismatches": []
+  }
+}

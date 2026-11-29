@@ -1,0 +1,19 @@
+Stage 2 first load/recovery increment — local implementation review
+
+Scope: eight source/test files in the dedicated OLMoE experiment repository. Preserve the old pinned runtime/model/configuration, old tags and previous experiments. No native/BLIS/Qwen/benchmark changes, no GPU execution by Codex.
+
+First manual sequence: four-request actual batch/token/decode/owner/KV gate; light bursts 2/4/8; at most two short open-loop probes; one narrative low/medium/high/low trajectory and drain. No independent content-comparison loop.
+
+Identity: actual native InputBatch CPU order and row boundaries; sampled GPU input IDs/positions; realized decode tokens used retrospectively only. Whole batch must match one authoritative native grant decision. The complete paired rank/layer/collective stream is checked using anchored observation ordinals plus layer/layout/routing agreement, never ordinal equality alone.
+
+KV: allocation/free ownership ledger per rank/cache-group/block; duplicate live owners and double release fail even if aggregate free count matches. Final request cleanup and free baseline are required. Active-slot/token/input budget facts, preemptions, allocator refusals and nonexclusive guard conditions are separate from a physical bottleneck verdict.
+
+Sampling: first two model forwards, then every 17th; maximum 32 samples and conservative 64 MiB tensor-clone budget per worker/stage. No full hidden/output tensor collection, profiler or per-layer synchronization. CUDA sanity before load and post-drain collection only. Native tile/aligned-row observation is optional and UNKNOWN if unavailable. Phase sampling gaps produce PARTIAL.
+
+Safety: 128 total offers, 32 pending, 360-second work/drain budget plus bounded cleanup. Whole four-phase plan must fit remaining resources before any trajectory offer. Rates come from retained pilot behavior; budget-limited windows/rates are explicit. A no-overload result is not a failure to be hidden or retuned. Full native subprocess watchdog is 900s including engine startup; exact runtime/model preparation has its previous separate limits.
+
+Clock: host comparisons require the same verified Linux boot/time namespace and monotonic implementation. Native decision and allocation/free call intervals remain distinct from publication. No absolute CUDA clock or global critical-path claim.
+
+Limits: mixed prefill/decode, max four active slots per rank, short contexts. No pure-decode maximum, KV-saturation proof, SLO, general 300-ms explanation, prospective routing, BLIS fit or D2 prediction. Observer overhead under load remains UNKNOWN. Cold/JIT/cache effects are retained. Mapping diagnostic vs later burst is not a quantitative overhead estimate.
+
+Validation: 107 CPU tests passed (84 previous plus 23 new). Python AST and staged whitespace checks pass; 23 native hashes checked against pinned vLLM. Native hook execution has NOT been tested locally. First physical mapping failure stops before range/main. All local logs retained, including the initial message-only mismatch after strengthening the KV leak check; scientific rejection assertions were not weakened.

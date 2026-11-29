@@ -1,0 +1,64 @@
+{
+  "after": [
+    {
+      "ID": {
+        "Namespace": "research",
+        "Name": "decode-rank-0"
+      },
+      "Name": "decode",
+      "Address": "ADDRESS_cb5f37b47628",
+      "PodUID": "pod-uid-b",
+      "NodeAddress": "",
+      "Port": "8000",
+      "MetricsHost": "ADDRESS_cb5f37b47628:8000",
+      "Labels": {},
+      "RankIndex": 0
+    },
+    {
+      "ID": {
+        "Namespace": "research",
+        "Name": "decode-rank-1"
+      },
+      "Name": "decode",
+      "Address": "ADDRESS_cb5f37b47628",
+      "PodUID": "pod-uid-b",
+      "NodeAddress": "",
+      "Port": "8001",
+      "MetricsHost": "ADDRESS_cb5f37b47628:8001",
+      "Labels": {},
+      "RankIndex": 1
+    }
+  ],
+  "before": [
+    {
+      "ID": {
+        "Namespace": "research",
+        "Name": "decode-rank-0"
+      },
+      "Name": "decode",
+      "Address": "ADDRESS_cb5f37b47628",
+      "PodUID": "pod-uid-a",
+      "NodeAddress": "",
+      "Port": "8000",
+      "MetricsHost": "ADDRESS_cb5f37b47628:8000",
+      "Labels": {},
+      "RankIndex": 0
+    },
+    {
+      "ID": {
+        "Namespace": "research",
+        "Name": "decode-rank-1"
+      },
+      "Name": "decode",
+      "Address": "ADDRESS_cb5f37b47628",
+      "PodUID": "pod-uid-a",
+      "NodeAddress": "",
+      "Port": "8001",
+      "MetricsHost": "ADDRESS_cb5f37b47628:8001",
+      "Labels": {},
+      "RankIndex": 1
+    }
+  ],
+  "claim": "PROPAGATED identity; live rank readiness NOT VERIFIED",
+  "source": "synthetic Kubernetes Pod objects passed to PodUpdateOrAddIfNotExist"
+}

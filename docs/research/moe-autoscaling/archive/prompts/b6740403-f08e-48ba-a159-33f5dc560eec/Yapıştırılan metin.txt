@@ -1,0 +1,152 @@
+# MoE Autoscaling Research — H100 Model and Deployment Selection
+
+Our research conditions have changed significantly.
+
+We now have access to NVIDIA H100 GPUs. Assume an initial allocation of 4–6 GPUs, with the possibility of increasing it if scientifically justified.
+
+We are no longer constrained by Kaggle's two T4 GPUs.
+
+We are also removing BLIS and simulation-based experimentation from our current research plan. Discovery, hypothesis testing and validation will be performed directly on physical GPUs.
+
+## Research objective
+
+Our objective for llm-d #1525 is to discover physically meaningful, MoE-specific signals that indicate approaching serving-capacity limitations before user-facing performance deteriorates.
+
+Our research sequence is:
+
+1. Create capacity pressure in a real MoE deployment.
+2. Observe the physical events preceding performance degradation.
+3. Formulate a signal hypothesis.
+4. Derive a candidate threshold or decision rule.
+5. Validate it on independent GPU workloads.
+6. Test SLO preservation by opening an already-resident second decode group with minimal activation latency.
+
+Actual replica startup and scaling latency will be investigated separately and integrated later.
+
+We are not simply trying to demonstrate that adding GPUs improves throughput.
+
+## Current task: Select the right model
+
+Before implementing experiments, determine which MoE model and deployment configuration would best serve this research objective.
+
+Evaluate a small number of serious candidates, including:
+
+- Qwen3-30B-A3B.
+- Qwen3-Next-80B-A3B.
+- Other relevant MoE models, only if they offer a meaningful scientific or deployment advantage.
+
+Do not automatically select the largest model that fits.
+
+Evaluate each candidate against the following criteria:
+
+### 1. MoE architecture
+
+- Total and active parameters.
+- Number of MoE layers.
+- Number of experts per layer.
+- Top-k routing.
+- Shared experts, where applicable.
+- Attention architecture.
+- Expert placement and load-balancing behavior.
+- Architectural properties that could affect serving capacity and EP synchronization.
+
+Explain which properties make the model scientifically useful for our investigation.
+
+### 2. Physical deployment feasibility
+
+Evaluate:
+
+- BF16 and officially supported FP8 variants where relevant.
+- Model weight residency.
+- Replicated non-expert parameters.
+- KV cache and runtime memory requirements.
+- DP/TP/EP configuration.
+- H100 memory requirements.
+- Intra-node and inter-node communication requirements.
+- Supported expert execution kernels and communication backends.
+- DeepEP compatibility.
+
+Use H100 80 GB as a provisional planning assumption. Actual GPU variant, interconnect and host topology must be confirmed.
+
+Consider these deployment configurations:
+
+- Four GPUs: two independent DP2/EP2 serving groups.
+- Six GPUs: P(EP2) + D1(EP2) + D2(EP2).
+- Larger allocations only where justified by a meaningful research advantage.
+
+Explain whether starting directly with six GPUs and P/D disaggregation would better serve #1525 than an initial collocated four-GPU experiment.
+
+### 3. Mechanistic observability
+
+This is a primary model-selection criterion.
+
+Review our previous OLMoE experiments and their actual implementation.
+
+We need to retain or re-establish the ability to observe:
+
+- Request and KV ownership.
+- Actual request-to-batch-to-token mapping.
+- Prefill/decode distinction.
+- Layer-level expert assignments.
+- Expert placement across physical ranks.
+- Real expert workload versus dummy and padding work.
+- Native padded/tiled computation.
+- Expert execution intervals.
+- Dispatch/combine communication.
+- Cross-rank synchronization and progress dependencies.
+- Scheduler grants and request progress.
+
+Determine which observations are already supported by the relevant vLLM implementation and which require additional instrumentation.
+
+Distinguish metrics available during live serving from retrospective diagnostic measurements.
+
+Do not assume OLMoE/Triton/AGRS instrumentation automatically transfers to another model or backend.
+
+Preserve the previous approximately 300 ms content/routing observation as an unresolved mechanistic finding.
+
+### 4. Relevance to llm-d Wide-EP
+
+Review the current:
+
+- llm-d Wide-EP guide.
+- llm-d-benchmark infrastructure.
+- vLLM expert-parallel deployment documentation.
+- Relevant #1525 discussions.
+
+Prefer a model and deployment that allow our findings to contribute meaningfully to the actual Wide-EP autoscaling problem.
+
+Explain what would still limit generalization to larger deployments.
+
+### 5. Research practicality
+
+We want to move quickly toward meaningful physical experiments.
+
+Avoid selecting a configuration whose complexity would require extensive infrastructure development before the first scientific observation.
+
+A larger model is justified only if it provides meaningful additional research value.
+
+Likewise, do not recommend a smaller model merely because it is easier to deploy if it fails to exercise the mechanisms we need.
+
+## Required output
+
+1. A concise comparison table of serious model candidates.
+2. One recommended model, exact checkpoint and precision.
+3. One recommended initial deployment topology.
+4. Recommended GPU count, memory and interconnect requirements.
+5. Recommended vLLM runtime and EP communication backend.
+6. A mechanistic observability assessment.
+7. What we gain and lose compared with Qwen3-30B-A3B.
+8. The smallest physical qualification required before our first bottleneck experiment.
+9. Any genuine blockers.
+
+Make a concrete recommendation and defend it.
+
+Do not design the full workload matrix yet.
+
+Do not implement code, launch GPU jobs, calibrate BLIS or develop an autoscaling controller.
+
+Use current official documentation and actual source implementations, rather than assumptions.
+
+Respond in Turkish.
+
+Our next step, after selecting the model, will be to determine exactly how to induce capacity pressure, what physical mechanisms to observe and how to formulate a predictive scaling-signal hypothesis.

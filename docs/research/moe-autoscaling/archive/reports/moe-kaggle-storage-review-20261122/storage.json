@@ -1,0 +1,58 @@
+{
+  "status": "STORAGE_INFORMATION_COLLECTED",
+  "D_MODEL_LOADING": "NOT_EXECUTED",
+  "model_id": "allenai/OLMoE-1B-7B-0924",
+  "model_revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+  "required_checkpoint_artifact_bytes": 13841130907,
+  "storage": [
+    {
+      "requested_path": "/kaggle/working",
+      "target_exists": true,
+      "probed_existing_directory": "/kaggle/working",
+      "quota_verified": false,
+      "note": "statvfs free bytes and a tiny write do not prove a container/user quota",
+      "total_bytes": 20957446144,
+      "free_bytes": 20940210176,
+      "device_id": 1794,
+      "checkpoint_fits_reported_free_bytes": true,
+      "tiny_write_read_passed": true,
+      "probe_bytes": 2304
+    },
+    {
+      "requested_path": "/kaggle/temp",
+      "target_exists": false,
+      "probed_existing_directory": "/kaggle",
+      "quota_verified": false,
+      "note": "statvfs free bytes and a tiny write do not prove a container/user quota",
+      "total_bytes": 8758385086464,
+      "free_bytes": 2699978780672,
+      "device_id": 53,
+      "checkpoint_fits_reported_free_bytes": true,
+      "tiny_write_read_passed": true,
+      "probe_bytes": 2304
+    },
+    {
+      "requested_path": "/root/.cache/huggingface",
+      "target_exists": false,
+      "probed_existing_directory": "/root/.cache",
+      "quota_verified": false,
+      "note": "statvfs free bytes and a tiny write do not prove a container/user quota",
+      "total_bytes": 8758385086464,
+      "free_bytes": 2699978764288,
+      "device_id": 53,
+      "checkpoint_fits_reported_free_bytes": true,
+      "tiny_write_read_passed": true,
+      "probe_bytes": 2304
+    }
+  ],
+  "cgroup_memory_raw": {
+    "/sys/fs/cgroup/memory.max": "32212254720",
+    "/sys/fs/cgroup/memory.current": "1173118976"
+  },
+  "earlier_venv_present": false,
+  "model_download_attempted": false,
+  "GPU_work_executed": false,
+  "question": "Choose an explicit model-cache path after reviewing these observations; no quota or model-residency PASS is implied.",
+  "git_head": "ed52a5decbcf2c9ee5ec81c9080759418bbf22c1",
+  "git_status": ""
+}

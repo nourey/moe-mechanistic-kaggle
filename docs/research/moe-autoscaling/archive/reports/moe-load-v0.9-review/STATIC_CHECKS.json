@@ -1,0 +1,18 @@
+{
+  "files": [
+    "load_analysis.py",
+    "load_experiment.py",
+    "load_protocol.json",
+    "load_run.py",
+    "observation_contract.py",
+    "observation_scheduler.py",
+    "observation_worker.py",
+    "tests/test_load.py"
+  ],
+  "AST": "PASS",
+  "protected_files_unchanged": 15,
+  "native_hashes_matched": 23,
+  "GPU": "NOT_RUN",
+  "CPU_tests": "107 PASS",
+  "native_runtime": "NOT_TESTED; first manual four-request mapping gate"
+}

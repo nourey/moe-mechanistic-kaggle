@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "python": "3.14.0 (main, Oct  7 2025, 16:07:00) [Clang 20.1.4 ]",
+  "plan_count": 1,
+  "file_count": 39,
+  "model": "Qwen/Qwen3-0.6B",
+  "namespace": "wide-ep-1525-nixl-smoke",
+  "deployment_methods": {
+    "standalone": false,
+    "modelservice": false,
+    "kustomize": false
+  },
+  "external_gateway": true,
+  "harness": "inference-perf",
+  "packages": {
+    "pip": "25.2",
+    "pydantic": "2.14.3",
+    "pydantic_core": "2.50.4",
+    "typing-inspection": "0.4.5",
+    "PyYAML": "6.0.3",
+    "Jinja2": "3.1.6",
+    "annotated-types": "0.8.0",
+    "typing_extensions": "4.16.0",
+    "MarkupSafe": "3.0.4"
+  }
+}

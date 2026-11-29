@@ -1,0 +1,23 @@
+Final review: load-sensitivity-v0.10.1
+User-run GPU experiment only; ROOT did not execute Kaggle.
+
+Fixed original 85-offer trace, exact integer translation, full source/model/runtime provenance.
+4 observed -> 8 reduced -> 8 observed -> 4 reduced; fresh engine + common 16-request primer.
+Both observer policies retain native acceptance/actual rank and common frontend terminal logs.
+Reduced references add only init/add_request logging to native Scheduler/AsyncScheduler;
+no allocation/free/schedule/batch/worker/routing/timing hooks. Residual logging is nonzero.
+Full observed conditions retain the existing validated ownership/KV/batch/MoE diagnostics.
+Only max_num_seqs and declared observer adapter differ; effective admission limit is verified.
+max_num_seqs also sizes runner buffers, so this is not a pure admission-only intervention.
+Automatic KV profile differences, output changes, clocks/thermal drift, JIT and interaction
+of observer cost with batch shapes remain explicit confounders. Single block, no significance claim.
+
+Independent static reviewer found a reference Writer clock mismatch in intermediate code.
+Corrected MOE_LOAD_MODE clock metadata in both modes while keeping hook selection separate.
+Regression tests exercise actual startup environment and actual reduced mixin using stub native
+bases and real Writer, plus wrong-rank, parent, clock and population negative controls.
+No claim of GPU validation from these CPU tests.
+
+Historical v0.10.0 tag/commit retained; use only v0.10.1 provided in KAGGLE_CELL.py.
+Initial git push in restricted network failed DNS; authorized escalated push succeeded.
+All normal test attempts are retained. No dependency installation or lock modification.

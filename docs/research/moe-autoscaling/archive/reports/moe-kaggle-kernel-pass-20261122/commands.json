@@ -1,0 +1,36 @@
+[
+  {
+    "label": "source",
+    "git_head": "0297fbc9e677c4a4d66605748e97b49b48623a52"
+  },
+  {
+    "label": "gpu-0",
+    "argv": [
+      "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/bin/python",
+      "-B",
+      "/kaggle/working/moe-mechanistic-kaggle-kernel-v0.3.0/moe_kernel.py",
+      "--worker",
+      "0",
+      "--worker-output",
+      "/kaggle/working/moe-kernel-20261121T214329Z-7706125c/gpu-0"
+    ],
+    "started_utc": "2026-11-21T21:43:29.173348+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "gpu-1",
+    "argv": [
+      "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/bin/python",
+      "-B",
+      "/kaggle/working/moe-mechanistic-kaggle-kernel-v0.3.0/moe_kernel.py",
+      "--worker",
+      "1",
+      "--worker-output",
+      "/kaggle/working/moe-kernel-20261121T214329Z-7706125c/gpu-1"
+    ],
+    "started_utc": "2026-11-21T21:43:51.998558+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  }
+]

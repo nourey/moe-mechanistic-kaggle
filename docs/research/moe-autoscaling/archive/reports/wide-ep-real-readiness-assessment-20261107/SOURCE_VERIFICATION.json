@@ -1,0 +1,12 @@
+{
+  "accepted_source_and_lock_hashes_verified": 2197,
+  "router": {
+    "head": "3ee50d490cd99a5c7c1046b2171f4602e4c133b2",
+    "branch": "codex/wide-ep-d2-eligibility",
+    "status": "M cmd/epp/runner/embed.go\n M cmd/epp/runner/runner.go\n M pkg/embed/route.go\n M pkg/embed/router.go\n M pkg/embed/support.go\n M pkg/epp/config/loader/configloader.go\n M pkg/epp/config/loader/configloader_test.go\n M pkg/epp/controller/pod_reconciler.go\n M pkg/epp/controller/pod_reconciler_test.go\n M pkg/epp/datastore/datastore.go\n M pkg/epp/datastore/datastore_test.go\n M pkg/epp/framework/interface/datalayer/endpoint_metadata.go\n M pkg/epp/framework/interface/datalayer/endpoint_metadata_test.go\n M pkg/epp/scheduling/scheduler_profile.go\n?? cmd/epp/runner/real_bootstrap.go\n?? cmd/epp/runner/real_bootstrap_test.go\n?? cmd/epp/runner/research_control.go\n?? cmd/epp/runner/research_control_test.go\n?? cmd/epp/runner/research_eligibility_test.go\n?? pkg/embed/eligibility.go\n?? pkg/embed/hosted_eligibility_test.go\n?? pkg/embed/rank_topology_test.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/authority.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/authority_test.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/rank_picker.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/rank_picker_test.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/registration.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/registration_test.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/request.go\n?? pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/request_test.go\n?? pkg/epp/requestcontrol/group_eligibility_integration_test.go"
+  },
+  "accepted_manifest": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/wide-ep-real-bootstrap-20261107/SOURCE_SHA256.json",
+  "vllm_tag": "v0.31.0",
+  "vllm_commit": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
+  "verification": "read-only source inspection; no builds or tests"
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "label": "git-head",
+    "argv": [
+      "git",
+      "-C",
+      "/kaggle/working/moe-mechanistic-kaggle-runtime-v0.2.0",
+      "rev-parse",
+      "HEAD"
+    ],
+    "started_utc": "2026-11-21T21:07:50.875390+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "git-status",
+    "argv": [
+      "git",
+      "-C",
+      "/kaggle/working/moe-mechanistic-kaggle-runtime-v0.2.0",
+      "status",
+      "--porcelain"
+    ],
+    "started_utc": "2026-11-21T21:07:50.878949+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "source-files",
+    "argv": [
+      "git",
+      "-C",
+      "/kaggle/working/moe-mechanistic-kaggle-runtime-v0.2.0",
+      "ls-files"
+    ],
+    "started_utc": "2026-11-21T21:07:50.882685+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "base-before",
+    "argv": [
+      "/usr/bin/python3",
+      "-c",
+      "import importlib.metadata as m, json, sys\nnames = ['torch', 'vllm', 'triton', 'transformers', 'pip']\nversions = {}\nfor name in names:\n    try: versions[name] = m.version(name)\n    except m.PackageNotFoundError: versions[name] = None\nprint(json.dumps({'python': sys.executable, 'prefix': sys.prefix, 'versions': versions}))\n"
+    ],
+    "started_utc": "2026-11-21T21:07:50.888736+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "create-venv",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "venv",
+      "--without-pip",
+      "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv"
+    ],
+    "started_utc": "2026-11-21T21:07:54.554818+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "seed-pip",
+    "argv": [
+      "/usr/bin/python3",
+      "-m",
+      "pip",
+      "--python",
+      "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/bin/python",
+      "--no-cache-dir",
+      "install",
+      "--only-binary=:all:",
+      "--index-url",
+      "https://pypi.org/simple",
+      "pip==26.2.2"
+    ],
+    "started_utc": "2026-11-21T21:07:54.673364+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "install",
+    "argv": [
+      "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/bin/python",
+      "-m",
+      "pip",
+      "--no-cache-dir",
+      "install",
+      "--only-binary=:all:",
+      "--index-url",
+      "https://pypi.org/simple",
+      "--report",
+      "/kaggle/working/moe-runtime-20261121T210750Z-1d519346/pip-install-report.json",
+      "-r",
+      "/kaggle/working/moe-mechanistic-kaggle-runtime-v0.2.0/runtime-requirements.txt"
+    ],
+    "started_utc": "2026-11-21T21:07:56.718403+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "pip-check",
+    "argv": [
+      "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "started_utc": "2026-11-21T21:11:19.934057+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "native-import",
+    "argv": [
+      "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/bin/python",
+      "-c",
+      "import json, sys, torch, vllm, vllm._C, triton, transformers\nif sys.prefix == sys.base_prefix: raise RuntimeError('Not inside isolated venv')\nif torch.__version__.split('+')[0] != '2.13.0': raise RuntimeError(torch.__version__)\nif vllm.__version__ != '0.31.0': raise RuntimeError(vllm.__version__)\nprint(json.dumps({'torch': torch.__version__, 'vllm': vllm.__version__,\n                 'native_extension': vllm._C.__file__, 'triton': triton.__version__,\n                 'transformers': transformers.__version__}))\n"
+    ],
+    "started_utc": "2026-11-21T21:11:20.551052+00:00",
+    "exit_code": 1,
+    "timed_out": false
+  },
+  {
+    "label": "base-after",
+    "argv": [
+      "/usr/bin/python3",
+      "-c",
+      "import importlib.metadata as m, json, sys\nnames = ['torch', 'vllm', 'triton', 'transformers', 'pip']\nversions = {}\nfor name in names:\n    try: versions[name] = m.version(name)\n    except m.PackageNotFoundError: versions[name] = None\nprint(json.dumps({'python': sys.executable, 'prefix': sys.prefix, 'versions': versions}))\n"
+    ],
+    "started_utc": "2026-11-21T21:11:25.087335+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  }
+]

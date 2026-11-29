@@ -1,0 +1,27 @@
+{
+  "entries": 373,
+  "identities_match_accepted_E0": true,
+  "workspace_locks_unchanged": true,
+  "linked": {
+    "github.com/inference-sim/inference-sim": {
+      "version": null,
+      "replacement": null,
+      "replacement_version": null
+    },
+    "github.com/inference-sim/blis-schemas": {
+      "version": "v0.8.0",
+      "replacement": "/private/tmp/wide-ep-static-topology-20261106/schemas",
+      "replacement_version": null
+    },
+    "github.com/inference-sim/blis-vllm": {
+      "version": "v0.32.0",
+      "replacement": "/Users/ayberk/dev/blis-vllm",
+      "replacement_version": null
+    },
+    "github.com/llm-d/llm-d-router": {
+      "version": "v0.0.0-00010101000000-000000000000",
+      "replacement": "/Users/ayberk/dev/llm-d-router",
+      "replacement_version": null
+    }
+  }
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "AuthorityIncarnation": "qwen-ct-1",
+    "ProviderIdentity": "qwen-static-discovery",
+    "Command": {
+      "AuthorityIncarnation": "qwen-ct-1",
+      "ID": "intervention",
+      "Intent": "enable-d2",
+      "ExpectedGeneration": 4,
+      "ExpectedEpoch": 0,
+      "ExpectedDigest": "35338f761afa0cddb5d1e76e03c2aa94821e3f8363f67696469987bfa6adfd73"
+    },
+    "Delivery": {
+      "TimeUs": 1000,
+      "Order": 12
+    },
+    "Effective": {
+      "TimeUs": 1000,
+      "Order": 12
+    },
+    "Outcome": "accepted",
+    "Reason": "COMMITTED",
+    "Detail": "",
+    "Accepted": true,
+    "Applied": true,
+    "ObservedGeneration": 4,
+    "EpochBefore": 0,
+    "EpochAfter": 1,
+    "CommittedDigest": "a45ea2d068c47c12c49bae5b13d078d371a5b5c728d38e9bb7570579dc6c4289"
+  },
+  {
+    "AuthorityIncarnation": "qwen-ct-1",
+    "ProviderIdentity": "qwen-static-discovery",
+    "Command": {
+      "AuthorityIncarnation": "qwen-ct-1",
+      "ID": "intervention",
+      "Intent": "enable-d2",
+      "ExpectedGeneration": 4,
+      "ExpectedEpoch": 0,
+      "ExpectedDigest": "35338f761afa0cddb5d1e76e03c2aa94821e3f8363f67696469987bfa6adfd73"
+    },
+    "Delivery": {
+      "TimeUs": 1001,
+      "Order": 17
+    },
+    "Effective": {
+      "TimeUs": 1000,
+      "Order": 12
+    },
+    "Outcome": "replayed",
+    "Reason": "COMMITTED",
+    "Detail": "",
+    "Accepted": true,
+    "Applied": false,
+    "ObservedGeneration": 4,
+    "EpochBefore": 0,
+    "EpochAfter": 1,
+    "CommittedDigest": "a45ea2d068c47c12c49bae5b13d078d371a5b5c728d38e9bb7570579dc6c4289"
+  },
+  {
+    "AuthorityIncarnation": "qwen-ct-1",
+    "ProviderIdentity": "qwen-static-discovery",
+    "Command": {
+      "AuthorityIncarnation": "qwen-ct-1",
+      "ID": "intervention",
+      "Intent": "no-change",
+      "ExpectedGeneration": 4,
+      "ExpectedEpoch": 0,
+      "ExpectedDigest": "35338f761afa0cddb5d1e76e03c2aa94821e3f8363f67696469987bfa6adfd73"
+    },
+    "Delivery": {
+      "TimeUs": 1002,
+      "Order": 18
+    },
+    "Effective": null,
+    "Outcome": "rejected",
+    "Reason": "COMMAND_ID_CONFLICT",
+    "Detail": "",
+    "Accepted": false,
+    "Applied": false,
+    "ObservedGeneration": 4,
+    "EpochBefore": 1,
+    "EpochAfter": 1,
+    "CommittedDigest": "a45ea2d068c47c12c49bae5b13d078d371a5b5c728d38e9bb7570579dc6c4289"
+  }
+]

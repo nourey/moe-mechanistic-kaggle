@@ -1,0 +1,189 @@
+# Revise Our MoE Research Design — Preserve the Full Physical Execution Regime
+
+We need to revise your previous A/B report on bottleneck generation and physical observation before proceeding with E0 implementation.
+
+Our selected primary model remains:
+
+- Qwen3-Next-80B-A3B-Instruct-FP8.
+- Six H100 GPUs initially, with additional GPUs available if scientifically justified.
+- P(EP2) + D1(EP2) + D2(EP2).
+- Three independent TP1/PP1/DP2/EP2 groups.
+- Physical GPU discovery and validation only. No BLIS or simulation.
+
+## Fundamental research principle
+
+We do not want to simplify the physical system merely because this is an initial discovery experiment.
+
+Our objective is to understand the mechanisms preceding capacity limitations in modern MoE serving systems and derive predictive autoscaling signals.
+
+Architectural and runtime complexity should be considered a research opportunity rather than automatically treated as something to eliminate.
+
+We want to control the experimental inputs, not unnecessarily restrict the natural execution mechanisms of the model.
+
+If a relevant mechanism cannot be included or observed, its relationship to our research must remain explicit.
+
+## 1. Audit the complete execution regime
+
+Inspect the actual model, pinned runtime, serving implementation and target Wide-EP configuration.
+
+Investigate all relevant architectural and runtime mechanisms, including but not limited to:
+
+- Routed experts and expert sparsity.
+- Shared experts and fusion.
+- Expert placement and redundant experts.
+- Expert Parallel Load Balancing (EPLB).
+- Dual Batch Overlap (DBO).
+- Dispatch/combine and communication backends.
+- Compute/communication overlap.
+- FP8 execution, quantization and kernel selection.
+- Full attention and Gated DeltaNet.
+- Attention KV, recurrent and convolutional state.
+- Hybrid cache management.
+- NIXL state transfer.
+- Prefix caching.
+- CUDA Graphs.
+- Asynchronous scheduling.
+- Continuous batching and chunked prefill.
+- Speculative decoding and MTP.
+- Thinking versus non-thinking checkpoints and their workload consequences.
+
+Do not assume that every feature is supported or enabled by default in our chosen deployment.
+
+For each mechanism, determine:
+
+1. Its physical function.
+2. Its normal behavior in relevant serving deployments.
+3. Whether it is supported by our exact model/runtime/backend combination.
+4. Whether it can coexist with the other selected mechanisms.
+5. Its potential influence on capacity pressure and user-facing performance.
+6. How it can be observed.
+7. Whether its observations are available prospectively.
+8. Whether it should be included in the primary experiment, investigated separately, or retained as an explicit research dependency.
+
+Do not disable mechanisms merely to simplify instrumentation.
+
+Do not force-enable incompatible or nonstandard features merely to increase complexity.
+
+If a mechanism must be disabled or isolated, explain the scientific reason and how its relevance will subsequently be tested.
+
+## A — Revise the bottleneck generation methodology
+
+Your previous proposal varied request arrival rate using a frozen load staircase with fixed input/output characteristics.
+
+Retain this as a useful controlled discovery experiment, but reconsider whether it provides sufficient excitation of the physical mechanisms relevant to Qwen3-Next.
+
+Investigate how capacity limitations can emerge from:
+
+- Request arrival intensity.
+- Input length and context distribution.
+- Output length and decode duration.
+- Content-dependent expert routing.
+- Mixed request lengths and batch composition.
+- Thinking workloads.
+- Prefix reuse and cache behavior.
+- Sustained versus transient load.
+- Changing workload composition.
+- Interactions between runtime optimization mechanisms.
+
+Determine which workloads are needed to meaningfully exercise the selected mechanisms.
+
+Distinguish controlled workload variables from resulting internal states.
+
+Propose:
+
+1. One primary controlled discovery experiment.
+2. A realistic serving workload that preserves natural execution behavior.
+3. A bounded sequence of targeted follow-up experiments selected according to observed physical behavior.
+4. A method for identifying whether P, D1, NIXL, scheduler restrictions, memory resources or GPU execution dependencies are limiting progress.
+
+Do not create an exhaustive Cartesian benchmark matrix.
+
+Do not artificially force a particular GPU bottleneck by disabling competing mechanisms.
+
+Do not treat a fixed 512-input/256-output workload as representative of all serving behavior.
+
+Explain how the controlled generation policy itself may affect our findings.
+
+## B — Revise the physical observation plan
+
+Extend the previous observation map to include all relevant architectural and runtime mechanisms and their interactions.
+
+Preserve our previously established OLMoE evidence chain:
+
+Request → actual batch/token mapping → layer → expert assignment → physical rank → actual execution → communication/dependency → request progress.
+
+Extend this chain to include Qwen3-Next's hybrid state, shared experts and FP8 execution.
+
+In particular, investigate how to observe:
+
+- Dynamic expert placement and EPLB decisions, including mapping changes over time.
+- Actual routed and shared expert work.
+- Real versus dummy and padded work.
+- Native backend-specific tile and kernel execution.
+- FP8-specific execution and memory behavior.
+- DBO and asynchronous compute/communication dependencies.
+- CUDA Graph execution and instrumentation compatibility.
+- Speculative token work, accepted/rejected tokens and committed progress, if supported.
+- Prefix-cache effects on actual work.
+- Hybrid-state allocation and release.
+- NIXL transfer readiness and decode continuation.
+- Scheduler decisions and actual completed work.
+
+Preserve the distinction between theoretical work, scheduled work, executed work and user-visible progress.
+
+A diagnostic execution regime with disabled optimizations must not automatically be treated as equivalent to the natural reference deployment.
+
+Explain how measurement overhead and instrumentation could alter the very mechanisms we are investigating.
+
+For every essential observation, identify the actual source location, data availability, attribution requirements, physical qualification requirements and limitations.
+
+## 4. Investigate interactions, not just individual metrics
+
+We are particularly interested in relationships such as:
+
+- Routing distribution → EPLB response → expert placement → communication → group progress.
+- Batch composition → padding/tile shape → FP8 kernel execution → effective service rate.
+- Hybrid-state pressure → admission restrictions → actual decode progress.
+- DBO/shared-expert overlap → exposed critical-path latency.
+- Speculative work → executed versus committed token progress.
+- Prefix reuse → prefill work → decode arrival dynamics.
+
+These are illustrative relationships, not predetermined hypotheses.
+
+Identify other important interactions from the actual implementation.
+
+Do not assume that expert imbalance, padding, KV pressure or communication latency must become our final scaling signal.
+
+## 5. Preserve our autoscaling research objective
+
+The discovery phase must produce physically meaningful hypotheses about approaching capacity limitations.
+
+A later independent GPU experiment will validate the signal and threshold by opening the already-resident D2 group with minimal activation latency.
+
+Actual replica startup and scaling latency will be investigated separately and integrated later.
+
+The final objective remains SLO preservation without unnecessary resource consumption.
+
+All candidate signals must be available before the decision, without future output lengths or future routing information.
+
+Preserve our unresolved approximately 300 ms OLMoE content-dependent execution-time observation as a research question, not an established causal finding.
+
+## Required deliverables
+
+1. A revised comprehensive mechanism inventory.
+2. A recommended natural reference deployment configuration.
+3. Explicit justification for any disabled, modified or unsupported mechanisms.
+4. Revised A: bottleneck generation methodology.
+5. Revised B: physical observation and interaction map.
+6. A focused initial experiment and a conditional follow-up plan.
+7. Exact source-level observation points and genuine observability gaps.
+8. The minimum physical qualification required to begin discovery.
+9. A clear explanation of what scientific claims would be limited if certain mechanisms cannot be observed.
+
+We want meaningful physical coverage without unnecessary delays or generic infrastructure development.
+
+Challenge our assumptions and make concrete recommendations.
+
+Do not implement code or launch GPU experiments yet.
+
+Respond in Turkish.

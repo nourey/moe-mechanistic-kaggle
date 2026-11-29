@@ -1,0 +1,13 @@
+{
+  "runtime_preparation": "PASS",
+  "failed_step": null,
+  "installation_attempted": false,
+  "scope": "Stage A isolated binary installation/native imports only. B/C/D/E/M NOT_EXECUTED.",
+  "source_note": "PyPI release wheel/hash, not a proof of the exact reviewed source commit or producer patch.",
+  "resumed_from_archive_sha256": "d58dd1416e8fbc20105f82e2b6dd8d418fcb2c3ec7c615ed8445a9ca207e2772",
+  "installation_provenance": "Historical pip report; current pip check and native imports are rerun",
+  "isolated_python": "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/bin/python",
+  "base_selected_versions_unchanged": true,
+  "venv_preserved_at": "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv",
+  "working_disk_free_bytes_after": 11996278784
+}

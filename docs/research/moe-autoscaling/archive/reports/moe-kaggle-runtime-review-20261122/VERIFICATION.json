@@ -1,0 +1,20 @@
+{
+  "checked_utc": "2026-11-21T21:14:54.868235+00:00",
+  "original": "/Users/ayberk/Downloads/moe-runtime-20261121T210750Z-1d519346.zip",
+  "preserved": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/moe-kaggle-runtime-review-20261122/moe-runtime-20261121T210750Z-1d519346.zip",
+  "sha256": "d58dd1416e8fbc20105f82e2b6dd8d418fcb2c3ec7c615ed8445a9ca207e2772",
+  "crc": "PASS",
+  "internal_hashes_verified": 60,
+  "source_hashes_verified": 11,
+  "runner_commit": "64a09a6b92753ef91a657efe233328da914a7819",
+  "observed_install": "PASS",
+  "pip_check": "PASS",
+  "native_check": "FAIL: obsolete CUDA module name vllm._C in our validation code",
+  "correct_cuda_modules_from_pinned_source": [
+    "vllm._C_stable_libtorch",
+    "vllm._moe_C_stable_libtorch"
+  ],
+  "actual_correct_native_import": "NOT_EXECUTED",
+  "wrapt_message": "Nonfatal sitecustomize startup error precedes successful install/pip check; not the cause of ModuleNotFoundError for the obsolete vllm._C name.",
+  "physical_MoE_qualification": "NOT_TESTED"
+}

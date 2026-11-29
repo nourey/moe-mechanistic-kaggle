@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "utc": "2026-11-21T21:36:33.724707+00:00",
+  "scope": "CPU orchestration/criteria checks only. No native MoE or GPU test executed locally."
+}

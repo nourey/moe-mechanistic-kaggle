@@ -1,0 +1,2008 @@
+{
+  "archive": {
+    "sha256": "2c88c18c1819493a8f2e309028a25f1546dbbb500c08b3a2cf1573a3855fb40f",
+    "files": 78,
+    "manifest_verified": 77,
+    "crc": "PASS"
+  },
+  "source": {
+    "commit": "433c7316829118cac726bf7998e64a89ba08d2b7",
+    "files_verified_against_git_and_local": 20,
+    "native_base": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
+    "native_files_verified": 23,
+    "runtime_lock_sha256": "3713cff8f0c02e5e5c77d5b0ec5271c9c4cf565aea50583d08f86387f6f2e558",
+    "nested_manifest_verified": 36,
+    "nested_worktree_clean": true
+  },
+  "gpu_preflight": "GPU-81ae9ec0-46b1-3ebe-5bdd-4d33dafa5eb8, Tesla T4, 15360, 14912, 580.178.04\nGPU-a64826a0-993a-01b1-df47-d1a09564c872, Tesla T4, 15360, 14912, 580.178.04\n",
+  "total_requests": 127,
+  "all_normal_completions": 127,
+  "all_output_tokens": 8,
+  "stages": [
+    {
+      "name": "mapping",
+      "requests": 4,
+      "status": "PASS_ACCOUNTING",
+      "multi_request_batches": 15,
+      "sampled_decode_rows": 28,
+      "groups": 16,
+      "sampled_groups": 16,
+      "median_residence_seconds": 27.796740978,
+      "phase_reports": [],
+      "drain_report": {
+        "start_ns": 661676307075,
+        "end_ns": 690474350182,
+        "client_pending_at_thirds": [
+          4,
+          4,
+          0
+        ],
+        "actual_submissions": 0,
+        "native_acceptances": 4,
+        "normal_completions": 4,
+        "maximum_observed_waiting_by_rank": [
+          1,
+          2
+        ],
+        "maximum_observed_non_deferred_waiting_by_rank": [
+          1,
+          2
+        ],
+        "observed_service_deficit": false,
+        "active_limit_boundary_evidence": [],
+        "token_budget_exhausted_decisions": [],
+        "input_budget_exhausted_decisions": [],
+        "active_guard_condition_evidence": [],
+        "active_guard_scope": "Pinned waiting-loop guard conditions; not an exclusive physical bottleneck claim",
+        "allocation_refusals": 0,
+        "offer_lateness_ns": [],
+        "bottleneck": "UNKNOWN; nonexclusive constraints and physical samples must be interpreted together",
+        "criterion": "Finite-horizon rising pending at three cuts plus native waiting and accept/completion deficit; not steady-state capacity"
+      }
+    },
+    {
+      "name": "burst2",
+      "requests": 2,
+      "status": "PASS_ACCOUNTING",
+      "multi_request_batches": 0,
+      "sampled_decode_rows": 0,
+      "groups": 16,
+      "sampled_groups": 0,
+      "median_residence_seconds": 6.650830689,
+      "phase_reports": [],
+      "drain_report": {
+        "start_ns": 690783326800,
+        "end_ns": 698435372312,
+        "client_pending_at_thirds": [
+          2,
+          2,
+          0
+        ],
+        "actual_submissions": 0,
+        "native_acceptances": 2,
+        "normal_completions": 2,
+        "maximum_observed_waiting_by_rank": [
+          1,
+          1
+        ],
+        "maximum_observed_non_deferred_waiting_by_rank": [
+          1,
+          1
+        ],
+        "observed_service_deficit": false,
+        "active_limit_boundary_evidence": [],
+        "token_budget_exhausted_decisions": [],
+        "input_budget_exhausted_decisions": [],
+        "active_guard_condition_evidence": [],
+        "active_guard_scope": "Pinned waiting-loop guard conditions; not an exclusive physical bottleneck claim",
+        "allocation_refusals": 0,
+        "offer_lateness_ns": [],
+        "bottleneck": "UNKNOWN; nonexclusive constraints and physical samples must be interpreted together",
+        "criterion": "Finite-horizon rising pending at three cuts plus native waiting and accept/completion deficit; not steady-state capacity"
+      }
+    },
+    {
+      "name": "burst4",
+      "requests": 4,
+      "status": "PASS_ACCOUNTING",
+      "multi_request_batches": 14,
+      "sampled_decode_rows": 0,
+      "groups": 16,
+      "sampled_groups": 0,
+      "median_residence_seconds": 8.11433387,
+      "phase_reports": [],
+      "drain_report": {
+        "start_ns": 698534637827,
+        "end_ns": 707787398096,
+        "client_pending_at_thirds": [
+          4,
+          4,
+          0
+        ],
+        "actual_submissions": 0,
+        "native_acceptances": 4,
+        "normal_completions": 4,
+        "maximum_observed_waiting_by_rank": [
+          1,
+          1
+        ],
+        "maximum_observed_non_deferred_waiting_by_rank": [
+          1,
+          1
+        ],
+        "observed_service_deficit": false,
+        "active_limit_boundary_evidence": [],
+        "token_budget_exhausted_decisions": [],
+        "input_budget_exhausted_decisions": [],
+        "active_guard_condition_evidence": [],
+        "active_guard_scope": "Pinned waiting-loop guard conditions; not an exclusive physical bottleneck claim",
+        "allocation_refusals": 0,
+        "offer_lateness_ns": [],
+        "bottleneck": "UNKNOWN; nonexclusive constraints and physical samples must be interpreted together",
+        "criterion": "Finite-horizon rising pending at three cuts plus native waiting and accept/completion deficit; not steady-state capacity"
+      }
+    },
+    {
+      "name": "burst8",
+      "requests": 8,
+      "status": "PASS_ACCOUNTING",
+      "multi_request_batches": 16,
+      "sampled_decode_rows": 0,
+      "groups": 16,
+      "sampled_groups": 0,
+      "median_residence_seconds": 10.7556535845,
+      "phase_reports": [],
+      "drain_report": {
+        "start_ns": 707896428564,
+        "end_ns": 719922148516,
+        "client_pending_at_thirds": [
+          8,
+          8,
+          0
+        ],
+        "actual_submissions": 0,
+        "native_acceptances": 6,
+        "normal_completions": 8,
+        "maximum_observed_waiting_by_rank": [
+          2,
+          2
+        ],
+        "maximum_observed_non_deferred_waiting_by_rank": [
+          2,
+          2
+        ],
+        "observed_service_deficit": false,
+        "active_limit_boundary_evidence": [],
+        "token_budget_exhausted_decisions": [],
+        "input_budget_exhausted_decisions": [],
+        "active_guard_condition_evidence": [],
+        "active_guard_scope": "Pinned waiting-loop guard conditions; not an exclusive physical bottleneck claim",
+        "allocation_refusals": 0,
+        "offer_lateness_ns": [],
+        "bottleneck": "UNKNOWN; nonexclusive constraints and physical samples must be interpreted together",
+        "criterion": "Finite-horizon rising pending at three cuts plus native waiting and accept/completion deficit; not steady-state capacity"
+      }
+    },
+    {
+      "name": "probe1",
+      "requests": 12,
+      "status": "PASS_ACCOUNTING",
+      "multi_request_batches": 13,
+      "sampled_decode_rows": 0,
+      "groups": 64,
+      "sampled_groups": 0,
+      "median_residence_seconds": 3.9494653234999997,
+      "phase_reports": [
+        {
+          "name": "probe",
+          "start_ns": 720041266917,
+          "end_ns": 736587548560,
+          "client_pending_at_thirds": [
+            2,
+            3,
+            3
+          ],
+          "actual_submissions": 12,
+          "native_acceptances": 12,
+          "normal_completions": 9,
+          "maximum_observed_waiting_by_rank": [
+            1,
+            1
+          ],
+          "maximum_observed_non_deferred_waiting_by_rank": [
+            1,
+            1
+          ],
+          "observed_service_deficit": false,
+          "active_limit_boundary_evidence": [],
+          "token_budget_exhausted_decisions": [],
+          "input_budget_exhausted_decisions": [],
+          "active_guard_condition_evidence": [],
+          "active_guard_scope": "Pinned waiting-loop guard conditions; not an exclusive physical bottleneck claim",
+          "allocation_refusals": 0,
+          "offer_lateness_ns": [
+            829128,
+            1488346,
+            1122998,
+            358424,
+            3141791,
+            1751213,
+            1065920,
+            1899354,
+            3017093,
+            1243514,
+            570295,
+            313161
+          ],
+          "bottleneck": "UNKNOWN; nonexclusive constraints and physical samples must be interpreted together",
+          "criterion": "Finite-horizon rising pending at three cuts plus native waiting and accept/completion deficit; not steady-state capacity"
+        }
+      ],
+      "drain_report": {
+        "start_ns": 736589456805,
+        "end_ns": 739024901144,
+        "client_pending_at_thirds": [
+          2,
+          0,
+          0
+        ],
+        "actual_submissions": 0,
+        "native_acceptances": 0,
+        "normal_completions": 3,
+        "maximum_observed_waiting_by_rank": [
+          0,
+          0
+        ],
+        "maximum_observed_non_deferred_waiting_by_rank": [
+          0,
+          0
+        ],
+        "observed_service_deficit": false,
+        "active_limit_boundary_evidence": [],
+        "token_budget_exhausted_decisions": [],
+        "input_budget_exhausted_decisions": [],
+        "active_guard_condition_evidence": [],
+        "active_guard_scope": "Pinned waiting-loop guard conditions; not an exclusive physical bottleneck claim",
+        "allocation_refusals": 0,
+        "offer_lateness_ns": [],
+        "bottleneck": "UNKNOWN; nonexclusive constraints and physical samples must be interpreted together",
+        "criterion": "Finite-horizon rising pending at three cuts plus native waiting and accept/completion deficit; not steady-state capacity"
+      }
+    },
+    {
+      "name": "probe2",
+      "requests": 12,
+      "status": "PASS_ACCOUNTING",
+      "multi_request_batches": 27,
+      "sampled_decode_rows": 0,
+      "groups": 32,
+      "sampled_groups": 0,
+      "median_residence_seconds": 7.0538899965,
+      "phase_reports": [
+        {
+          "name": "probe",
+          "start_ns": 739256055501,
+          "end_ns": 747529196322,
+          "client_pending_at_thirds": [
+            4,
+            7,
+            10
+          ],
+          "actual_submissions": 12,
+          "native_acceptances": 12,
+          "normal_completions": 2,
+          "maximum_observed_waiting_by_rank": [
+            1,
+            2
+          ],
+          "maximum_observed_non_deferred_waiting_by_rank": [
+            1,
+            2
+          ],
+          "observed_service_deficit": true,
+          "active_limit_boundary_evidence": [
+            [
+              0,
+              104
+            ],
+            [
+              0,
+              105
+            ],
+            [
+              1,
+              95
+            ],
+            [
+              1,
+              97
+            ]
+          ],
+          "token_budget_exhausted_decisions": [],
+          "input_budget_exhausted_decisions": [],
+          "active_guard_condition_evidence": [
+            [
+              0,
+              104
+            ],
+            [
+              0,
+              105
+            ],
+            [
+              1,
+              95
+            ],
+            [
+              1,
+              96
+            ],
+            [
+              1,
+              97
+            ]
+          ],
+          "active_guard_scope": "Pinned waiting-loop guard conditions; not an exclusive physical bottleneck claim",
+          "allocation_refusals": 0,
+          "offer_lateness_ns": [
+            856314,
+            298221,
+            2673925,
+            414268,
+            1464845,
+            656302,
+            1377236,
+            475706,
+            1414950,
+            532924,
+            834329,
+            1402984
+          ],
+          "bottleneck": "UNKNOWN; nonexclusive constraints and physical samples must be interpreted together",
+          "criterion": "Finite-horizon rising pending at three cuts plus native waiting and accept/completion deficit; not steady-state capacity"
+        }
+      ],
+      "drain_report": {
+        "start_ns": 747531421918,
+        "end_ns": 753601917525,
+        "client_pending_at_thirds": [
+          8,
+          3,
+          0
+        ],
+        "actual_submissions": 0,
+        "native_acceptances": 0,
+        "normal_completions": 10,
+        "maximum_observed_waiting_by_rank": [
+          1,
+          1
+        ],
+        "maximum_observed_non_deferred_waiting_by_rank": [
+          1,
+          1
+        ],
+        "observed_service_deficit": false,
+        "active_limit_boundary_evidence": [
+          [
+            1,
+            98
+          ]
+        ],
+        "token_budget_exhausted_decisions": [],
+        "input_budget_exhausted_decisions": [],
+        "active_guard_condition_evidence": [
+          [
+            1,
+            98
+          ]
+        ],
+        "active_guard_scope": "Pinned waiting-loop guard conditions; not an exclusive physical bottleneck claim",
+        "allocation_refusals": 0,
+        "offer_lateness_ns": [],
+        "bottleneck": "UNKNOWN; nonexclusive constraints and physical samples must be interpreted together",
+        "criterion": "Finite-horizon rising pending at three cuts plus native waiting and accept/completion deficit; not steady-state capacity"
+      }
+    },
+    {
+      "name": "trajectory",
+      "requests": 85,
+      "status": "PASS_ACCOUNTING",
+      "multi_request_batches": 173,
+      "sampled_decode_rows": 38,
+      "groups": 256,
+      "sampled_groups": 17,
+      "median_residence_seconds": 10.569332893,
+      "phase_reports": [
+        {
+          "name": "low_initial",
+          "start_ns": 753846226435,
+          "end_ns": 778846226435,
+          "client_pending_at_thirds": [
+            1,
+            1,
+            1
+          ],
+          "actual_submissions": 10,
+          "native_acceptances": 10,
+          "normal_completions": 9,
+          "maximum_observed_waiting_by_rank": [
+            1,
+            1
+          ],
+          "maximum_observed_non_deferred_waiting_by_rank": [
+            1,
+            1
+          ],
+          "observed_service_deficit": false,
+          "active_limit_boundary_evidence": [],
+          "token_budget_exhausted_decisions": [],
+          "input_budget_exhausted_decisions": [],
+          "active_guard_condition_evidence": [],
+          "active_guard_scope": "Pinned waiting-loop guard conditions; not an exclusive physical bottleneck claim",
+          "allocation_refusals": 0,
+          "offer_lateness_ns": [
+            619855,
+            2225279,
+            806383,
+            2086201,
+            957245,
+            855666,
+            1127929,
+            553881,
+            1079456,
+            1537996
+          ],
+          "bottleneck": "UNKNOWN; nonexclusive constraints and physical samples must be interpreted together",
+          "criterion": "Finite-horizon rising pending at three cuts plus native waiting and accept/completion deficit; not steady-state capacity"
+        },
+        {
+          "name": "medium",
+          "start_ns": 778846226435,
+          "end_ns": 803846226435,
+          "client_pending_at_thirds": [
+            10,
+            10,
+            10
+          ],
+          "actual_submissions": 28,
+          "native_acceptances": 27,
+          "normal_completions": 19,
+          "maximum_observed_waiting_by_rank": [
+            2,
+            1
+          ],
+          "maximum_observed_non_deferred_waiting_by_rank": [
+            2,
+            1
+          ],
+          "observed_service_deficit": false,
+          "active_limit_boundary_evidence": [
+            [
+              0,
+              174
+            ],
+            [
+              0,
+              183
+            ],
+            [
+              0,
+              185
+            ],
+            [
+              0,
+              187
+            ],
+            [
+              0,
+              189
+            ],
+            [
+              0,
+              191
+            ],
+            [
+              0,
+              192
+            ],
+            [
+              0,
+              194
+            ],
+            [
+              1,
+              161
+            ],
+            [
+              1,
+              170
+            ],
+            [
+              1,
+              172
+            ],
+            [
+              1,
+              174
+            ],
+            [
+              1,
+              176
+            ],
+            [
+              1,
+              178
+            ],
+            [
+              1,
+              179
+            ]
+          ],
+          "token_budget_exhausted_decisions": [],
+          "input_budget_exhausted_decisions": [],
+          "active_guard_condition_evidence": [
+            [
+              0,
+              174
+            ],
+            [
+              0,
+              183
+            ],
+            [
+              0,
+              185
+            ],
+            [
+              0,
+              187
+            ],
+            [
+              0,
+              189
+            ],
+            [
+              0,
+              191
+            ],
+            [
+              0,
+              192
+            ],
+            [
+              0,
+              193
+            ],
+            [
+              0,
+              194
+            ],
+            [
+              1,
+              161
+            ],
+            [
+              1,
+              170
+            ],
+            [
+              1,
+              172
+            ],
+            [
+              1,
+              174
+            ],
+            [
+              1,
+              176
+            ],
+            [
+              1,
+              178
+            ],
+            [
+              1,
+              179
+            ]
+          ],
+          "active_guard_scope": "Pinned waiting-loop guard conditions; not an exclusive physical bottleneck claim",
+          "allocation_refusals": 0,
+          "offer_lateness_ns": [
+            321324,
+            801469,
+            1499980,
+            1225317,
+            1998248,
+            795083,
+            943291,
+            1365863,
+            2028289,
+            829936,
+            1265020,
+            714240,
+            1320088,
+            1170151,
+            712370,
+            742405,
+            1078255,
+            2175585,
+            870506,
+            1290970,
+            2202748,
+            773545,
+            1277519,
+            954437,
+            1033530,
+            1008139,
+            1787624,
+            1501361
+          ],
+          "bottleneck": "UNKNOWN; nonexclusive constraints and physical samples must be interpreted together",
+          "criterion": "Finite-horizon rising pending at three cuts plus native waiting and accept/completion deficit; not steady-state capacity"
+        },
+        {
+          "name": "high",
+          "start_ns": 803846226435,
+          "end_ns": 828846226435,
+          "client_pending_at_thirds": [
+            15,
+            18,
+            22
+          ],
+          "actual_submissions": 37,
+          "native_acceptances": 37,
+          "normal_completions": 25,
+          "maximum_observed_waiting_by_rank": [
+            7,
+            7
+          ],
+          "maximum_observed_non_deferred_waiting_by_rank": [
+            7,
+            7
+          ],
+          "observed_service_deficit": true,
+          "active_limit_boundary_evidence": [
+            [
+              0,
+              196
+            ],
+            [
+              0,
+              198
+            ],
+            [
+              0,
+              200
+            ],
+            [
+              0,
+              201
+            ],
+            [
+              0,
+              203
+            ],
+            [
+              0,
+              205
+            ],
+            [
+              0,
+              207
+            ],
+            [
+              0,
+              209
+            ],
+            [
+              0,
+              210
+            ],
+            [
+              0,
+              212
+            ],
+            [
+              0,
+              214
+            ],
+            [
+              0,
+              216
+            ],
+            [
+              0,
+              218
+            ],
+            [
+              0,
+              219
+            ],
+            [
+              0,
+              221
+            ],
+            [
+              1,
+              181
+            ],
+            [
+              1,
+              183
+            ],
+            [
+              1,
+              185
+            ],
+            [
+              1,
+              187
+            ],
+            [
+              1,
+              188
+            ],
+            [
+              1,
+              190
+            ],
+            [
+              1,
+              192
+            ],
+            [
+              1,
+              194
+            ],
+            [
+              1,
+              196
+            ],
+            [
+              1,
+              197
+            ],
+            [
+              1,
+              199
+            ],
+            [
+              1,
+              201
+            ],
+            [
+              1,
+              203
+            ],
+            [
+              1,
+              205
+            ],
+            [
+              1,
+              206
+            ],
+            [
+              1,
+              208
+            ]
+          ],
+          "token_budget_exhausted_decisions": [],
+          "input_budget_exhausted_decisions": [],
+          "active_guard_condition_evidence": [
+            [
+              0,
+              195
+            ],
+            [
+              0,
+              196
+            ],
+            [
+              0,
+              197
+            ],
+            [
+              0,
+              198
+            ],
+            [
+              0,
+              199
+            ],
+            [
+              0,
+              200
+            ],
+            [
+              0,
+              201
+            ],
+            [
+              0,
+              202
+            ],
+            [
+              0,
+              203
+            ],
+            [
+              0,
+              204
+            ],
+            [
+              0,
+              205
+            ],
+            [
+              0,
+              206
+            ],
+            [
+              0,
+              207
+            ],
+            [
+              0,
+              208
+            ],
+            [
+              0,
+              209
+            ],
+            [
+              0,
+              210
+            ],
+            [
+              0,
+              211
+            ],
+            [
+              0,
+              212
+            ],
+            [
+              0,
+              213
+            ],
+            [
+              0,
+              214
+            ],
+            [
+              0,
+              215
+            ],
+            [
+              0,
+              216
+            ],
+            [
+              0,
+              217
+            ],
+            [
+              0,
+              218
+            ],
+            [
+              0,
+              219
+            ],
+            [
+              0,
+              220
+            ],
+            [
+              0,
+              221
+            ],
+            [
+              0,
+              222
+            ],
+            [
+              1,
+              181
+            ],
+            [
+              1,
+              182
+            ],
+            [
+              1,
+              183
+            ],
+            [
+              1,
+              184
+            ],
+            [
+              1,
+              185
+            ],
+            [
+              1,
+              186
+            ],
+            [
+              1,
+              187
+            ],
+            [
+              1,
+              188
+            ],
+            [
+              1,
+              189
+            ],
+            [
+              1,
+              190
+            ],
+            [
+              1,
+              191
+            ],
+            [
+              1,
+              192
+            ],
+            [
+              1,
+              193
+            ],
+            [
+              1,
+              194
+            ],
+            [
+              1,
+              195
+            ],
+            [
+              1,
+              196
+            ],
+            [
+              1,
+              197
+            ],
+            [
+              1,
+              198
+            ],
+            [
+              1,
+              199
+            ],
+            [
+              1,
+              200
+            ],
+            [
+              1,
+              201
+            ],
+            [
+              1,
+              202
+            ],
+            [
+              1,
+              203
+            ],
+            [
+              1,
+              204
+            ],
+            [
+              1,
+              205
+            ],
+            [
+              1,
+              206
+            ],
+            [
+              1,
+              207
+            ],
+            [
+              1,
+              208
+            ]
+          ],
+          "active_guard_scope": "Pinned waiting-loop guard conditions; not an exclusive physical bottleneck claim",
+          "allocation_refusals": 0,
+          "offer_lateness_ns": [
+            534171,
+            557527,
+            1097746,
+            667216,
+            783515,
+            818357,
+            1154952,
+            861317,
+            1152354,
+            1094669,
+            1548902,
+            776131,
+            1240424,
+            707597,
+            236382,
+            1226876,
+            1129062,
+            976523,
+            1259258,
+            2317436,
+            1053363,
+            890266,
+            526918,
+            479351,
+            670753,
+            1221933,
+            1244072,
+            960029,
+            942776,
+            1140488,
+            842070,
+            533003,
+            1090748,
+            715732,
+            356985,
+            945341,
+            423324
+          ],
+          "bottleneck": "UNKNOWN; nonexclusive constraints and physical samples must be interpreted together",
+          "criterion": "Finite-horizon rising pending at three cuts plus native waiting and accept/completion deficit; not steady-state capacity"
+        },
+        {
+          "name": "low_recovery",
+          "start_ns": 828846226435,
+          "end_ns": 853846226435,
+          "client_pending_at_thirds": [
+            18,
+            12,
+            6
+          ],
+          "actual_submissions": 10,
+          "native_acceptances": 11,
+          "normal_completions": 26,
+          "maximum_observed_waiting_by_rank": [
+            7,
+            8
+          ],
+          "maximum_observed_non_deferred_waiting_by_rank": [
+            7,
+            8
+          ],
+          "observed_service_deficit": false,
+          "active_limit_boundary_evidence": [
+            [
+              0,
+              223
+            ],
+            [
+              0,
+              225
+            ],
+            [
+              0,
+              227
+            ],
+            [
+              0,
+              228
+            ],
+            [
+              0,
+              230
+            ],
+            [
+              0,
+              232
+            ],
+            [
+              0,
+              234
+            ],
+            [
+              0,
+              236
+            ],
+            [
+              0,
+              237
+            ],
+            [
+              0,
+              239
+            ],
+            [
+              0,
+              241
+            ],
+            [
+              0,
+              243
+            ],
+            [
+              0,
+              245
+            ],
+            [
+              0,
+              246
+            ],
+            [
+              1,
+              210
+            ],
+            [
+              1,
+              212
+            ],
+            [
+              1,
+              214
+            ],
+            [
+              1,
+              215
+            ],
+            [
+              1,
+              217
+            ],
+            [
+              1,
+              219
+            ],
+            [
+              1,
+              221
+            ],
+            [
+              1,
+              223
+            ],
+            [
+              1,
+              224
+            ],
+            [
+              1,
+              226
+            ],
+            [
+              1,
+              228
+            ],
+            [
+              1,
+              230
+            ]
+          ],
+          "token_budget_exhausted_decisions": [],
+          "input_budget_exhausted_decisions": [],
+          "active_guard_condition_evidence": [
+            [
+              0,
+              223
+            ],
+            [
+              0,
+              224
+            ],
+            [
+              0,
+              225
+            ],
+            [
+              0,
+              226
+            ],
+            [
+              0,
+              227
+            ],
+            [
+              0,
+              228
+            ],
+            [
+              0,
+              229
+            ],
+            [
+              0,
+              230
+            ],
+            [
+              0,
+              231
+            ],
+            [
+              0,
+              232
+            ],
+            [
+              0,
+              233
+            ],
+            [
+              0,
+              234
+            ],
+            [
+              0,
+              235
+            ],
+            [
+              0,
+              236
+            ],
+            [
+              0,
+              237
+            ],
+            [
+              0,
+              238
+            ],
+            [
+              0,
+              239
+            ],
+            [
+              0,
+              240
+            ],
+            [
+              0,
+              241
+            ],
+            [
+              0,
+              242
+            ],
+            [
+              0,
+              243
+            ],
+            [
+              0,
+              245
+            ],
+            [
+              0,
+              246
+            ],
+            [
+              1,
+              209
+            ],
+            [
+              1,
+              210
+            ],
+            [
+              1,
+              211
+            ],
+            [
+              1,
+              212
+            ],
+            [
+              1,
+              213
+            ],
+            [
+              1,
+              214
+            ],
+            [
+              1,
+              215
+            ],
+            [
+              1,
+              216
+            ],
+            [
+              1,
+              217
+            ],
+            [
+              1,
+              218
+            ],
+            [
+              1,
+              219
+            ],
+            [
+              1,
+              220
+            ],
+            [
+              1,
+              221
+            ],
+            [
+              1,
+              222
+            ],
+            [
+              1,
+              223
+            ],
+            [
+              1,
+              224
+            ],
+            [
+              1,
+              225
+            ],
+            [
+              1,
+              226
+            ],
+            [
+              1,
+              227
+            ],
+            [
+              1,
+              228
+            ],
+            [
+              1,
+              229
+            ],
+            [
+              1,
+              230
+            ]
+          ],
+          "active_guard_scope": "Pinned waiting-loop guard conditions; not an exclusive physical bottleneck claim",
+          "allocation_refusals": 0,
+          "offer_lateness_ns": [
+            1155883,
+            613989,
+            1927934,
+            807677,
+            1068136,
+            1508201,
+            246581,
+            920777,
+            2249856,
+            1372934
+          ],
+          "bottleneck": "UNKNOWN; nonexclusive constraints and physical samples must be interpreted together",
+          "criterion": "Finite-horizon rising pending at three cuts plus native waiting and accept/completion deficit; not steady-state capacity"
+        }
+      ],
+      "drain_report": {
+        "start_ns": 853846414427,
+        "end_ns": 857762372048,
+        "client_pending_at_thirds": [
+          4,
+          1,
+          0
+        ],
+        "actual_submissions": 0,
+        "native_acceptances": 0,
+        "normal_completions": 6,
+        "maximum_observed_waiting_by_rank": [
+          0,
+          0
+        ],
+        "maximum_observed_non_deferred_waiting_by_rank": [
+          0,
+          0
+        ],
+        "observed_service_deficit": false,
+        "active_limit_boundary_evidence": [],
+        "token_budget_exhausted_decisions": [],
+        "input_budget_exhausted_decisions": [],
+        "active_guard_condition_evidence": [],
+        "active_guard_scope": "Pinned waiting-loop guard conditions; not an exclusive physical bottleneck claim",
+        "allocation_refusals": 0,
+        "offer_lateness_ns": [],
+        "bottleneck": "UNKNOWN; nonexclusive constraints and physical samples must be interpreted together",
+        "criterion": "Finite-horizon rising pending at three cuts plus native waiting and accept/completion deficit; not steady-state capacity"
+      }
+    }
+  ],
+  "phase_summary": [
+    {
+      "name": "low_initial",
+      "planned_rate": 0.36261923553688297,
+      "seconds": 25.0,
+      "submitted": 10,
+      "accepted": 10,
+      "completed_in_window": 9,
+      "pending_start": 0,
+      "pending_end": 1,
+      "pending_thirds": [
+        1,
+        1,
+        1
+      ],
+      "active_guard_conditions": 0,
+      "active_boundary": 0,
+      "allocation_refusals": 0,
+      "token_budget_exhaustions": 0,
+      "median_cohort_residence_s": 1.9951041
+    },
+    {
+      "name": "medium",
+      "planned_rate": 1.087857706610649,
+      "seconds": 25.0,
+      "submitted": 28,
+      "accepted": 27,
+      "completed_in_window": 19,
+      "pending_start": 1,
+      "pending_end": 10,
+      "pending_thirds": [
+        10,
+        10,
+        10
+      ],
+      "active_guard_conditions": 16,
+      "active_boundary": 15,
+      "allocation_refusals": 0,
+      "token_budget_exhaustions": 0,
+      "median_cohort_residence_s": 8.6618031425
+    },
+    {
+      "name": "high",
+      "planned_rate": 1.4504769421475319,
+      "seconds": 25.0,
+      "submitted": 37,
+      "accepted": 37,
+      "completed_in_window": 25,
+      "pending_start": 10,
+      "pending_end": 22,
+      "pending_thirds": [
+        15,
+        18,
+        22
+      ],
+      "active_guard_conditions": 56,
+      "active_boundary": 31,
+      "allocation_refusals": 0,
+      "token_budget_exhaustions": 0,
+      "median_cohort_residence_s": 15.925654683
+    },
+    {
+      "name": "low_recovery",
+      "planned_rate": 0.36261923553688297,
+      "seconds": 25.0,
+      "submitted": 10,
+      "accepted": 11,
+      "completed_in_window": 26,
+      "pending_start": 22,
+      "pending_end": 6,
+      "pending_thirds": [
+        18,
+        12,
+        6
+      ],
+      "active_guard_conditions": 45,
+      "active_boundary": 26,
+      "allocation_refusals": 0,
+      "token_budget_exhaustions": 0,
+      "median_cohort_residence_s": 13.366663647
+    }
+  ],
+  "pending_boundary_series": [
+    0,
+    1,
+    10,
+    22,
+    6,
+    0
+  ],
+  "peak_client_outstanding": 23,
+  "main_real_groups": 168,
+  "main_all_dummy_groups": 88,
+  "drain_seconds_from_offers_stopped": 3.915957621,
+  "main_elapsed_until_drained_s": 103.916145613,
+  "warnings": {
+    "sitecustomize_missing_wrapt": 7,
+    "coordinator_out_of_order_stats": 25,
+    "interpretation": "Retained unresolved warnings; independent raw grant/batch/payload joins pass. Not a claim that all warnings are harmless."
+  },
+  "rank_stats": [
+    {
+      "rank": 0,
+      "initial_free": 2236,
+      "capacity": 2237,
+      "min_free": 2224,
+      "final_free": 2236,
+      "max_running": 4,
+      "max_scheduled_tokens": 35
+    },
+    {
+      "rank": 1,
+      "initial_free": 2236,
+      "capacity": 2237,
+      "min_free": 2224,
+      "final_free": 2236,
+      "max_running": 4,
+      "max_scheduled_tokens": 35
+    }
+  ],
+  "main_submission_lateness_ms": {
+    "median": 1.008139,
+    "max": 2.317436
+  },
+  "main_native_padding_comparisons": 544,
+  "padding_all_equal": true,
+  "main_sampled_groups": [
+    {
+      "ordinal": 1,
+      "phase": "low_initial",
+      "real_rows": 32,
+      "batch_kind": "prefill",
+      "request_members": 1,
+      "forward_ms": [
+        901.232666015625,
+        902.1168212890625
+      ],
+      "expert_ms": [
+        840.8402862548828,
+        865.2470703125
+      ],
+      "dispatch_ms": [
+        1.3775999806821346,
+        3.7435519993305206
+      ],
+      "combine_ms": [
+        52.213888090103865,
+        27.787551237270236
+      ]
+    },
+    {
+      "ordinal": 2,
+      "phase": "low_initial",
+      "real_rows": 1,
+      "batch_kind": "decode",
+      "request_members": 1,
+      "forward_ms": [
+        163.2235565185547,
+        164.13320922851562
+      ],
+      "expert_ms": [
+        112.44924807548523,
+        128.6026554107666
+      ],
+      "dispatch_ms": [
+        0.26031999848783016,
+        1.2963200192898512
+      ],
+      "combine_ms": [
+        47.17596749868244,
+        31.02064024284482
+      ]
+    },
+    {
+      "ordinal": 17,
+      "phase": "low_initial",
+      "real_rows": 32,
+      "batch_kind": "prefill",
+      "request_members": 1,
+      "forward_ms": [
+        901.6298828125,
+        901.5687866210938
+      ],
+      "expert_ms": [
+        841.3443908691406,
+        865.1257934570312
+      ],
+      "dispatch_ms": [
+        2.455200031399727,
+        1.8103679791092873
+      ],
+      "combine_ms": [
+        51.93811204470694,
+        28.63606423512101
+      ]
+    },
+    {
+      "ordinal": 34,
+      "phase": "low_initial",
+      "real_rows": 1,
+      "batch_kind": "decode",
+      "request_members": 1,
+      "forward_ms": [
+        163.28489685058594,
+        164.19711303710938
+      ],
+      "expert_ms": [
+        112.59007954597473,
+        128.6735360622406
+      ],
+      "dispatch_ms": [
+        0.2635519988834858,
+        1.2864000219851732
+      ],
+      "combine_ms": [
+        47.0956157585606,
+        31.004480397328734
+      ]
+    },
+    {
+      "ordinal": 51,
+      "phase": "low_initial",
+      "real_rows": 1,
+      "batch_kind": "decode",
+      "request_members": 1,
+      "forward_ms": [
+        162.28965759277344,
+        161.42335510253906
+      ],
+      "expert_ms": [
+        122.67785453796387,
+        118.31555080413818
+      ],
+      "dispatch_ms": [
+        1.201087987050414,
+        0.26550399977713823
+      ],
+      "combine_ms": [
+        35.17839996982366,
+        39.5248314589262
+      ]
+    },
+    {
+      "ordinal": 68,
+      "phase": "low_initial",
+      "real_rows": 1,
+      "batch_kind": "decode",
+      "request_members": 1,
+      "forward_ms": [
+        147.32467651367188,
+        148.18934631347656
+      ],
+      "expert_ms": [
+        127.93436884880066,
+        112.16585516929626
+      ],
+      "dispatch_ms": [
+        0.25523200165480375,
+        1.283871991559863
+      ],
+      "combine_ms": [
+        15.771935948170722,
+        31.535775616765022
+      ]
+    },
+    {
+      "ordinal": 85,
+      "phase": "low_initial",
+      "real_rows": 1,
+      "batch_kind": "decode",
+      "request_members": 1,
+      "forward_ms": [
+        144.63795471191406,
+        143.77276611328125
+      ],
+      "expert_ms": [
+        116.81241655349731,
+        123.6826229095459
+      ],
+      "dispatch_ms": [
+        1.1938880197703838,
+        0.2612159987911582
+      ],
+      "combine_ms": [
+        23.38364788610488,
+        16.506431962363422
+      ]
+    },
+    {
+      "ordinal": 102,
+      "phase": "low_initial",
+      "real_rows": 1,
+      "batch_kind": "decode",
+      "request_members": 1,
+      "forward_ms": [
+        153.28871154785156,
+        154.1591033935547
+      ],
+      "expert_ms": [
+        118.49980783462524,
+        121.98531246185303
+      ],
+      "dispatch_ms": [
+        0.26083199959248304,
+        1.2969280164688826
+      ],
+      "combine_ms": [
+        31.150400621816516,
+        27.67209603637457
+      ]
+    },
+    {
+      "ordinal": 119,
+      "phase": "low_initial",
+      "real_rows": 1,
+      "batch_kind": "decode",
+      "request_members": 1,
+      "forward_ms": [
+        157.80499267578125,
+        156.938232421875
+      ],
+      "expert_ms": [
+        129.24479985237122,
+        110.63523173332214
+      ],
+      "dispatch_ms": [
+        1.2243519891053438,
+        0.25843200273811817
+      ],
+      "combine_ms": [
+        24.104864097200334,
+        42.707360085099936
+      ]
+    },
+    {
+      "ordinal": 136,
+      "phase": "low_initial",
+      "real_rows": 1,
+      "batch_kind": "decode",
+      "request_members": 1,
+      "forward_ms": [
+        152.04351806640625,
+        152.9180145263672
+      ],
+      "expert_ms": [
+        120.513343334198,
+        120.77491199970245
+      ],
+      "dispatch_ms": [
+        0.25676799938082695,
+        1.3356160167604685
+      ],
+      "combine_ms": [
+        27.866944200359285,
+        27.602367874234915
+      ]
+    },
+    {
+      "ordinal": 153,
+      "phase": "medium",
+      "real_rows": 37,
+      "batch_kind": "mixed",
+      "request_members": 6,
+      "forward_ms": [
+        921.7351684570312,
+        921.7333984375
+      ],
+      "expert_ms": [
+        862.3025550842285,
+        891.9573745727539
+      ],
+      "dispatch_ms": [
+        2.159520000219345,
+        1.089088000357151
+      ],
+      "combine_ms": [
+        53.08576022461057,
+        23.650848124176264
+      ]
+    },
+    {
+      "ordinal": 170,
+      "phase": "medium",
+      "real_rows": 38,
+      "batch_kind": "mixed",
+      "request_members": 7,
+      "forward_ms": [
+        930.8815307617188,
+        930.8856201171875
+      ],
+      "expert_ms": [
+        879.5318031311035,
+        892.8533020019531
+      ],
+      "dispatch_ms": [
+        1.103456012904644,
+        2.4020480066537857
+      ],
+      "combine_ms": [
+        45.15292766317725,
+        31.555200159549713
+      ]
+    },
+    {
+      "ordinal": 187,
+      "phase": "high",
+      "real_rows": 38,
+      "batch_kind": "mixed",
+      "request_members": 7,
+      "forward_ms": [
+        927.9456176757812,
+        927.9549560546875
+      ],
+      "expert_ms": [
+        881.7965431213379,
+        896.4378471374512
+      ],
+      "dispatch_ms": [
+        2.131423994898796,
+        1.1005119979381561
+      ],
+      "combine_ms": [
+        39.83859257400036,
+        25.44262359291315
+      ]
+    },
+    {
+      "ordinal": 204,
+      "phase": "high",
+      "real_rows": 38,
+      "batch_kind": "mixed",
+      "request_members": 7,
+      "forward_ms": [
+        924.4281005859375,
+        924.4378051757812
+      ],
+      "expert_ms": [
+        876.5168647766113,
+        892.670654296875
+      ],
+      "dispatch_ms": [
+        1.1075519993901253,
+        2.2697920203208923
+      ],
+      "combine_ms": [
+        41.78608010336757,
+        25.356928486377
+      ]
+    },
+    {
+      "ordinal": 221,
+      "phase": "low_recovery",
+      "real_rows": 38,
+      "batch_kind": "mixed",
+      "request_members": 7,
+      "forward_ms": [
+        933.05859375,
+        933.0478515625
+      ],
+      "expert_ms": [
+        880.2540550231934,
+        900.6427612304688
+      ],
+      "dispatch_ms": [
+        2.244672030210495,
+        1.1098560020327568
+      ],
+      "combine_ms": [
+        46.40575981885195,
+        26.241248339414597
+      ]
+    },
+    {
+      "ordinal": 238,
+      "phase": "drain",
+      "real_rows": 1,
+      "batch_kind": "decode",
+      "request_members": 1,
+      "forward_ms": [
+        156.5286407470703,
+        156.90573120117188
+      ],
+      "expert_ms": [
+        119.03872036933899,
+        122.27932715415955
+      ],
+      "dispatch_ms": [
+        0.5281600104644895,
+        0.9287680201232433
+      ],
+      "combine_ms": [
+        31.033311563543975,
+        28.120287894271314
+      ]
+    },
+    {
+      "ordinal": 255,
+      "phase": "drain",
+      "real_rows": 0,
+      "batch_kind": "dummy",
+      "request_members": 0,
+      "forward_ms": [
+        59.950462341308594,
+        60.15590286254883
+      ],
+      "expert_ms": [
+        2.9265920259058475,
+        13.265759944915771
+      ],
+      "dispatch_ms": [
+        26.166048139333725,
+        4.201855957508087
+      ],
+      "combine_ms": [
+        17.991168051958084,
+        3.292959988117218
+      ]
+    }
+  ],
+  "main_padding_by_phase": [
+    {
+      "phase": "low_initial",
+      "real_assignments": 9216,
+      "dummy_assignments": 0,
+      "aligned_rows": 67968,
+      "sampled_groups": 10,
+      "real_sampled_groups": 10
+    },
+    {
+      "phase": "medium",
+      "real_assignments": 9600,
+      "dummy_assignments": 0,
+      "aligned_rows": 53376,
+      "sampled_groups": 2,
+      "real_sampled_groups": 2
+    },
+    {
+      "phase": "high",
+      "real_assignments": 9728,
+      "dummy_assignments": 0,
+      "aligned_rows": 53664,
+      "sampled_groups": 2,
+      "real_sampled_groups": 2
+    },
+    {
+      "phase": "low_recovery",
+      "real_assignments": 4864,
+      "dummy_assignments": 0,
+      "aligned_rows": 26944,
+      "sampled_groups": 1,
+      "real_sampled_groups": 1
+    },
+    {
+      "phase": "drain",
+      "real_assignments": 128,
+      "dummy_assignments": 0,
+      "aligned_rows": 2048,
+      "sampled_groups": 2,
+      "real_sampled_groups": 1
+    }
+  ],
+  "cleanup": {
+    "421": {
+      "present": false
+    },
+    "422": {
+      "present": false
+    },
+    "468": {
+      "present": false
+    },
+    "469": {
+      "present": false
+    }
+  },
+  "shutdown_returned": true,
+  "remaining_limits": [
+    "Observer overhead under load UNKNOWN",
+    "Sparse ordinal-based CUDA samples are not time averages",
+    "CUDA stream intervals include waits/enqueue and observer activity; not pure kernel/network/critical-path time",
+    "max_num_seqs=4 is an observed scheduling constraint; physical maximum capacity not identified",
+    "Mixed prefill/decode, one narrative trajectory, no independent repetitions",
+    "No BLIS validation, D2 intervention or GPU Qwen/DeepEP qualification claim"
+  ]
+}

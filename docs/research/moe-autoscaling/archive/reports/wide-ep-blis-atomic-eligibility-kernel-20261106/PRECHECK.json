@@ -1,0 +1,14 @@
+{
+  "head": "3ee50d490cd99a5c7c1046b2171f4602e4c133b2",
+  "branch": "codex/wide-ep-d2-eligibility",
+  "sha256": {
+    "pkg/epp/controller/pod_reconciler.go": "e18638318c4c46b364f22588f19a1e9e02a1b0d78e2116c558fddeb418e1d089",
+    "pkg/epp/controller/pod_reconciler_test.go": "88bfabd28e9265d0f16bb05a084847249c695c175efb5bcb93e1ff82cf64122c",
+    "pkg/epp/datastore/datastore.go": "072a02948e970ae698b8ae5fe10964a1024c6b96aaf3e3bbb18716dbce1518d6",
+    "pkg/epp/datastore/datastore_test.go": "ac0abec81a10f9a83b789ba95f5e9248ed0838bf7481669fc6c391c24f929e68",
+    "pkg/epp/framework/interface/datalayer/endpoint_metadata.go": "7d9f49b7122192cae7e564fdee982adb093b42c9f6f8568b7db4d55ab8381370",
+    "pkg/epp/framework/interface/datalayer/endpoint_metadata_test.go": "ac6b66efe4250b7b0eb074e7fc5876681c1f05bcf0eae48b846edd08168496d7",
+    "go.mod": "4db09005bdfef1952d67944871dd16d029f2a2e13c01f02b7c7024fd7a934be7",
+    "go.sum": "d002d17264785ce6951b19ae9b20d0ea61565d88faaff961a504ba976d335d6a"
+  }
+}

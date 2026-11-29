@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/private/tmp/wide-ep-real-control-20261107/real-epp",
+    "--endpoint-selector=model=qwen-fixture",
+    "--config-file=/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/wide-ep-deterministic-picker-20261107/prefill-first.yaml",
+    "--research-control-port=18080",
+    "--research-control-token-file=/private/tmp/real-control-cli-l45ty3ln/token"
+  ],
+  "cwd": "/Users/ayberk/dev/inference-sim",
+  "environment": {},
+  "exit_code": 1,
+  "elapsed_seconds": 2.565804958343506
+}

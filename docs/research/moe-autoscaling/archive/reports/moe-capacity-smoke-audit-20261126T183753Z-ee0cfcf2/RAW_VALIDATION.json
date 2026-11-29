@@ -1,0 +1,153 @@
+{
+  "source": "MATCHES_REVIEWED_COMMIT",
+  "residency_membership": "PASS_BEFORE_AND_AFTER",
+  "clock_domain": "PASS_COMMON_HOST",
+  "stages": {
+    "primer": {
+      "accounting": {
+        "owners": "PASS",
+        "scheduler_KV": "PASS_REQUEST_OWNERSHIP",
+        "ranks": [
+          {
+            "rank": 0,
+            "requests": 4,
+            "initial_free": 2236
+          },
+          {
+            "rank": 1,
+            "requests": 4,
+            "initial_free": 2236
+          }
+        ]
+      },
+      "requests": 8,
+      "normal": 8,
+      "output_tokens": 64,
+      "multi_request_batches": 16,
+      "sampled_decode_rows": 1,
+      "lateness_ms": [
+        2.734,
+        0.382,
+        1.25,
+        0.607,
+        2.743,
+        0.785,
+        0.734,
+        0.848
+      ],
+      "last_terminal_offset_seconds": 21.696071291
+    },
+    "main": {
+      "accounting": {
+        "owners": "PASS",
+        "scheduler_KV": "PASS_REQUEST_OWNERSHIP",
+        "ranks": [
+          {
+            "rank": 0,
+            "requests": 4,
+            "initial_free": 2236
+          },
+          {
+            "rank": 1,
+            "requests": 4,
+            "initial_free": 2236
+          }
+        ]
+      },
+      "requests": 8,
+      "normal": 8,
+      "output_tokens": 64,
+      "multi_request_batches": 19,
+      "sampled_decode_rows": 1,
+      "lateness_ms": [
+        2.726,
+        1.154,
+        1.718,
+        0.297,
+        1.706,
+        1.067,
+        1.068,
+        0.741
+      ],
+      "last_terminal_offset_seconds": 15.396029684
+    }
+  },
+  "GPU_ranks": [
+    {
+      "pid": 496,
+      "gpu_uuid": "4397729d-be8c-6ad3-5955-3dc37af12f90",
+      "dp_rank": 0,
+      "ep_rank": 0,
+      "tp_world_size": 1,
+      "dp_world_size": 2,
+      "ep_world_size": 2,
+      "kv_capacity_blocks": 2237,
+      "model_dtype": "torch.float16",
+      "model_type": "olmoe"
+    },
+    {
+      "pid": 495,
+      "gpu_uuid": "fc5a5567-4c6d-da5d-d2df-9197cfc44f77",
+      "dp_rank": 1,
+      "ep_rank": 1,
+      "tp_world_size": 1,
+      "dp_world_size": 2,
+      "ep_world_size": 2,
+      "kv_capacity_blocks": 2237,
+      "model_dtype": "torch.float16",
+      "model_type": "olmoe"
+    }
+  ],
+  "same_resources": true,
+  "owned_after": {
+    "448": {
+      "present": false
+    },
+    "449": {
+      "present": false
+    },
+    "495": {
+      "present": false
+    },
+    "496": {
+      "present": false
+    }
+  },
+  "shutdown": {
+    "status": "PASS_GROUP_COLLECTION",
+    "shutdown_returned": true,
+    "watchdog": false
+  },
+  "raw_core_event_counts": {
+    "core_initialized": 2,
+    "request_accepted": 16,
+    "allocation": 128,
+    "schedule": 44,
+    "output_applied": 40,
+    "kv_free": 16
+  },
+  "worker_keys": {
+    "0": [
+      "episode",
+      "dp_rank",
+      "worker_pid",
+      "observed_parent_pid",
+      "clock_identity",
+      "forwards",
+      "coverage",
+      "padding_hook",
+      "limits"
+    ],
+    "1": [
+      "episode",
+      "dp_rank",
+      "worker_pid",
+      "observed_parent_pid",
+      "clock_identity",
+      "forwards",
+      "coverage",
+      "padding_hook",
+      "limits"
+    ]
+  }
+}

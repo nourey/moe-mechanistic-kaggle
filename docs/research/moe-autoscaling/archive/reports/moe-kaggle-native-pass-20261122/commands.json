@@ -1,0 +1,98 @@
+[
+  {
+    "label": "git-head",
+    "argv": [
+      "git",
+      "-C",
+      "/kaggle/working/moe-runtime-recheck-v021",
+      "rev-parse",
+      "HEAD"
+    ],
+    "started_utc": "2026-11-21T21:24:03.541996+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "git-status",
+    "argv": [
+      "git",
+      "-C",
+      "/kaggle/working/moe-runtime-recheck-v021",
+      "status",
+      "--porcelain"
+    ],
+    "started_utc": "2026-11-21T21:24:03.545069+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "source-files",
+    "argv": [
+      "git",
+      "-C",
+      "/kaggle/working/moe-runtime-recheck-v021",
+      "ls-files"
+    ],
+    "started_utc": "2026-11-21T21:24:03.548334+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "base-before",
+    "argv": [
+      "/usr/bin/python3",
+      "-c",
+      "import importlib.metadata as m, json, sys\nnames = ['torch', 'vllm', 'triton', 'transformers', 'pip']\nversions = {}\nfor name in names:\n    try: versions[name] = m.version(name)\n    except m.PackageNotFoundError: versions[name] = None\nprint(json.dumps({'python': sys.executable, 'prefix': sys.prefix, 'versions': versions}))\n"
+    ],
+    "started_utc": "2026-11-21T21:24:03.553172+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "pip-check",
+    "argv": [
+      "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "started_utc": "2026-11-21T21:24:07.309448+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "native-import",
+    "argv": [
+      "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/bin/python",
+      "-c",
+      "import json, sys, torch, vllm, triton, transformers\nimport vllm._C_stable_libtorch\nimport vllm._moe_C_stable_libtorch\nif sys.prefix == sys.base_prefix: raise RuntimeError('Not inside isolated venv')\nif torch.__version__.split('+')[0] != '2.13.0': raise RuntimeError(torch.__version__)\nif vllm.__version__ != '0.31.0': raise RuntimeError(vllm.__version__)\nprint(json.dumps({'torch': torch.__version__, 'vllm': vllm.__version__,\n                 'native_extension': vllm._C_stable_libtorch.__file__,\n                 'moe_extension': vllm._moe_C_stable_libtorch.__file__, 'triton': triton.__version__,\n                 'transformers': transformers.__version__}))\n"
+    ],
+    "started_utc": "2026-11-21T21:24:07.806341+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "isolated-inventory",
+    "argv": [
+      "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/bin/python",
+      "-B",
+      "/kaggle/working/moe-runtime-recheck-v021/diagnose.py",
+      "--output-root",
+      "/kaggle/working/moe-runtime-20261121T212403Z-5a9e8e9a/after"
+    ],
+    "started_utc": "2026-11-21T21:24:13.416031+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  },
+  {
+    "label": "base-after",
+    "argv": [
+      "/usr/bin/python3",
+      "-c",
+      "import importlib.metadata as m, json, sys\nnames = ['torch', 'vllm', 'triton', 'transformers', 'pip']\nversions = {}\nfor name in names:\n    try: versions[name] = m.version(name)\n    except m.PackageNotFoundError: versions[name] = None\nprint(json.dumps({'python': sys.executable, 'prefix': sys.prefix, 'versions': versions}))\n"
+    ],
+    "started_utc": "2026-11-21T21:24:20.867985+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  }
+]

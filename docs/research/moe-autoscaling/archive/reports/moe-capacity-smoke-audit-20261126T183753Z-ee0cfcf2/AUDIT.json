@@ -1,0 +1,152 @@
+{
+  "verdict": "PASS_B_FUNCTIONAL_SMOKE_ONLY",
+  "archive": "/Users/ayberk/Downloads/moe-capacity-smoke-20261126T183753Z-ee0cfcf2.zip",
+  "archive_sha256": "de067208ab3106142fe4d801c8771401678f35559da6abe861edeee7630ceee5",
+  "commit": "1d274fcc12057fe1c6b91803fba8cef04128460e",
+  "integrity": {
+    "outer": {
+      "CRC": "PASS",
+      "files": 91,
+      "verified_content_hash_receipts": 172,
+      "manifest": "PASS"
+    },
+    "moe-capacity-20261126T183753Z-36d4918f.zip": {
+      "CRC": "PASS",
+      "files": 83,
+      "verified_content_hash_receipts": 82,
+      "manifest": "PASS"
+    },
+    "runtime-preparation.zip": {
+      "CRC": "PASS",
+      "files": 37,
+      "verified_content_hash_receipts": 36,
+      "manifest": "PASS"
+    },
+    "preparation_source_receipt_join": "8/8 MATCH against main source payload",
+    "native_archive_digest_receipt": "PASS"
+  },
+  "main_summary": {
+    "planned": 8,
+    "statuses": {
+      "NORMAL": 8
+    },
+    "normal_completions": 8,
+    "offered_requests_per_second": 2.0,
+    "completed_within_offer_window": 0,
+    "completion_rate_during_offer_window": 0.0,
+    "cohort_completion_rate": 0.5196144827074367,
+    "slo_goodput": {
+      "status": "UNDEFINED_OWNER_THRESHOLDS",
+      "denominator": "All frozen planned offers; fixed follow-up included",
+      "verified_passes": null,
+      "unknown": null,
+      "verified_requests_per_second": null,
+      "possible_upper_requests_per_second": null
+    },
+    "end_to_end_seconds": {
+      "n": 8,
+      "mean": 13.789971315,
+      "median": 13.627045968000001,
+      "p90": 14.9749735445,
+      "p95": 15.03695734225,
+      "maximum": 15.09894114
+    },
+    "ttft_seconds": {
+      "n": 8,
+      "mean": 7.308496157,
+      "median": 8.8667281235,
+      "p90": 10.552193240200001,
+      "p95": 10.5697876646,
+      "maximum": 10.587382089
+    },
+    "mean_tpot_seconds": {
+      "n": 8,
+      "mean": 0.9259137374821429,
+      "median": 0.7221902620714287,
+      "p90": 1.8655718607,
+      "p95": 1.89293906785,
+      "maximum": 1.920306275
+    },
+    "drain_seconds": 11.396029684,
+    "scope": "Finite offered cohort, not a steady-state capacity estimate; requests within one run are dependent"
+  },
+  "pressure_observations": {
+    "0": {
+      "max_waiting": 2,
+      "max_running": 4,
+      "active_limit": 4,
+      "max_granted_token_budget": 66,
+      "token_budget": 512,
+      "allocation_calls": 32,
+      "allocation_refusals": 0,
+      "minimum_free_blocks": 2224,
+      "final_free_blocks": 2236
+    },
+    "1": {
+      "max_waiting": 2,
+      "max_running": 4,
+      "active_limit": 4,
+      "max_granted_token_budget": 66,
+      "token_budget": 512,
+      "allocation_calls": 32,
+      "allocation_refusals": 0,
+      "minimum_free_blocks": 2224,
+      "final_free_blocks": 2236
+    }
+  },
+  "MoE_sampling": [
+    {
+      "rank": 0,
+      "forwards": 18,
+      "diagnostic": true,
+      "sample_every": 17,
+      "max_samples": 32,
+      "max_frames": 4096,
+      "max_trace_bytes": 67108864,
+      "collective": 256,
+      "root": 16,
+      "samples": 2,
+      "trace_bytes": 2113792,
+      "overflow": false,
+      "trace_budget_scope": "Conservative tensor-clone bytes, excluding allocator/event metadata; not total VRAM"
+    },
+    {
+      "rank": 1,
+      "forwards": 18,
+      "diagnostic": true,
+      "sample_every": 17,
+      "max_samples": 32,
+      "max_frames": 4096,
+      "max_trace_bytes": 67108864,
+      "collective": 256,
+      "root": 16,
+      "samples": 2,
+      "trace_bytes": 2113792,
+      "overflow": false,
+      "trace_budget_scope": "Conservative tensor-clone bytes, excluding allocator/event metadata; not total VRAM"
+    }
+  ],
+  "attention_backend_log": [
+    "(Worker pid=496) INFO 11-26 18:39:53 [cuda_communicator.py:326] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'dp:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].",
+    "392a3f1e4210:495:495 [1] NCCL INFO com(Worker pid=496) INFO 11-26 18:39:53 [cuda_communicator.py:326] Using ['PYNCCL'] all-reduce backends (in dispatch order) for group 'ep:0' out of potential backends: ['FLASHINFER_PCIE_IPC', 'FLASHINFER', 'NCCL_SYMM_MEM', 'QUICK_REDUCE', 'AITER_CUSTOM', 'CUSTOM', 'SYMM_MEM', 'PYNCCL'].",
+    "(Worker_DP0_EP0 pid=496) INFO 11-26 18:39:55 [cuda.py:526] Using TRITON_ATTN attention backend out of potential backends: ['TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "(Worker_DP0_EP0 pid=496) INFO 11-26 18:39:55 [unquantized.py:294] Using TRITON Unquantized MoE backend out of potential backends: ['FlashInfer TRTLLM', 'TRITON', 'BATCHED_TRITON', 'FlashInfer CUTLASS'].",
+    "(Worker_DP0_EP0 pid=496) INFO 11-26 18:40:02 [unquantized.py:505] Using TritonExperts MoE backend"
+  ],
+  "limits": [
+    "Diagnostic mode only; no matched reference, no observer overhead estimate",
+    "Finite eight-offer smoke, not saturation or steady-state capacity",
+    "One repetition, no A/C0/C1 or four-GPU result",
+    "No SLO owner thresholds; goodput UNDEFINED",
+    "Native CUDA stream intervals do not isolate pure communication or critical path",
+    "No BLIS calibration"
+  ],
+  "nonfatal_log_findings": [
+    "Kaggle sitecustomize import of wrapt failed; subprocesses continued and all requests completed",
+    "FA2 unavailable for SM75; actual backend recorded separately",
+    "T4-specific tuned MoE config unavailable; native default configuration used"
+  ],
+  "audit_correction": "Initial INTEGRITY.json misclassified SOURCE_SHA256SUMS as a nested archive-content manifest by suffix matching, adding a false SOURCE_ path prefix. It is superseded by INTEGRITY_CORRECTED.json; actual SHA256SUMS passes and all source identities are cross-joined.",
+  "code_changes": "NONE",
+  "GPU_execution_by_agent": "NONE"
+}

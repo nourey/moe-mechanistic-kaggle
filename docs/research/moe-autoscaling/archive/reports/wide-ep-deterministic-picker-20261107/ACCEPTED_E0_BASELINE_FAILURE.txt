@@ -1,0 +1,4 @@
+=== RUN   TestINV1_NoInlineClusterConservationSums
+    inv1_conservation_test.go:311: pd_inflight_accounting_test.go:245 (3 buckets: [CompletedRequests DroppedUnservable TimedOutRequests]): inline INV-1 conservation sum — use assertClusterINV1Conservation instead, so a bucket added to the invariant is picked up here automatically
+--- FAIL: TestINV1_NoInlineClusterConservationSums (0.02s)
+=== RUN   TestINV1_NoInstanceHelperOnClusterMetrics

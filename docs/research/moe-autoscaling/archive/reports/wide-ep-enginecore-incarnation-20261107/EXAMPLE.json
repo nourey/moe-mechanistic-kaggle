@@ -1,0 +1,20 @@
+{
+  "scope": "Non-secret example from the CPU lifecycle fixture",
+  "method": "POST",
+  "path": "/internal/wide-ep/v1/enginecore-incarnation",
+  "headers": {
+    "Authorization": "Bearer <private run token>"
+  },
+  "request": {
+    "challenge": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "expected_dp_rank": 1
+  },
+  "response": {
+    "protocol_version": 1,
+    "challenge": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "engine_core_incarnation": "239eda195a2ae423e4f60ce4ac4be92605eae863be3e6298275edc392b20f05e",
+    "dp_rank": 1,
+    "observation": "enginecore_utility_responsive",
+    "scheduler_paused": false
+  }
+}

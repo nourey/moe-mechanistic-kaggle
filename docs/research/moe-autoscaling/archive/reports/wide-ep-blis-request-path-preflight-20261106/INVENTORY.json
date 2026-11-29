@@ -1,0 +1,14 @@
+{
+  "PRECHECK.json": "fc4db250a34ca2d691750211bc1b4c6f5e2659765ee51ff370ee60741f828291",
+  "PREFLIGHT.md": "93530b776c874fdd4dafe6e1f2b5f25839b9bb7ca11781a6a2d31000bcc1a53c",
+  "RESULTS.json": "526483087607ef0c3b4df3472a9689b583429e0b1739a51c14eff10fe091f491",
+  "existing-preflight-race.json": "fcf11584d1bce652f57a152c0704e72f2f276e22a4711c26471da97f584df7e0",
+  "existing-preflight-race.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "existing-preflight-race.stdout": "a03d0da4146a28b224420f7e88011a24f991d1a9da6693f159f3f2dc7137aba2",
+  "existing-preflight.json": "b26fa4accc67c6fdcd232ee8c1e8a97c36b0b7f4981f07763cd2233fc0c68cbc",
+  "existing-preflight.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "existing-preflight.stdout": "945d01231eced7444d0abfe0df76462de1985331f7ca724e1856865d2ca0af18",
+  "run_go.py": "698b8d82aced428409b0b6d1bcfa459fb10aaa6d1966f219a73e67cb8f13fa51",
+  "source.delta.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "verify.py": "8d5ed56edca46cbc8b310ac753d93d3bb7cab3df82ad999f0a547cc5a3f7d0b9"
+}

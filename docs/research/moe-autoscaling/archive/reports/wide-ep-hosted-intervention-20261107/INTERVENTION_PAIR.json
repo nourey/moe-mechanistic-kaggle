@@ -1,0 +1,2778 @@
+[
+  {
+    "Seed": 71,
+    "Initial": {
+      "AuthorityIncarnation": "qwen-ct-1",
+      "ProviderIdentity": "qwen-static-discovery",
+      "Generation": 4,
+      "Epoch": 0,
+      "ExpectedDigest": "35338f761afa0cddb5d1e76e03c2aa94821e3f8363f67696469987bfa6adfd73",
+      "EffectiveDigest": "5e668f0e1036f410c62897b026467d72c0ded8f3c0ba83b0912393d0f1b4c6c6",
+      "D2Admitted": false,
+      "D2MembershipEffective": false
+    },
+    "Final": {
+      "AuthorityIncarnation": "qwen-ct-1",
+      "ProviderIdentity": "qwen-static-discovery",
+      "Generation": 4,
+      "Epoch": 0,
+      "ExpectedDigest": "35338f761afa0cddb5d1e76e03c2aa94821e3f8363f67696469987bfa6adfd73",
+      "EffectiveDigest": "5e668f0e1036f410c62897b026467d72c0ded8f3c0ba83b0912393d0f1b4c6c6",
+      "D2Admitted": false,
+      "D2MembershipEffective": false
+    },
+    "Resources": [
+      {
+        "Name": "p",
+        "Group": "P",
+        "IP": "ADDRESS_562ae54e8151",
+        "Incarnation": "qwen-static-p-1",
+        "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+        "ExecutionGroup": "instance_0",
+        "Ranks": [
+          {
+            "Instance": "instance_0",
+            "Port": 8000,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-0"
+            ],
+            "KVBlocks": 4096
+          },
+          {
+            "Instance": "instance_1",
+            "Port": 8001,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-1"
+            ],
+            "KVBlocks": 4096
+          }
+        ]
+      },
+      {
+        "Name": "d1",
+        "Group": "D1",
+        "IP": "ADDRESS_cbb122b02f23",
+        "Incarnation": "qwen-static-d1-1",
+        "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+        "ExecutionGroup": "instance_2",
+        "Ranks": [
+          {
+            "Instance": "instance_2",
+            "Port": 8000,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-2"
+            ],
+            "KVBlocks": 2048
+          },
+          {
+            "Instance": "instance_3",
+            "Port": 8001,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-3"
+            ],
+            "KVBlocks": 2048
+          }
+        ]
+      },
+      {
+        "Name": "d2",
+        "Group": "D2",
+        "IP": "ADDRESS_4e50f98a756e",
+        "Incarnation": "qwen-static-d2-1",
+        "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+        "ExecutionGroup": "instance_4",
+        "Ranks": [
+          {
+            "Instance": "instance_4",
+            "Port": 8000,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-4"
+            ],
+            "KVBlocks": 2048
+          },
+          {
+            "Instance": "instance_5",
+            "Port": 8001,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-5"
+            ],
+            "KVBlocks": 2048
+          }
+        ]
+      }
+    ],
+    "ArrivalTimes": [
+      0,
+      1000,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000
+    ],
+    "Events": [
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 1
+        },
+        "Kind": "discovery",
+        "RequestID": "",
+        "Detail": "ADDRESS_562ae54e8151:8000 ready=true",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 2
+        },
+        "Kind": "discovery",
+        "RequestID": "",
+        "Detail": "ADDRESS_562ae54e8151:8001 ready=true",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 3
+        },
+        "Kind": "discovery",
+        "RequestID": "",
+        "Detail": "ADDRESS_cbb122b02f23:8000 ready=true",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 4
+        },
+        "Kind": "discovery",
+        "RequestID": "",
+        "Detail": "ADDRESS_cbb122b02f23:8001 ready=true",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 5
+        },
+        "Kind": "discovery",
+        "RequestID": "",
+        "Detail": "ADDRESS_4e50f98a756e:8000 ready=true",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 6
+        },
+        "Kind": "discovery",
+        "RequestID": "",
+        "Detail": "ADDRESS_4e50f98a756e:8001 ready=true",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 7
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-00",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 8
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-00",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-00",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 0,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 0,
+                "SelectedIndex": 0,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 0,
+                "SelectedIndex": 0,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 0,
+              "Order": 7
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            },
+            "ADDRESS_cbb122b02f23:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d1",
+              "Group": "D1",
+              "Incarnation": "qwen-static-d1-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            }
+          },
+          "Endpoint": "ADDRESS_cbb122b02f23:8000",
+          "Prefill": "ADDRESS_562ae54e8151:8000",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 9
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-00",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_0",
+        "DecodeEngine": "instance_2"
+      },
+      {
+        "Event": {
+          "TimeUs": 1000,
+          "Order": 10
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-01",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 1000,
+          "Order": 11
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-01",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-01",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 0,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 1,
+                "SelectedIndex": 1,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 1,
+                "SelectedIndex": 1,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 1000,
+              "Order": 10
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            },
+            "ADDRESS_cbb122b02f23:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d1",
+              "Group": "D1",
+              "Incarnation": "qwen-static-d1-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            }
+          },
+          "Endpoint": "ADDRESS_cbb122b02f23:8001",
+          "Prefill": "ADDRESS_562ae54e8151:8001",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 1000,
+          "Order": 12
+        },
+        "Kind": "command",
+        "RequestID": "",
+        "Detail": "",
+        "Decision": null,
+        "Command": {
+          "AuthorityIncarnation": "qwen-ct-1",
+          "ProviderIdentity": "qwen-static-discovery",
+          "Command": {
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ID": "intervention",
+            "Intent": "no-change",
+            "ExpectedGeneration": 4,
+            "ExpectedEpoch": 0,
+            "ExpectedDigest": "35338f761afa0cddb5d1e76e03c2aa94821e3f8363f67696469987bfa6adfd73"
+          },
+          "Delivery": {
+            "TimeUs": 1000,
+            "Order": 12
+          },
+          "Effective": {
+            "TimeUs": 1000,
+            "Order": 12
+          },
+          "Outcome": "no-change",
+          "Reason": "NO_CHANGE",
+          "Detail": "",
+          "Accepted": true,
+          "Applied": false,
+          "ObservedGeneration": 4,
+          "EpochBefore": 0,
+          "EpochAfter": 0,
+          "CommittedDigest": "5e668f0e1036f410c62897b026467d72c0ded8f3c0ba83b0912393d0f1b4c6c6"
+        },
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 1000,
+          "Order": 13
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-02",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 1000,
+          "Order": 14
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-02",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-02",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 0,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 2,
+                "SelectedIndex": 0,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 2,
+                "SelectedIndex": 0,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 1000,
+              "Order": 13
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            },
+            "ADDRESS_cbb122b02f23:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d1",
+              "Group": "D1",
+              "Incarnation": "qwen-static-d1-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            }
+          },
+          "Endpoint": "ADDRESS_cbb122b02f23:8000",
+          "Prefill": "ADDRESS_562ae54e8151:8000",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 1000,
+          "Order": 15
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-01",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_1",
+        "DecodeEngine": "instance_3"
+      },
+      {
+        "Event": {
+          "TimeUs": 1000,
+          "Order": 16
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-02",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_0",
+        "DecodeEngine": "instance_2"
+      },
+      {
+        "Event": {
+          "TimeUs": 2000,
+          "Order": 17
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-03",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 2000,
+          "Order": 18
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-03",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-03",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 0,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 3,
+                "SelectedIndex": 1,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 3,
+                "SelectedIndex": 1,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 2000,
+              "Order": 17
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            },
+            "ADDRESS_cbb122b02f23:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d1",
+              "Group": "D1",
+              "Incarnation": "qwen-static-d1-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            }
+          },
+          "Endpoint": "ADDRESS_cbb122b02f23:8001",
+          "Prefill": "ADDRESS_562ae54e8151:8001",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 2000,
+          "Order": 19
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-03",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_1",
+        "DecodeEngine": "instance_3"
+      },
+      {
+        "Event": {
+          "TimeUs": 3000,
+          "Order": 20
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-04",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 3000,
+          "Order": 21
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-04",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-04",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 0,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 4,
+                "SelectedIndex": 0,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 4,
+                "SelectedIndex": 0,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 3000,
+              "Order": 20
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            },
+            "ADDRESS_cbb122b02f23:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d1",
+              "Group": "D1",
+              "Incarnation": "qwen-static-d1-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            }
+          },
+          "Endpoint": "ADDRESS_cbb122b02f23:8000",
+          "Prefill": "ADDRESS_562ae54e8151:8000",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 3000,
+          "Order": 22
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-04",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_0",
+        "DecodeEngine": "instance_2"
+      },
+      {
+        "Event": {
+          "TimeUs": 4000,
+          "Order": 23
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-05",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 4000,
+          "Order": 24
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-05",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-05",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 0,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 5,
+                "SelectedIndex": 1,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 5,
+                "SelectedIndex": 1,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 4000,
+              "Order": 23
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            },
+            "ADDRESS_cbb122b02f23:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d1",
+              "Group": "D1",
+              "Incarnation": "qwen-static-d1-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            }
+          },
+          "Endpoint": "ADDRESS_cbb122b02f23:8001",
+          "Prefill": "ADDRESS_562ae54e8151:8001",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 4000,
+          "Order": 25
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-05",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_1",
+        "DecodeEngine": "instance_3"
+      },
+      {
+        "Event": {
+          "TimeUs": 5000,
+          "Order": 26
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-06",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 5000,
+          "Order": 27
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-06",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-06",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 0,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 6,
+                "SelectedIndex": 0,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 6,
+                "SelectedIndex": 0,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 5000,
+              "Order": 26
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            },
+            "ADDRESS_cbb122b02f23:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d1",
+              "Group": "D1",
+              "Incarnation": "qwen-static-d1-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            }
+          },
+          "Endpoint": "ADDRESS_cbb122b02f23:8000",
+          "Prefill": "ADDRESS_562ae54e8151:8000",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 5000,
+          "Order": 28
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-06",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_0",
+        "DecodeEngine": "instance_2"
+      },
+      {
+        "Event": {
+          "TimeUs": 6000,
+          "Order": 29
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-07",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 6000,
+          "Order": 30
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-07",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-07",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 0,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 7,
+                "SelectedIndex": 1,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 7,
+                "SelectedIndex": 1,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 6000,
+              "Order": 29
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            },
+            "ADDRESS_cbb122b02f23:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d1",
+              "Group": "D1",
+              "Incarnation": "qwen-static-d1-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            }
+          },
+          "Endpoint": "ADDRESS_cbb122b02f23:8001",
+          "Prefill": "ADDRESS_562ae54e8151:8001",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 6000,
+          "Order": 31
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-07",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_1",
+        "DecodeEngine": "instance_3"
+      }
+    ],
+    "Bindings": [
+      {
+        "ID": "cp002-00",
+        "Prefill": "instance_0",
+        "Decode": "instance_2",
+        "CompletedAt": 535468
+      },
+      {
+        "ID": "cp002-01",
+        "Prefill": "instance_1",
+        "Decode": "instance_3",
+        "CompletedAt": 604343
+      },
+      {
+        "ID": "cp002-02",
+        "Prefill": "instance_0",
+        "Decode": "instance_2",
+        "CompletedAt": 604343
+      },
+      {
+        "ID": "cp002-03",
+        "Prefill": "instance_1",
+        "Decode": "instance_3",
+        "CompletedAt": 655507
+      },
+      {
+        "ID": "cp002-04",
+        "Prefill": "instance_0",
+        "Decode": "instance_2",
+        "CompletedAt": 655507
+      },
+      {
+        "ID": "cp002-05",
+        "Prefill": "instance_1",
+        "Decode": "instance_3",
+        "CompletedAt": 690559
+      },
+      {
+        "ID": "cp002-06",
+        "Prefill": "instance_0",
+        "Decode": "instance_2",
+        "CompletedAt": 690559
+      },
+      {
+        "ID": "cp002-07",
+        "Prefill": "instance_1",
+        "Decode": "instance_3",
+        "CompletedAt": 732311
+      }
+    ],
+    "D2Steps": [
+      0,
+      0
+    ]
+  },
+  {
+    "Seed": 71,
+    "Initial": {
+      "AuthorityIncarnation": "qwen-ct-1",
+      "ProviderIdentity": "qwen-static-discovery",
+      "Generation": 4,
+      "Epoch": 0,
+      "ExpectedDigest": "35338f761afa0cddb5d1e76e03c2aa94821e3f8363f67696469987bfa6adfd73",
+      "EffectiveDigest": "5e668f0e1036f410c62897b026467d72c0ded8f3c0ba83b0912393d0f1b4c6c6",
+      "D2Admitted": false,
+      "D2MembershipEffective": false
+    },
+    "Final": {
+      "AuthorityIncarnation": "qwen-ct-1",
+      "ProviderIdentity": "qwen-static-discovery",
+      "Generation": 4,
+      "Epoch": 1,
+      "ExpectedDigest": "35338f761afa0cddb5d1e76e03c2aa94821e3f8363f67696469987bfa6adfd73",
+      "EffectiveDigest": "a45ea2d068c47c12c49bae5b13d078d371a5b5c728d38e9bb7570579dc6c4289",
+      "D2Admitted": true,
+      "D2MembershipEffective": true
+    },
+    "Resources": [
+      {
+        "Name": "p",
+        "Group": "P",
+        "IP": "ADDRESS_562ae54e8151",
+        "Incarnation": "qwen-static-p-1",
+        "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+        "ExecutionGroup": "instance_0",
+        "Ranks": [
+          {
+            "Instance": "instance_0",
+            "Port": 8000,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-0"
+            ],
+            "KVBlocks": 4096
+          },
+          {
+            "Instance": "instance_1",
+            "Port": 8001,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-1"
+            ],
+            "KVBlocks": 4096
+          }
+        ]
+      },
+      {
+        "Name": "d1",
+        "Group": "D1",
+        "IP": "ADDRESS_cbb122b02f23",
+        "Incarnation": "qwen-static-d1-1",
+        "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+        "ExecutionGroup": "instance_2",
+        "Ranks": [
+          {
+            "Instance": "instance_2",
+            "Port": 8000,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-2"
+            ],
+            "KVBlocks": 2048
+          },
+          {
+            "Instance": "instance_3",
+            "Port": 8001,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-3"
+            ],
+            "KVBlocks": 2048
+          }
+        ]
+      },
+      {
+        "Name": "d2",
+        "Group": "D2",
+        "IP": "ADDRESS_4e50f98a756e",
+        "Incarnation": "qwen-static-d2-1",
+        "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+        "ExecutionGroup": "instance_4",
+        "Ranks": [
+          {
+            "Instance": "instance_4",
+            "Port": 8000,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-4"
+            ],
+            "KVBlocks": 2048
+          },
+          {
+            "Instance": "instance_5",
+            "Port": 8001,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-5"
+            ],
+            "KVBlocks": 2048
+          }
+        ]
+      }
+    ],
+    "ArrivalTimes": [
+      0,
+      1000,
+      1000,
+      2000,
+      3000,
+      4000,
+      5000,
+      6000
+    ],
+    "Events": [
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 1
+        },
+        "Kind": "discovery",
+        "RequestID": "",
+        "Detail": "ADDRESS_562ae54e8151:8000 ready=true",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 2
+        },
+        "Kind": "discovery",
+        "RequestID": "",
+        "Detail": "ADDRESS_562ae54e8151:8001 ready=true",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 3
+        },
+        "Kind": "discovery",
+        "RequestID": "",
+        "Detail": "ADDRESS_cbb122b02f23:8000 ready=true",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 4
+        },
+        "Kind": "discovery",
+        "RequestID": "",
+        "Detail": "ADDRESS_cbb122b02f23:8001 ready=true",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 5
+        },
+        "Kind": "discovery",
+        "RequestID": "",
+        "Detail": "ADDRESS_4e50f98a756e:8000 ready=true",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 6
+        },
+        "Kind": "discovery",
+        "RequestID": "",
+        "Detail": "ADDRESS_4e50f98a756e:8001 ready=true",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 7
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-00",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 8
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-00",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-00",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 0,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 0,
+                "SelectedIndex": 0,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 0,
+                "SelectedIndex": 0,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 0,
+              "Order": 7
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            },
+            "ADDRESS_cbb122b02f23:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d1",
+              "Group": "D1",
+              "Incarnation": "qwen-static-d1-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            }
+          },
+          "Endpoint": "ADDRESS_cbb122b02f23:8000",
+          "Prefill": "ADDRESS_562ae54e8151:8000",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 0,
+          "Order": 9
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-00",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_0",
+        "DecodeEngine": "instance_2"
+      },
+      {
+        "Event": {
+          "TimeUs": 1000,
+          "Order": 10
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-01",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 1000,
+          "Order": 11
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-01",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-01",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 0,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 1,
+                "SelectedIndex": 1,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 1,
+                "SelectedIndex": 1,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 1000,
+              "Order": 10
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            },
+            "ADDRESS_cbb122b02f23:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d1",
+              "Group": "D1",
+              "Incarnation": "qwen-static-d1-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            }
+          },
+          "Endpoint": "ADDRESS_cbb122b02f23:8001",
+          "Prefill": "ADDRESS_562ae54e8151:8001",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 1000,
+          "Order": 12
+        },
+        "Kind": "command",
+        "RequestID": "",
+        "Detail": "",
+        "Decision": null,
+        "Command": {
+          "AuthorityIncarnation": "qwen-ct-1",
+          "ProviderIdentity": "qwen-static-discovery",
+          "Command": {
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ID": "intervention",
+            "Intent": "enable-d2",
+            "ExpectedGeneration": 4,
+            "ExpectedEpoch": 0,
+            "ExpectedDigest": "35338f761afa0cddb5d1e76e03c2aa94821e3f8363f67696469987bfa6adfd73"
+          },
+          "Delivery": {
+            "TimeUs": 1000,
+            "Order": 12
+          },
+          "Effective": {
+            "TimeUs": 1000,
+            "Order": 12
+          },
+          "Outcome": "accepted",
+          "Reason": "COMMITTED",
+          "Detail": "",
+          "Accepted": true,
+          "Applied": true,
+          "ObservedGeneration": 4,
+          "EpochBefore": 0,
+          "EpochAfter": 1,
+          "CommittedDigest": "a45ea2d068c47c12c49bae5b13d078d371a5b5c728d38e9bb7570579dc6c4289"
+        },
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 1000,
+          "Order": 13
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-02",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 1000,
+          "Order": 14
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-02",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-02",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 1,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001",
+              "ADDRESS_4e50f98a756e:8000",
+              "ADDRESS_4e50f98a756e:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 2,
+                "SelectedIndex": 0,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 2,
+                "SelectedIndex": 2,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  },
+                  {
+                    "Group": "D2",
+                    "Rank": 0,
+                    "Address": "ADDRESS_4e50f98a756e:8000"
+                  },
+                  {
+                    "Group": "D2",
+                    "Rank": 1,
+                    "Address": "ADDRESS_4e50f98a756e:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D2",
+                  "Rank": 0,
+                  "Address": "ADDRESS_4e50f98a756e:8000"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 1000,
+              "Order": 13
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            },
+            "ADDRESS_4e50f98a756e:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d2",
+              "Group": "D2",
+              "Incarnation": "qwen-static-d2-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            }
+          },
+          "Endpoint": "ADDRESS_4e50f98a756e:8000",
+          "Prefill": "ADDRESS_562ae54e8151:8000",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 1000,
+          "Order": 15
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-01",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_1",
+        "DecodeEngine": "instance_3"
+      },
+      {
+        "Event": {
+          "TimeUs": 1000,
+          "Order": 16
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-02",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_0",
+        "DecodeEngine": "instance_4"
+      },
+      {
+        "Event": {
+          "TimeUs": 2000,
+          "Order": 17
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-03",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 2000,
+          "Order": 18
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-03",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-03",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 1,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001",
+              "ADDRESS_4e50f98a756e:8000",
+              "ADDRESS_4e50f98a756e:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 3,
+                "SelectedIndex": 1,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 3,
+                "SelectedIndex": 3,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  },
+                  {
+                    "Group": "D2",
+                    "Rank": 0,
+                    "Address": "ADDRESS_4e50f98a756e:8000"
+                  },
+                  {
+                    "Group": "D2",
+                    "Rank": 1,
+                    "Address": "ADDRESS_4e50f98a756e:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D2",
+                  "Rank": 1,
+                  "Address": "ADDRESS_4e50f98a756e:8001"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 2000,
+              "Order": 17
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            },
+            "ADDRESS_4e50f98a756e:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d2",
+              "Group": "D2",
+              "Incarnation": "qwen-static-d2-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            }
+          },
+          "Endpoint": "ADDRESS_4e50f98a756e:8001",
+          "Prefill": "ADDRESS_562ae54e8151:8001",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 2000,
+          "Order": 19
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-03",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_1",
+        "DecodeEngine": "instance_5"
+      },
+      {
+        "Event": {
+          "TimeUs": 3000,
+          "Order": 20
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-04",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 3000,
+          "Order": 21
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-04",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-04",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 1,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001",
+              "ADDRESS_4e50f98a756e:8000",
+              "ADDRESS_4e50f98a756e:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 4,
+                "SelectedIndex": 0,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 4,
+                "SelectedIndex": 0,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  },
+                  {
+                    "Group": "D2",
+                    "Rank": 0,
+                    "Address": "ADDRESS_4e50f98a756e:8000"
+                  },
+                  {
+                    "Group": "D2",
+                    "Rank": 1,
+                    "Address": "ADDRESS_4e50f98a756e:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D1",
+                  "Rank": 0,
+                  "Address": "ADDRESS_cbb122b02f23:8000"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 3000,
+              "Order": 20
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            },
+            "ADDRESS_cbb122b02f23:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d1",
+              "Group": "D1",
+              "Incarnation": "qwen-static-d1-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            }
+          },
+          "Endpoint": "ADDRESS_cbb122b02f23:8000",
+          "Prefill": "ADDRESS_562ae54e8151:8000",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 3000,
+          "Order": 22
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-04",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_0",
+        "DecodeEngine": "instance_2"
+      },
+      {
+        "Event": {
+          "TimeUs": 4000,
+          "Order": 23
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-05",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 4000,
+          "Order": 24
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-05",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-05",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 1,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001",
+              "ADDRESS_4e50f98a756e:8000",
+              "ADDRESS_4e50f98a756e:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 5,
+                "SelectedIndex": 1,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 5,
+                "SelectedIndex": 1,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  },
+                  {
+                    "Group": "D2",
+                    "Rank": 0,
+                    "Address": "ADDRESS_4e50f98a756e:8000"
+                  },
+                  {
+                    "Group": "D2",
+                    "Rank": 1,
+                    "Address": "ADDRESS_4e50f98a756e:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D1",
+                  "Rank": 1,
+                  "Address": "ADDRESS_cbb122b02f23:8001"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 4000,
+              "Order": 23
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            },
+            "ADDRESS_cbb122b02f23:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d1",
+              "Group": "D1",
+              "Incarnation": "qwen-static-d1-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            }
+          },
+          "Endpoint": "ADDRESS_cbb122b02f23:8001",
+          "Prefill": "ADDRESS_562ae54e8151:8001",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 4000,
+          "Order": 25
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-05",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_1",
+        "DecodeEngine": "instance_3"
+      },
+      {
+        "Event": {
+          "TimeUs": 5000,
+          "Order": 26
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-06",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 5000,
+          "Order": 27
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-06",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-06",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 1,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001",
+              "ADDRESS_4e50f98a756e:8000",
+              "ADDRESS_4e50f98a756e:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 6,
+                "SelectedIndex": 0,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 0,
+                  "Address": "ADDRESS_562ae54e8151:8000"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 6,
+                "SelectedIndex": 2,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  },
+                  {
+                    "Group": "D2",
+                    "Rank": 0,
+                    "Address": "ADDRESS_4e50f98a756e:8000"
+                  },
+                  {
+                    "Group": "D2",
+                    "Rank": 1,
+                    "Address": "ADDRESS_4e50f98a756e:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D2",
+                  "Rank": 0,
+                  "Address": "ADDRESS_4e50f98a756e:8000"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 5000,
+              "Order": 26
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            },
+            "ADDRESS_4e50f98a756e:8000": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d2",
+              "Group": "D2",
+              "Incarnation": "qwen-static-d2-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 0
+            }
+          },
+          "Endpoint": "ADDRESS_4e50f98a756e:8000",
+          "Prefill": "ADDRESS_562ae54e8151:8000",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 5000,
+          "Order": 28
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-06",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_0",
+        "DecodeEngine": "instance_4"
+      },
+      {
+        "Event": {
+          "TimeUs": 6000,
+          "Order": 29
+        },
+        "Kind": "route-attempt",
+        "RequestID": "cp002-07",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 6000,
+          "Order": 30
+        },
+        "Kind": "selected",
+        "RequestID": "cp002-07",
+        "Detail": "",
+        "Decision": {
+          "HostedEligibility": {
+            "RequestID": "cp002-07",
+            "Scope": "blis-hosted-e0-v1",
+            "AuthorityIncarnation": "qwen-ct-1",
+            "ProviderIdentity": "qwen-static-discovery",
+            "Provenance": "static Qwen .31 CPU control/treatment fixture",
+            "Generation": 4,
+            "Epoch": 1,
+            "PrefillObservedGeneration": 4,
+            "DecodeObservedGeneration": 4,
+            "PrefillCandidates": [
+              "ADDRESS_562ae54e8151:8000",
+              "ADDRESS_562ae54e8151:8001"
+            ],
+            "DecodeCandidates": [
+              "ADDRESS_cbb122b02f23:8000",
+              "ADDRESS_cbb122b02f23:8001",
+              "ADDRESS_4e50f98a756e:8000",
+              "ADDRESS_4e50f98a756e:8001"
+            ],
+            "RankSelections": [
+              {
+                "Role": "prefill",
+                "Cursor": 7,
+                "SelectedIndex": 1,
+                "OrderedCandidates": [
+                  {
+                    "Group": "P",
+                    "Rank": 0,
+                    "Address": "ADDRESS_562ae54e8151:8000"
+                  },
+                  {
+                    "Group": "P",
+                    "Rank": 1,
+                    "Address": "ADDRESS_562ae54e8151:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "P",
+                  "Rank": 1,
+                  "Address": "ADDRESS_562ae54e8151:8001"
+                }
+              },
+              {
+                "Role": "decode",
+                "Cursor": 7,
+                "SelectedIndex": 3,
+                "OrderedCandidates": [
+                  {
+                    "Group": "D1",
+                    "Rank": 0,
+                    "Address": "ADDRESS_cbb122b02f23:8000"
+                  },
+                  {
+                    "Group": "D1",
+                    "Rank": 1,
+                    "Address": "ADDRESS_cbb122b02f23:8001"
+                  },
+                  {
+                    "Group": "D2",
+                    "Rank": 0,
+                    "Address": "ADDRESS_4e50f98a756e:8000"
+                  },
+                  {
+                    "Group": "D2",
+                    "Rank": 1,
+                    "Address": "ADDRESS_4e50f98a756e:8001"
+                  }
+                ],
+                "Selected": {
+                  "Group": "D2",
+                  "Rank": 1,
+                  "Address": "ADDRESS_4e50f98a756e:8001"
+                }
+              }
+            ],
+            "CaptureEvent": {
+              "TimeUs": 6000,
+              "Order": 29
+            }
+          },
+          "SyntheticRanks": {
+            "ADDRESS_562ae54e8151:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "p",
+              "Group": "P",
+              "Incarnation": "qwen-static-p-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            },
+            "ADDRESS_4e50f98a756e:8001": {
+              "Scope": "blis-synthetic-pod-v1",
+              "Pod": "d2",
+              "Group": "D2",
+              "Incarnation": "qwen-static-d2-1",
+              "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+              "Rank": 1
+            }
+          },
+          "Endpoint": "ADDRESS_4e50f98a756e:8001",
+          "Prefill": "ADDRESS_562ae54e8151:8001",
+          "Encoders": null,
+          "Scores": null,
+          "IncomingModel": "qwen3-30b-a3b",
+          "TargetModel": "qwen3-30b-a3b"
+        },
+        "Command": null,
+        "PrefillEngine": "",
+        "DecodeEngine": ""
+      },
+      {
+        "Event": {
+          "TimeUs": 6000,
+          "Order": 31
+        },
+        "Kind": "dispatch",
+        "RequestID": "cp002-07",
+        "Detail": "",
+        "Decision": null,
+        "Command": null,
+        "PrefillEngine": "instance_1",
+        "DecodeEngine": "instance_5"
+      }
+    ],
+    "Bindings": [
+      {
+        "ID": "cp002-00",
+        "Prefill": "instance_0",
+        "Decode": "instance_2",
+        "CompletedAt": 487450
+      },
+      {
+        "ID": "cp002-01",
+        "Prefill": "instance_1",
+        "Decode": "instance_3",
+        "CompletedAt": 545870
+      },
+      {
+        "ID": "cp002-02",
+        "Prefill": "instance_0",
+        "Decode": "instance_4",
+        "CompletedAt": 532448
+      },
+      {
+        "ID": "cp002-03",
+        "Prefill": "instance_1",
+        "Decode": "instance_5",
+        "CompletedAt": 590868
+      },
+      {
+        "ID": "cp002-04",
+        "Prefill": "instance_0",
+        "Decode": "instance_2",
+        "CompletedAt": 587622
+      },
+      {
+        "ID": "cp002-05",
+        "Prefill": "instance_1",
+        "Decode": "instance_3",
+        "CompletedAt": 639812
+      },
+      {
+        "ID": "cp002-06",
+        "Prefill": "instance_0",
+        "Decode": "instance_4",
+        "CompletedAt": 632620
+      },
+      {
+        "ID": "cp002-07",
+        "Prefill": "instance_1",
+        "Decode": "instance_5",
+        "CompletedAt": 684810
+      }
+    ],
+    "D2Steps": [
+      48,
+      48
+    ]
+  }
+]

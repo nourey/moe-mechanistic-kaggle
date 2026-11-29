@@ -1,0 +1,26 @@
+Host: Darwin arm64
+Pinned vLLM HEAD: db9527a46873454610df6dbedf79a36d6bf1a7f6
+Local Docker Desktop socket: absent
+Approved Linux builder: not identified
+Approved GPU target and allocation: not identified
+No container launch, Kubernetes API call, GPU operation or native test execution.
+
+Accepted producer source verification
+vllm/envs.py: OK
+vllm/v1/engine/core.py: OK
+vllm/v1/engine/core_client.py: OK
+vllm/v1/engine/async_llm.py: OK
+vllm/entrypoints/launchers/api_server/routers.py: OK
+vllm/entrypoints/serve/instrumentator/enginecore_incarnation.py: OK
+tests/v1/engine/test_enginecore_incarnation.py: OK
+
+Verified working-tree paths
+ M vllm/entrypoints/launchers/api_server/routers.py
+ M vllm/envs.py
+ M vllm/v1/engine/async_llm.py
+ M vllm/v1/engine/core.py
+ M vllm/v1/engine/core_client.py
+?? tests/v1/engine/test_enginecore_incarnation.py
+?? vllm/entrypoints/serve/instrumentator/enginecore_incarnation.py
+
+Runbook and collector syntax PASS. Commands unexecuted.

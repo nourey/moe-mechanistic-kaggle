@@ -1,0 +1,143 @@
+We are resuming our long-running llm-d Wide-EP autoscaling research for `llm-d/llm-d-autoscaling#1525` in a new ChatGPT conversation because the previous conversation is inaccessible.
+
+I need you to perform a **read-only project state recovery and evidence audit**, not implementation.
+
+Our last work was around November 7, 2026, involving BLIS, six resident simulated engines, real EPP authority/picker/control integration, and native vLLM 0.31 EngineCore CPU validation.
+
+**Critical constraints:**
+- Do not modify, create, or delete files.
+- Do not commit, checkout, rebase, fetch, install dependencies, or run expensive experiments.
+- You may inspect local files, Git history/status, source code, existing test logs, and experiment artifacts.
+- Distinguish actual executed evidence from plans, documentation claims, and source inspection.
+- Do not assume a test passed just because a document says it should.
+- Do not expose credentials or secrets.
+
+Please investigate the following.
+
+### 1. Repository and documentation inventory
+
+Find all relevant local repositories, particularly:
+
+- `llm-d`
+- `inference-sim` / BLIS
+- `blis-vllm`
+- Any EPP/router fork involved in the experiment
+- `llm-d-autoscaling`, if locally present
+- `llm-d-benchmark`, if locally present
+
+For each, give its absolute root path, current branch, HEAD SHA, and whether the working tree contains uncommitted changes.
+
+Locate the canonical research documents, especially:
+
+- `ROADMAP.md`
+- `TASKS.md`
+- `EVIDENCE.md`
+- `PREREGISTRATION.md`
+- `G0_DECISION_PACKET.md`
+- `G0_OWNER_DECISION_WORKSHEET.md`
+- `M1-002_REMAINING_GAPS.md`
+- Any newer session handoff, current state, experiment report, or decision document
+
+Provide their **exact absolute filesystem paths**, their last documented updates, and whether they accurately reflect the November 7 experiments.
+
+If multiple versions exist, identify which is authoritative and why.
+
+### 2. Recover the November 7 CPU experiments
+
+We previously reported:
+
+**Hosted six-engine E0/E1 experiment**
+- P, D1, and D2 resident, with DP2/EP2 group representation.
+- D2 excluded from new requests in E0.
+- D2 enabled through a complete-group eligibility commit in E1.
+- Shared authority/picker and actual EPP bootstrap/control integration.
+- E0 and E1 both completed 8/8 requests.
+- D2 dispatch counts differed between the arms (0 versus 4).
+
+**Native vLLM EngineCore**
+- Linux CPU with vLLM 0.31.
+- 20/20 tests reportedly passing.
+- ZeroMQ RPC, engine/rank identity, nonce/stale-response validation.
+
+For both experiments, determine:
+
+1. Exact source files and absolute paths.
+2. Relevant repository commits or uncommitted changes.
+3. Exact commands that were actually executed.
+4. Existing raw logs, test outputs, and evidence artifacts.
+5. Which results are verified by retained evidence.
+6. Which claims remain unverified or narrower than previously stated.
+7. Whether any work was superseded by a later experiment.
+
+Please pay special attention to the distinction between using the real EPP control/routing implementation and proving physical GPU serving behavior.
+
+### 3. Reconstruct the research decisions
+
+Find the latest authoritative decisions for:
+
+- Qwen3-30B-A3B BF16 and proposed six-GPU topology.
+- P, D1 and D2 as three resident DP2/EP2 groups.
+- Real vLLM version and BLIS backend compatibility.
+- NIXL READ transfer and EPP/sidecar integration.
+- Atomic whole-group eligibility and preservation of old D1 bindings.
+- Control E0 (`NO_CHANGE`) and treatment E1 (`ENABLE_D2`).
+- The Q / C / S / BLIS discovery / I experimental phases.
+- SLO-goodput as the principal capacity-benefit outcome.
+- Comparison against a simpler baseline model.
+- GPU data partitions, prediction freeze, and held-out validation.
+
+Explain which decisions are accepted, proposed, conditional, or awaiting explicit approval.
+
+### 4. Current milestone and approval state
+
+Determine the actual state of:
+
+- M0-001 through M0-005
+- M1-001, M1-002 and M1-007
+- G0 research approval
+- Q-FUNCTIONAL preparation and execution
+- Real GPU availability, hardware selection and budget authorization
+
+Identify the earliest currently actionable task and its prerequisites.
+
+Do not infer GPU availability, project approval, or experiment completion from a proposed design.
+
+### 5. Outstanding engineering gaps
+
+What is still missing before we can execute a scientifically defensible real GPU qualification?
+
+In particular, inspect the existing evidence and plans for:
+
+- Exact deployment and version pins.
+- Six-rank residency and EP participation.
+- Real EPP request binding and eligibility epoch.
+- D2 incomplete-group rejection and complete-group admission.
+- P-to-D rank path coverage.
+- Remote KV ownership, NIXL transfers and old-binding preservation.
+- Terminal request accounting, metric visibility and clock alignment.
+- Control/treatment reset and repeatability.
+- GPU measurement and statistical validation requirements.
+
+Separate **implementation gaps**, **measurement gaps**, **infrastructure dependencies**, and **approval gates**.
+
+### 6. Final recovery output
+
+Please return:
+
+**A. Executive state summary:** where the project actually stood at the end of November 7.
+
+**B. Verified work:** completed actions and supporting source/log paths.
+
+**C. Unfinished work:** prioritized, with dependencies.
+
+**D. Documentation freshness:** which MD files need reconciliation, and which are already current.
+
+**E. Files for ChatGPT:** the minimum set of exact absolute paths I should upload to ChatGPT so it can fully recover our latest technical state. Prefer authoritative documents and existing experiment reports over large logs or entire repositories.
+
+**F. Open uncertainties:** anything that cannot be established from local evidence.
+
+You do not need to reproduce the full content of existing documents. Give precise paths and concise explanations, so I can upload the actual files separately.
+
+Please answer in Turkish, keeping technical identifiers, commands and filenames unchanged.
+
+**The objective is to recover our exact project state without modifying anything or accidentally treating planned work as completed work.**

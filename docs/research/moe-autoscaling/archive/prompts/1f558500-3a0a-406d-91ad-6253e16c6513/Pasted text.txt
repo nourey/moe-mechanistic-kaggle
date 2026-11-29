@@ -1,0 +1,551 @@
+# llm-d #1525 — Research Round 4: Measurement Feasibility and Causal Evidence Contract
+
+## Mission
+
+We have completed three rounds of conceptual investigation into the physical mechanisms that constrain Wide-EP MoE decode serving capacity.
+
+We are now moving from causal reasoning toward **measurement feasibility and evidence specification**.
+
+This is not yet an implementation task.
+
+**Your goal is to determine exactly what physical evidence we need, whether the existing implementation can provide it, and what we would be justified in concluding from that evidence.**
+
+Do not write code, introduce instrumentation, create benchmark scenarios, launch tests, or modify any repository.
+
+The deliverable should be sufficiently concrete to serve as the technical basis for a later GPU experiment contract.
+
+Respond in Turkish.
+
+---
+
+## 1. Established research direction
+
+Our eventual objective in llm-d #1525 is to understand the marginal SLO-compliant goodput benefit of admitting new decode requests to a second, already resident Wide-EP MoE decode group.
+
+The target architecture is:
+
+- Qwen3-30B-A3B.
+- Disaggregated prefill/decode.
+- DP2/EP2 serving groups.
+- P + D1 for initial physical qualification and calibration.
+- P + D1 + D2 for later intervention measurements.
+- NIXL-based KV transfer and real expert-parallel execution.
+
+For the later intervention:
+
+- E0: P, D1 and D2 are resident; D2 is not eligible for new decode bindings.
+- E1: The same groups remain resident; D2 becomes eligible.
+- Existing D1 requests and their KV allocations are not migrated.
+
+Our ultimate outcome is the change in SLO-compliant goodput, not simply reduced queue length or reduced KV occupancy.
+
+However, **we are not yet designing the full E0/E1 experiment or optimizing an online scaling algorithm**.
+
+We first need reliable physical measurements that distinguish the mechanisms producing serving degradation.
+
+## 2. Preserve the causal distinctions already established
+
+Previous investigations distinguished:
+
+1. **Initiating conditions:** Workload or system changes that begin a degradation.
+2. **Currently binding constraints:** Dependencies actually preventing useful progress at a particular moment.
+3. **D2-relievable dependencies:** Constraints whose effects could change when additional decode admission becomes available.
+
+These need not be identical.
+
+We also identified four different evidentiary claims:
+
+- A scheduling decision was blocked for a specific reason.
+- A physical execution dependency contributed to delay.
+- A dependency constrained effective serving capacity.
+- Changing that dependency improved service or SLO outcomes.
+
+Evidence for one does not automatically establish the others.
+
+The physical mechanisms under consideration include:
+
+- Rank-local scheduler admission and token budgets.
+- KV allocation, reservations and preemption.
+- Context, attention and batching costs.
+- Expert routing, placement and computation.
+- DeepEP dispatch/combine and synchronization.
+- P/D transfer and remote KV readiness.
+- Shared-resource interference and interactions between these mechanisms.
+
+Do not turn these into a forced taxonomy or predefined scenario families.
+
+Scenario-based grouping remains only an optional intuition, not a research requirement.
+
+## 3. Start by auditing actual evidence availability
+
+Inspect the existing pinned implementation, not only documentation or metric names.
+
+Relevant repositories:
+
+- `/Users/ayberk/dev/vllm`
+- `/Users/ayberk/dev/blis-vllm`
+- `/Users/ayberk/dev/inference-sim`
+- `/Users/ayberk/dev/llm-d`
+- `/Users/ayberk/dev/llm-d-router`
+- `/Users/ayberk/dev/llm-d-benchmark`
+
+Research documents:
+
+`/Users/ayberk/dev/llm-d/docs/research/wide-ep-blis/`
+
+Also inspect the existing four-GPU smoke configuration and its exact runtime flags.
+
+Verify source revisions and distinguish upstream code from local patches.
+
+For every required observation, determine whether it is:
+
+**A. Already exported:** Available in existing metrics, logs or traces, with usable semantics.
+
+**B. Internally available:** Exists in code or internal state but is not currently exposed in the required form.
+
+**C. Profiling-dependent:** Requires GPU timeline/profiling evidence, such as CUDA events, NVTX or an appropriate profiler.
+
+**D. Not established:** Availability, measurement semantics or required correlation cannot currently be verified.
+
+A metric that exists but cannot be associated with the relevant request, batch, rank or operation must not be classified as fully sufficient evidence.
+
+For each observation, verify:
+
+- Exact producing function or code path.
+- Actual semantics and units.
+- Recording point.
+- Scope and ownership.
+- Whether it is sampled, cumulative or event-based.
+- Whether it captures a decision, state, completion or duration.
+- Whether it preserves the information needed for causal interpretation.
+
+Use exact source references and relevant functions.
+
+Do not invent collectors or claim that existing exporters provide information they do not actually expose.
+
+## 4. Primary task: Specify the minimum causal evidence
+
+For each important physical limitation, derive the smallest defensible evidence set.
+
+Do not aim to collect every possible metric.
+
+We want the minimum sufficient observations for the intended claim, together with the observations needed to rule out important alternatives.
+
+### 4.1 Scheduler and KV allocation
+
+Determine how to establish that a specific request could not make useful progress because of:
+
+- Insufficient allocatable KV blocks.
+- Reserved blocks or other allocation constraints.
+- Scheduler token budget.
+- Active sequence limits.
+- Request readiness or scheduling order.
+- Remote-KV deferred state.
+
+Investigate the exact decision path.
+
+For example, how would we distinguish:
+
+- A request that is waiting because KV allocation failed.
+- A request that was never considered for allocation.
+- A request prevented by token budget.
+- A request waiting for remote KV completion.
+- A running request receiving zero positive token grant.
+
+Identify the minimum information required for each distinction.
+
+Be explicit about the difference between:
+
+- Request state.
+- Scheduler eligibility.
+- Allocation attempt.
+- Allocation result.
+- Positive token grant.
+- Actual execution.
+- Delivered output.
+
+Do not infer allocation failure from aggregate KV usage or waiting counts.
+
+### 4.2 Batch and GPU execution
+
+Determine which observations are necessary to explain the physical duration of a decode step or batch.
+
+Include:
+
+- Actual executed batch composition.
+- Per-rank active work.
+- Context lengths.
+- Attention execution.
+- Expert dispatch.
+- Expert computation.
+- Combine.
+- Dependencies and synchronization.
+- Useful token progression.
+
+Distinguish CPU-side scheduling/dispatch timing from GPU execution timing.
+
+Review the exact semantics of native `iteration elapsed` and any existing execution-duration metrics.
+
+Determine what existing metrics can explain and where GPU profiling becomes unavoidable.
+
+Do not assume that the sum of individually measured operation durations equals the critical-path duration because operations may overlap.
+
+### 4.3 Expert imbalance and critical-path attribution
+
+This is a particularly important MoE-specific requirement.
+
+Determine how we would distinguish:
+
+1. Unequal expert token counts.
+2. Unequal expert execution workloads.
+3. Unequal execution times.
+4. Actual delay of the EP group's required completion path.
+
+We need to know whether an apparent hot expert is actually limiting useful decode progress.
+
+Identify the required information:
+
+- Expert IDs and placement.
+- Actual token destinations per layer/batch.
+- Expert kernel shapes and execution times.
+- Relevant rank/stream dependencies.
+- Dispatch/combine completion.
+- Waiting for other rank results.
+
+Explain which observations demonstrate imbalance and which demonstrate performance impact.
+
+Investigate whether existing DeepEP/vLLM internals expose the relevant information without changing expert placement or enabling load balancing.
+
+Pay special attention to EPLB-off behavior.
+
+If collecting expert workload statistics changes the execution path, treat that as a measurement validity concern.
+
+### 4.4 Communication versus synchronization
+
+Determine how to distinguish:
+
+- Genuine transport/communication cost.
+- A rank arriving late because of earlier computation.
+- Synchronization waiting.
+- Host submission delays.
+- Shared NIC/fabric contention.
+
+Inspect what can be established using existing DeepEP interfaces, GPU events and profiling.
+
+Explain why a long collective interval on one rank does or does not establish a communication bottleneck.
+
+Identify the information required across participating ranks.
+
+If the actual implementation does not expose enough information, say precisely what remains ambiguous.
+
+### 4.5 Remote KV transfer and P/D dependencies
+
+Determine whether we can connect the following sequence for the same request:
+
+1. Prefill completion.
+2. Source KV ownership/hold.
+3. Destination reservation or allocation.
+4. Transfer handshake.
+5. NIXL READ initiation.
+6. Transfer completion.
+7. Worker notification.
+8. Scheduler consumption of receive completion.
+9. First positive decode grant.
+10. Source release, where applicable.
+
+Identify existing events and their exact semantics.
+
+Distinguish transfer payload duration from notification/polling and scheduling delays.
+
+Determine which links can already be established and which require additional evidence.
+
+### 4.6 End-to-end outcomes
+
+Determine how to join internal observations to:
+
+- Offered requests.
+- Actual decode bindings.
+- Completed and failed requests.
+- TTFT.
+- TPOT.
+- Terminal completion times.
+- SLO attainment.
+- SLO-compliant goodput.
+
+Identify where the existing EPP/router and benchmark paths provide these data.
+
+The existing four-GPU smoke may bypass EPP/Gateway. Do not assume it can validate EPP-derived offered-work-rate metrics without additional routing infrastructure.
+
+Distinguish functional smoke evidence from evidence suitable for serving-performance characterization.
+
+---
+
+## 5. Correlation, time and event identity
+
+The previous research identified a major gap:
+
+**Aggregate telemetry cannot reliably connect a scheduling decision, physical GPU execution and terminal result for the same piece of work.**
+
+Investigate how we could establish these relationships.
+
+For every important transition, specify:
+
+- The event being recorded.
+- Its producer.
+- The relevant request/batch/rank/operation identity.
+- The consumer or downstream event it must be linked to.
+- What proves that the relationship is valid.
+
+Pay particular attention to:
+
+- Request identity across EPP, prefill, decode and client observations.
+- Decode group and DP-rank identity.
+- Batch/iteration identity within each EngineCore.
+- Expert and EP-rank identities.
+- GPU stream/event identity.
+- Transfer IDs and ownership mapping.
+- Retries, reused IDs and reset/standup boundaries.
+
+Do not assume numeric iteration IDs are globally unique.
+
+Do not assume timestamps on different hosts or GPUs are directly comparable.
+
+Identify which causal ordering relationships can be established using:
+
+- Local program order.
+- Explicit events/dependencies.
+- Correlated request/operation identities.
+- GPU stream or event semantics.
+- Synchronization or validated clock alignment.
+
+Where a full timeline is not technically defensible, propose a narrower valid evidence claim rather than inventing global ordering.
+
+Also assess whether fine-grained instrumentation could change performance through GPU synchronization, extra memory traffic, profiling overhead or log volume.
+
+## 6. Distinguish evidence levels
+
+For each proposed measurement, explicitly state which of these conclusions it can support:
+
+**Level 1 — Functional decision evidence**
+
+A particular request was blocked, admitted, granted work or completed according to an identifiable internal decision.
+
+**Level 2 — Physical execution evidence**
+
+A particular operation or dependency contributed to execution time.
+
+**Level 3 — Capacity-limitation evidence**
+
+A mechanism meaningfully constrained useful serving capability under defined conditions.
+
+**Level 4 — Intervention-effect evidence**
+
+Changing the relevant condition or admitting D2 changed service capability or SLO-goodput.
+
+Do not call Level 1 or Level 2 evidence proof of Level 3 or Level 4.
+
+For each level, identify the remaining competing explanations and whether passive observation is sufficient.
+
+If controlled variation is necessary, describe the conceptual comparison and the variable it would isolate.
+
+Do not write a full GPU experiment procedure.
+
+## 7. Connect the measurements to D2 intervention reasoning
+
+For each important mechanism, determine what evidence we would need to establish the following causal chain:
+
+**D2 eligibility change → actual new request binding distribution → changed local/group execution → changed service capability → changed SLO outcomes.**
+
+Crucially, D2 changes several things simultaneously:
+
+- Binding destinations.
+- KV allocation ownership.
+- Scheduler populations.
+- Batch composition.
+- Expert execution workload.
+- Communication activity.
+- Potential shared-resource contention.
+
+Therefore, an E0/E1 goodput difference can establish a total intervention effect under appropriate controls, but does not automatically isolate which mechanism caused the improvement.
+
+Identify the additional mediator evidence required for more specific mechanism claims.
+
+Also identify cases where detailed mediator attribution may remain impossible or unnecessary for the first research objective.
+
+Do not assume every observed reduction in pressure translates into improved goodput.
+
+## 8. Implications for BLIS calibration and validation
+
+Do not fit or modify BLIS yet.
+
+Instead, map the evidence requirements onto the actual BLIS representation.
+
+For each relevant mechanism, identify:
+
+1. The physical behavior we want BLIS to reproduce.
+2. The measured quantity that could calibrate the corresponding parameter or model component.
+3. Which observations would test the modeled behavior independently.
+4. Whether that component is explicit, approximate or missing.
+5. Whether multiple parameter combinations could match the same aggregate measurements.
+6. Whether that ambiguity could lead to different D2 counterfactual results.
+
+This is particularly important:
+
+**A BLIS model that reproduces E0 queue depth, KV usage or total decode time may still represent the wrong physical explanation and produce incorrect E1 predictions.**
+
+Investigate what additional measurements would constrain such ambiguities.
+
+Separate:
+
+- Functional/model-mechanics validation.
+- Physical parameter calibration.
+- Independent behavior validation.
+- D2 intervention validation.
+
+Preserve the established rule that calibration data and independent validation data must be separated.
+
+Also identify where a simpler rank-aware or service-rate model may be sufficient.
+
+We are not assuming that BLIS is necessary.
+
+## 9. Determine the smallest feasible measurement scope
+
+We do not want to create an unnecessarily large observability project before knowing whether our hypothesis is meaningful.
+
+Based on the audit, propose the smallest practical evidence scope that could initially distinguish:
+
+- Local scheduling/KV constraints.
+- Shared EP execution constraints.
+- Transfer/readiness constraints.
+- End-to-end performance consequences.
+
+Then identify which finer distinctions, such as expert compute versus transport critical-path attribution, require additional instrumentation or profiling.
+
+Distinguish:
+
+**Essential for first physical characterization.**
+
+**Necessary only for deeper causal attribution.**
+
+**Necessary later for D2 intervention.**
+
+**Potentially unnecessary unless preliminary results expose a specific ambiguity.**
+
+Give each requested measurement a reason for inclusion.
+
+Do not propose blanket instrumentation of every internal event.
+
+Do not design the entire experimental workload matrix yet.
+
+## 10. Required deliverable — Turkish
+
+Produce a concrete, source-verified analysis with these sections.
+
+### A. Measurement readiness verdict
+
+Can the current system produce enough evidence to begin meaningful physical characterization?
+
+Give a conditional or negative verdict if necessary.
+
+Distinguish the existing offline-qualified setup from an actual GPU-validated deployment.
+
+### B. Minimum causal evidence matrix
+
+For each essential mechanism, provide a table with:
+
+| Field | Meaning |
+|---|---|
+| Causal question | What physical distinction are we testing? |
+| Required observation | Exact state, event, counter or duration |
+| Producer | Source component/function |
+| Scope | Request, rank, batch, expert, GPU, group, pool |
+| Availability | Exported, internal, profiler, unavailable |
+| Correlation requirement | What identities/ordering must be preserved? |
+| Supported inference | What can we conclude? |
+| Unsupported inference | What cannot we conclude? |
+| Critical limitation | Remaining ambiguity |
+
+### C. Cross-component event correlation
+
+Describe a defensible way to connect request binding, scheduler decisions, GPU execution, NIXL transitions and client outcomes.
+
+Explicitly identify missing links.
+
+### D. GPU profiling requirements
+
+Specify which physical distinctions require GPU-level timing, what profiler or event information is needed and why existing aggregate metrics cannot substitute for it.
+
+Separate diagnostic profiling from measurements suitable for repeated performance runs.
+
+### E. D2 causal evidence requirements
+
+Describe the minimum evidence necessary to establish:
+
+- Correct E0/E1 eligibility.
+- Actual request redistribution.
+- Physical changes in serving behavior.
+- Real SLO-goodput impact.
+
+Then describe what additional evidence would be required to attribute the effect to a specific mechanism.
+
+### F. BLIS evidence mapping
+
+For each relevant BLIS component, identify:
+
+- Physical calibration target.
+- Required observation.
+- Existing model representation.
+- Important identifiability problem.
+- Independent validation requirement.
+
+### G. Prioritized evidence acquisition plan
+
+Not an implementation plan.
+
+Identify the smallest set of evidence gaps to close before GPU experimentation.
+
+For each gap:
+
+- Why it matters.
+- What existing capability is sufficient or insufficient.
+- Whether instrumentation is required.
+- The smallest conceptual addition needed.
+- Which scientific claim would remain blocked if the gap is not closed.
+
+Avoid unnecessary instrumentation.
+
+### H. Open blockers and next decision
+
+State whether we are ready to write a narrow GPU measurement contract.
+
+If yes, explain exactly which measurements and causal claims should be included in its first version.
+
+If not, state which specific uncertainty prevents it.
+
+Avoid extending the research indefinitely.
+
+## 11. Important constraints
+
+Do not:
+
+- Write or change code.
+- Add metrics or tracing.
+- Create benchmark scenarios.
+- Run GPU experiments.
+- Modify canonical research documents.
+- Open issues or pull requests.
+- Fit BLIS parameters.
+- Select an autoscaling algorithm.
+- Create a forced bottleneck taxonomy.
+- Treat correlations as causal proof.
+- Claim that a metric is usable merely because its name exists in source code.
+
+Do not manufacture precision or certainty.
+
+If an essential observation cannot currently be obtained, identify the smallest missing capability rather than proposing an entire observability platform.
+
+**The ultimate purpose of this round is to make our next step executable: a GPU measurement contract whose data can meaningfully distinguish physical bottlenecks and later support defensible BLIS calibration and validation.**
+
+We are willing to conduct another focused research round if a genuine unresolved issue remains, but do not invent additional work solely to prolong the investigation.
+
+Conclude with a clear readiness assessment and the smallest justified next step.

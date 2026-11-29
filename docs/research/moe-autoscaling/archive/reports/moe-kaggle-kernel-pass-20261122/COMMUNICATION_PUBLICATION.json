@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/nourey/moe-mechanistic-kaggle",
+  "tag": "nccl-v0.4.0",
+  "commit": "a93b944db9c2c9825079f0028e6294f5a9f229a3",
+  "remote_branch_commit_verified": true,
+  "remote_annotated_tag_object_verified": "7e2ea86aa50223467d1f9b3b54e729e91b7562ff",
+  "source_sha256": {
+    "README.md": "1574d680de37fd251da3106dc05b0ac04e6328dde1541b20c71d968921de5089",
+    "communication.json": "51a38580bdaf1fc773e2de66bdfa79cd5f4c8722162fc61001542c2f03c3dbeb",
+    "nccl_check.py": "27afa9dadf0da9d41706c9d1c131b47f2dd401bc2e78858dfc435f26643510a3",
+    "tests/test_nccl_check.py": "5380a638d42ece45d8887cc9700a4052a3ce37ff2bc457e9b435e41ab679c3ce"
+  },
+  "local_CPU_tests_passed": 39,
+  "actual_stage_C_GPU_execution": "NOT_EXECUTED",
+  "dependency_installations_executed": "NONE",
+  "accepted_A_B_implementation_and_requirements": "UNCHANGED",
+  "not_claimed": [
+    "Full vLLM AgRsAll2AllManager",
+    "Ragged or idle DP token populations",
+    "Model loading",
+    "Actual EP2 serving",
+    "Physical transport or bandwidth",
+    "Native asynchronous abort completion",
+    "Calibration or G0 acceptance"
+  ]
+}

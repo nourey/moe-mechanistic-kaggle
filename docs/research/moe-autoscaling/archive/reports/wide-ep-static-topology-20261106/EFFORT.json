@@ -1,0 +1,10 @@
+{
+  "started_utc": "2026-11-06T17:38:52.499320+00:00",
+  "packaging_utc": "2026-11-06T18:29:56.380492+00:00",
+  "measured_elapsed_hours": 0.8510781033333333,
+  "initial_unmeasured_preflight_allowance_hours": 0.25,
+  "conservative_rounded_charge_hours": 1.25,
+  "ceiling_hours": 10,
+  "remaining_hours": 8.75,
+  "basis": "Single-agent elapsed session proxy including waits, plus 15-minute preflight allowance; not separately measured human labor."
+}

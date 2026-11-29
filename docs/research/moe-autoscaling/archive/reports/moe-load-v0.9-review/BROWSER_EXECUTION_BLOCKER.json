@@ -1,0 +1,15 @@
+{
+  "status": "BLOCKED_BROWSER_CONTROL",
+  "experiment_commit": "433c7316829118cac726bf7998e64a89ba08d2b7",
+  "runtime_diagnosis": "Legacy cwd absent; temporary empty directory restored tool startup and was removed after use",
+  "existing_kaggle_tab": "https://www.kaggle.com/code/nourey/notebookf9bbe270dd/edit",
+  "browser_observation": "Chrome toolbar/tab accessible; notebook body absent from AX tree; uniformly grey screenshots after raise/focus",
+  "in_app_browser": "Navigation did not complete; created tab remained about:blank",
+  "console_locked": false,
+  "authentication_status": "NOT_VERIFIED",
+  "cell_entered": false,
+  "GPU_job_started": false,
+  "source_worktree_clean": true,
+  "temporary_directory_removed": true,
+  "required_capability": "Observable and controllable notebook page via the browser connection"
+}

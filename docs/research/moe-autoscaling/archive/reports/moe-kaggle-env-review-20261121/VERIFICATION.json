@@ -1,0 +1,44 @@
+{
+  "checked_utc": "2026-11-21T20:50:35.984130+00:00",
+  "original": "/Users/ayberk/Downloads/moe-env-20261121T204307Z-a7ff0841.zip",
+  "preserved_copy": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/moe-kaggle-env-review-20261121/moe-env-20261121T204307Z-a7ff0841.zip",
+  "archive_sha256": "9ee3260f883353721ddfae0b69761f68dcf4a2612098cd4290553f36356e5afe",
+  "zip_entries": 32,
+  "crc": "PASS",
+  "internal_hashes_verified": 31,
+  "source_git_commit": "c1783f1c5fbf310290e17ffc5a7ce729e926fee4",
+  "source_status": "",
+  "source_blob_comparisons": [
+    {
+      "path": "diagnose.py",
+      "sha256": "9e0887d4febf8ec5dac51345256792335c8129cdcd5fe3cff01d86e63d857a5b",
+      "matches_accepted_git_blob": true
+    },
+    {
+      "path": "experiment.json",
+      "sha256": "6f8596ee43734cf24a209701a25e644b459335168771e607099b011c50635125",
+      "matches_accepted_git_blob": true
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "3d486627581745e1828181f905a03e971607fb2794de3a11c26295dea443a7f2",
+      "matches_accepted_git_blob": true
+    },
+    {
+      "path": "README.md",
+      "sha256": "78fba956aec5d451b9a3cf7034434b1263a53ecce1121c7bb47a4f30e318f36d",
+      "matches_accepted_git_blob": true
+    },
+    {
+      "path": "Kaggle_Environment_Diagnostic.ipynb",
+      "sha256": "85742036522ec5814f68375b7e90860ea174d7a3333f6dcfa03bd65dadea6233",
+      "matches_accepted_git_blob": true
+    },
+    {
+      "path": "tests/test_diagnose.py",
+      "sha256": "52e5b2c8f8e5404783dc34aa5c8e56783390e6bb27a7215b6e388b4d916de2aa",
+      "matches_accepted_git_blob": true
+    }
+  ],
+  "scope": "Evidence review only; no GPU execution or dependency installation."
+}

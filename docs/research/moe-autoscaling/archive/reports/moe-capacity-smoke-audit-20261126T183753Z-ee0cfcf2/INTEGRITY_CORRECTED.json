@@ -1,0 +1,22 @@
+{
+  "outer": {
+    "CRC": "PASS",
+    "files": 91,
+    "verified_content_hash_receipts": 172,
+    "manifest": "PASS"
+  },
+  "moe-capacity-20261126T183753Z-36d4918f.zip": {
+    "CRC": "PASS",
+    "files": 83,
+    "verified_content_hash_receipts": 82,
+    "manifest": "PASS"
+  },
+  "runtime-preparation.zip": {
+    "CRC": "PASS",
+    "files": 37,
+    "verified_content_hash_receipts": 36,
+    "manifest": "PASS"
+  },
+  "preparation_source_receipt_join": "8/8 MATCH against main source payload",
+  "native_archive_digest_receipt": "PASS"
+}

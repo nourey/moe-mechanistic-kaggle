@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/nourey/moe-mechanistic-kaggle",
+  "commit": "ed52a5decbcf2c9ee5ec81c9080759418bbf22c1",
+  "tag": "storage-v0.5.0",
+  "remote_branch_and_tag_verified": true,
+  "source_sha256": {
+    "README.md": "9b0ccbd5a1315a4f220d79130cb2852c6612b732ba58aa1471c8921bfb85c516",
+    "model-pin.json": "295f42578bf97e0be297335e96f461ef501c0dd546e9fe031f0884efdaa94fdd",
+    "model_storage.py": "580e25c5c776764e9678fb239a6939840299de14251c37a80cb08b6b0070b08e"
+  },
+  "local_validation": "JSON/AST, manifest arithmetic, tiny temporary write/read/removal and existing-file preservation PASS",
+  "physical_GPU_or_model_test": "NOT_EXECUTED",
+  "model_weights_downloaded": false,
+  "accepted_A_B_C_source_and_dependencies": "UNCHANGED",
+  "storage_quota_claimed_verified": false
+}

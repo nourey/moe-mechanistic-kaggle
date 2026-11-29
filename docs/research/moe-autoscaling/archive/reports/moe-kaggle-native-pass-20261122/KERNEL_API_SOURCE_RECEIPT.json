@@ -1,0 +1,10 @@
+{
+  "head": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
+  "paths": {
+    "vllm/model_executor/layers/fused_moe/fused_moe.py": "21860340e4b409b01666e2ba0f0edae66b0f97b859756b174b573bab895cfaf7",
+    "tests/kernels/moe/test_moe.py": "a23c93283a7f413b2c540156df6daac10eb59f0d512b862882571d3c69e18559",
+    "tests/kernels/utils.py": "ce43ddc66d1d9c9aac181c608840e1b933cd8cf5dc3af9a442cced8d34fde151",
+    "tests/conftest.py": "04ebad61208572ec894a650a2f0009c9e75ed0d5017bd1491490f9834d24e178"
+  },
+  "scope": "Pinned source/API inspection; not proof the installed release wheel is that exact source commit. Runtime worker records its installed source hash."
+}

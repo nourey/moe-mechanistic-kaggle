@@ -1,0 +1,174 @@
+Continue the llm-d #1525 Wide-EP / BLIS research project from the verified local macOS workspace.
+
+We have completed and preserved the Kaggle NIXL functional diagnostic as E-M1-016. Do not repeat that experiment.
+
+**Our next objective is the first real 4-GPU Qwen3-30B-A3B Wide-EP inference, with two EP2 groups: P and D1.**
+
+This is an engineering execution-readiness task, not another general feasibility study.
+
+## 1. Recover and audit the existing implementation
+
+Work in the local macOS environment.
+
+Primary repository:
+`/Users/ayberk/dev/llm-d`
+
+Canonical research records:
+`/Users/ayberk/dev/llm-d/docs/research/wide-ep-blis/`
+
+Previously prepared 2-GPU diagnostic:
+- `.github/workflows/research-1525-nixl-smoke.yaml`
+- `.github/scripts/e2e/research-1525-nixl-smoke.py`
+- `guides/pd-disaggregation/modelserver/gpu/vllm/research-nixl-2gpu/`
+
+Find the previously prepared benchmark scenario/spec, Actions readiness handoff and llm-d-infra patch.
+
+Also inspect the existing upstream Wide-EP GPU manifests and any relevant native vLLM/DeepEP configurations.
+
+Verify files, Git state, versions, source revisions and existing validation evidence.
+
+Do not assume the 2-GPU TP1 diagnostic can simply be scaled into EP2.
+
+## 2. Establish the exact 4-GPU physical target
+
+Required topology:
+
+- Prefill group P: 2 GPU ranks, EP2.
+- Decode group D1: 2 GPU ranks, EP2.
+- Total: 4 simultaneously allocated physical GPUs.
+- Model: Qwen3-30B-A3B, BF16 target.
+- Real MoE expert parallel execution, including expert dispatch/combine.
+- Actual disaggregated P/D inference and NIXL KV READ.
+- No silent recompute fallback.
+
+Verify the correct vLLM arguments and parallelism configuration rather than assuming `TP=1, PP=1, EP=2` is valid in the selected build.
+
+The model revision, vLLM build, DeepEP implementation, NIXL and UCX versions must be identified and pinned before execution.
+
+Check the minimum physical hardware requirements, including memory, GPU architecture, connectivity and expert-parallel kernel support.
+
+Do not treat Kaggle T4 compatibility as evidence of DeepEP compatibility.
+
+## 3. Implement the missing 4-GPU research configuration
+
+Using the existing llm-d conventions, prepare the smallest isolated implementation needed for the four-GPU experiment.
+
+Where appropriate:
+
+- Research-specific Kustomize overlay.
+- P and D1 GPU/rank configuration.
+- Model and runtime configuration.
+- Required networking, rendezvous and NIXL settings.
+- Benchmark smoke scenario.
+- Evidence collection hooks.
+- A bounded execution driver or extensions to the existing research driver.
+
+Reuse existing working components wherever possible.
+
+Avoid creating a parallel CI framework.
+
+Do not modify production deployment defaults.
+
+If a feature requires changes to shared infrastructure, prepare a reviewable patch but do not apply it to protected infrastructure.
+
+## 4. Define and verify the physical acceptance checks
+
+The experiment must demonstrate:
+
+A. Four distinct physical GPU identities.
+
+B. Both EP2 groups have initialized their real model ranks and expert-parallel collectives.
+
+C. Qwen3-30B-A3B is resident with the intended dtype and model revision.
+
+D. At least one successful end-to-end P→D1 inference.
+
+E. Real KV transfer through NIXL, with request/engine identity correlation, positive completed transfer counters and bytes, and error deltas.
+
+F. No silent fallback to recomputing the full prompt on the decode side.
+
+G. Expert-parallel execution evidence, including rank-level activity and dispatch/combine behavior.
+
+H. Explicit detection of rank failures, readiness failures and incomplete cleanup.
+
+Our eventual physical Q requires examining four P→D rank-pair paths:
+
+- P0 → D0
+- P0 → D1
+- P1 → D0
+- P1 → D1
+
+Verify whether these can actually be forced and independently observed in the selected implementation.
+
+If rank-pair selection is not controllable, report that limitation. Do not fabricate a four-path PASS from group-level inference alone.
+
+Capture logs and evidence on success and failure.
+
+Separate functional acceptance from performance measurements.
+
+## 5. Run all possible local validations
+
+Without allocating GPUs:
+
+- Kustomize rendering.
+- YAML and schema validation.
+- Actual benchmark RenderPlans when available.
+- Python compilation and isolated unit tests.
+- Workflow validation/actionlint.
+- Manifest topology assertions.
+- Fail-closed readiness and cleanup tests.
+- Source and image provenance checks.
+
+Fix genuine local implementation defects where safe.
+
+Preserve existing research evidence and unrelated working-tree changes.
+
+Do not claim GPU qualification based on rendered manifests or synthetic fixtures.
+
+## 6. Identify the shortest authorized GPU execution route
+
+Compare:
+
+1. Extending the existing approved llm-d GPU CI/Actions infrastructure.
+2. A maintainer-authorized isolated research job on an existing cluster.
+
+Choose the route with the smallest realistic infrastructure and maintainer burden.
+
+Identify precisely:
+
+- Required hardware and GPU topology.
+- Container image digest and model revision.
+- Runner/cluster and permission requirements.
+- Required manifests and patches.
+- G0 decisions still requiring human acceptance.
+- Exact execution command or workflow invocation, once authorized.
+
+Distinguish local engineering completion from infrastructure approval.
+
+## Authorization boundaries
+
+You may inspect and modify local research files and run CPU/offline validation.
+
+Do not:
+- Push commits or open PRs.
+- Trigger GPU jobs or incur cloud costs.
+- Modify shared clusters, secrets or protected CI infrastructure.
+- Approve G0 yourself.
+- Mark M1-002 or physical Q as PASS.
+- Begin BLIS calibration or six-GPU D2 experiments.
+
+## Expected final output — Turkish
+
+Provide:
+
+1. Existing files found and their exact paths.
+2. What was already implemented versus newly implemented.
+3. Actual local validation results.
+4. Whether the 4-GPU configuration is technically ready for a first authorized smoke.
+5. Remaining blockers, distinguishing code issues from GPU/maintainer-access issues.
+6. Exact next action to get the first physical EP2 inference running.
+7. Any specific decision or approval required from me.
+
+**Prioritize concrete implementation and executable evidence over further research planning.**
+
+If the entire four-GPU implementation cannot be completed safely, finish the independently useful pieces and identify the precise remaining blocker. Do not generate another broad roadmap.

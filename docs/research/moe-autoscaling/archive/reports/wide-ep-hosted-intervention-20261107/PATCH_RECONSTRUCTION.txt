@@ -1,0 +1,1 @@
+PASS: git apply --check and git apply on the retained pre-change source. All ten reconstructed SHA-256 values match.

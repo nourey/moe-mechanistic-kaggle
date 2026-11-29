@@ -1,0 +1,92 @@
+{
+  "before-api": {
+    "exit_code": 1,
+    "passing_top_level_functions": 0,
+    "failing_top_level_functions": 0,
+    "skipped_top_level_functions": 0
+  },
+  "constructor": {
+    "exit_code": 0,
+    "passing_top_level_functions": 1,
+    "failing_top_level_functions": 0,
+    "skipped_top_level_functions": 0
+  },
+  "final-mutation-order": {
+    "exit_code": 1,
+    "passing_top_level_functions": 0,
+    "failing_top_level_functions": 1,
+    "skipped_top_level_functions": 0
+  },
+  "final-mutation-selection-fence": {
+    "exit_code": 1,
+    "passing_top_level_functions": 0,
+    "failing_top_level_functions": 1,
+    "skipped_top_level_functions": 0
+  },
+  "final-race": {
+    "exit_code": 0,
+    "passing_top_level_functions": 262,
+    "failing_top_level_functions": 0,
+    "skipped_top_level_functions": 0
+  },
+  "final-regressions": {
+    "exit_code": 0,
+    "passing_top_level_functions": 262,
+    "failing_top_level_functions": 0,
+    "skipped_top_level_functions": 0
+  },
+  "focused-final": {
+    "exit_code": 0,
+    "passing_top_level_functions": 16,
+    "failing_top_level_functions": 0,
+    "skipped_top_level_functions": 0
+  },
+  "integrated-fixed": {
+    "exit_code": 1,
+    "passing_top_level_functions": 4,
+    "failing_top_level_functions": 0,
+    "skipped_top_level_functions": 0
+  },
+  "integrated": {
+    "exit_code": 1,
+    "passing_top_level_functions": 9,
+    "failing_top_level_functions": 0,
+    "skipped_top_level_functions": 0
+  },
+  "mutation-order": {
+    "exit_code": 1,
+    "passing_top_level_functions": 0,
+    "failing_top_level_functions": 1,
+    "skipped_top_level_functions": 0
+  },
+  "mutation-selection-fence": {
+    "exit_code": 1,
+    "passing_top_level_functions": 0,
+    "failing_top_level_functions": 1,
+    "skipped_top_level_functions": 0
+  },
+  "race": {
+    "exit_code": 0,
+    "passing_top_level_functions": 262,
+    "failing_top_level_functions": 0,
+    "skipped_top_level_functions": 0
+  },
+  "regressions": {
+    "exit_code": 0,
+    "passing_top_level_functions": 262,
+    "failing_top_level_functions": 0,
+    "skipped_top_level_functions": 0
+  },
+  "request-unit": {
+    "exit_code": 0,
+    "passing_top_level_functions": 9,
+    "failing_top_level_functions": 0,
+    "skipped_top_level_functions": 0
+  },
+  "toolchain": {
+    "exit_code": 0,
+    "passing_top_level_functions": 0,
+    "failing_top_level_functions": 0,
+    "skipped_top_level_functions": 0
+  }
+}

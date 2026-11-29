@@ -1,0 +1,60 @@
+{
+  "reviewed_utc": "2026-11-21T21:05:06.879970+00:00",
+  "archive_verification": "See VERIFICATION.json",
+  "collection": "PASS",
+  "stage_A_environment": "FAIL",
+  "first_failure": {
+    "command": "python -c importlib.import_module('vllm') (see retained commands.json inside original ZIP)",
+    "exception": "ModuleNotFoundError: No module named 'vllm'",
+    "source_record": "logs/vllm.stderr",
+    "interpretation": "Missing package, not evidence of a CUDA, ABI, NIXL or MoE kernel failure."
+  },
+  "observed": {
+    "gpu_count": 2,
+    "gpu_model": "Tesla T4",
+    "compute_capability": "7.5",
+    "memory_mib_each": 15360,
+    "free_mib_each": 14912,
+    "driver": "580.178.04",
+    "torch": "2.11.0+cu130",
+    "torch_build_cuda": "13.0",
+    "queried_loaded_cudart": 13000,
+    "triton": "3.6.0",
+    "transformers": "5.20.2",
+    "torch_reported_nccl": [
+      2,
+      28,
+      9
+    ],
+    "installed_nccl_cu12_metadata": "2.32.3",
+    "topology": "PHB; no actual transfer/collective measured",
+    "working_free_bytes": 20940353536
+  },
+  "primary_dependency_reference": {
+    "url": "https://pypi.org/pypi/vllm/0.31.0/json",
+    "requires_python": "<3.15,>=3.10",
+    "torch": "==2.13.0",
+    "transformers": ">=5.10.4,<5.18.0",
+    "wheel": "vllm-0.31.0-cp38-abi3-manylinux_2_28_x86_64.whl",
+    "wheel_bytes": 320555825,
+    "wheel_sha256": "39132b433967f0962d03d8a5f633b9bee6b32708f566c7d5637b79f8d0ef3433"
+  },
+  "next_increment": {
+    "repository": "https://github.com/nourey/moe-mechanistic-kaggle",
+    "tag": "runtime-v0.2.0",
+    "commit": "64a09a6b92753ef91a657efe233328da914a7819",
+    "notebook": "Kaggle_Isolated_Runtime.ipynb",
+    "scope": "One separate venv binary-only installation; pip check and native import; no model, kernel, collective or serving test. Manual Kaggle execution by user only.",
+    "local_cpu_unit_tests_passed": 21,
+    "actual_kaggle_install_or_test": "NOT_EXECUTED",
+    "limitations": [
+      "Complete transitive dependency resolution has not been executed here. A binary or version conflict must stop the attempt.",
+      "The isolated installation may download/use several GB. No cleanup of existing environments is performed.",
+      "PyPI release identity/hash is not proof of the exact old source checkout/producer patch.",
+      "NCCL package metadata and queried loaded version differ; loaded library paths are not independently established.",
+      "Peer-access capability is not data-transfer evidence.",
+      "All B/C/D/E/M qualifications remain UNKNOWN/NOT_EXECUTED."
+    ]
+  },
+  "research_status": "No canonical milestone updates. No GPU qualification, calibration, D2 experiment or G0 approval."
+}

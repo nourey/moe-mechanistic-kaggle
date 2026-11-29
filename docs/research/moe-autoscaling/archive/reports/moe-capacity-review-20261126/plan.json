@@ -1,0 +1,64 @@
+{
+  "topologies": {
+    "A": [
+      {
+        "group": "D1",
+        "dp": 1,
+        "devices": [
+          0
+        ]
+      }
+    ],
+    "B": [
+      {
+        "group": "D1",
+        "dp": 2,
+        "devices": [
+          0,
+          1
+        ]
+      }
+    ],
+    "C0": [
+      {
+        "group": "D1",
+        "dp": 2,
+        "devices": [
+          0,
+          1
+        ]
+      },
+      {
+        "group": "D2",
+        "dp": 2,
+        "devices": [
+          2,
+          3
+        ]
+      }
+    ],
+    "C1": [
+      {
+        "group": "D1",
+        "dp": 2,
+        "devices": [
+          0,
+          1
+        ]
+      },
+      {
+        "group": "D2",
+        "dp": 2,
+        "devices": [
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "weight_floor_bytes_per_gpu": {
+    "EP1": 13838323712,
+    "EP2": 7395872768
+  },
+  "physical_validation": "NOT_EXECUTED"
+}

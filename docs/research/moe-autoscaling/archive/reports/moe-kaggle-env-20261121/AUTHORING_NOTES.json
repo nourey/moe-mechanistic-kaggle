@@ -1,0 +1,7 @@
+[
+  {
+    "step": "Test/notebook file authoring",
+    "error": "NameError: json not imported in the one-off authoring command after the test file had been written.",
+    "resolution": "Added the import in the authoring command and set notebook cell IDs. No diagnostic execution was involved."
+  }
+]

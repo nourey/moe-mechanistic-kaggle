@@ -1,0 +1,33 @@
+{
+  "head": "3ee50d490cd99a5c7c1046b2171f4602e4c133b2",
+  "branch": "codex/wide-ep-d2-eligibility",
+  "checkout": "/Users/ayberk/dev/llm-d-router",
+  "approved_three_files": {
+    "pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/request.go": "b1728679acf6d67fdc3b4a5bfc9f3acd5842b6a91b4f97c8e8f2faa403da4715",
+    "pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/request_test.go": "0596276db207910ac72111b034fad956634ded3ca60ac1512bedec30f3cc128f",
+    "pkg/epp/requestcontrol/group_eligibility_integration_test.go": "c563501c3069690dd295dd56e8ee227dc1da26c96ff164f2356d027076c98701"
+  },
+  "preserved_accepted_hashes": {
+    "pkg/epp/datastore/datastore.go": "7afdaf3bf0dc5ddd644ba2b0b1db0ee84e28e1ee75a9e71c4f09a1bbc92c0080",
+    "pkg/epp/datastore/datastore_test.go": "36fa9bdb620565dc21e6085add3f9eb1bd5cd7fb001abda024b4a882cc7096fb",
+    "pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/authority.go": "10f7522de7c127ab8d2690d2be78624b458d0e97105488d2bbfec8acf70b49fd",
+    "pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility/authority_test.go": "6c8310f1e5e9e78548634587fa6670630b89416067a26b84f09d63ec574baf73",
+    "pkg/epp/controller/pod_reconciler.go": "e18638318c4c46b364f22588f19a1e9e02a1b0d78e2116c558fddeb418e1d089",
+    "pkg/epp/controller/pod_reconciler_test.go": "88bfabd28e9265d0f16bb05a084847249c695c175efb5bcb93e1ff82cf64122c",
+    "pkg/epp/framework/interface/datalayer/endpoint_metadata.go": "7d9f49b7122192cae7e564fdee982adb093b42c9f6f8568b7db4d55ab8381370",
+    "pkg/epp/framework/interface/datalayer/endpoint_metadata_test.go": "ac6b66efe4250b7b0eb074e7fc5876681c1f05bcf0eae48b846edd08168496d7",
+    "go.mod": "4db09005bdfef1952d67944871dd16d029f2a2e13c01f02b7c7024fd7a934be7",
+    "go.sum": "d002d17264785ce6951b19ae9b20d0ea61565d88faaff961a504ba976d335d6a"
+  },
+  "source_scope": "PASS",
+  "cpu_seam": "PASS",
+  "real_embedded_registration": "NOT_IMPLEMENTED",
+  "gpu_kind": "NOT_TESTED",
+  "m1_002": "IN_PROGRESS",
+  "g0": "UNAPPROVED",
+  "unique_final_test_functions": 262,
+  "new_test_functions": 16,
+  "time_utc": "2026-11-06T05:32:25.569317+00:00",
+  "precheck_utc": "2026-11-06T05:15:14.582119+00:00",
+  "conservative_budget_debit_hours": 1
+}

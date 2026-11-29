@@ -1,0 +1,91 @@
+[
+    {
+        "Id": "sha256:045fb648a61cfcd32d4b9ca5d0c391013afadae0178d2e23ac292597f2f64036",
+        "RepoTags": [
+            "vllm/vllm-openai-cpu@sha256:045fb648a61cfcd32d4b9ca5d0c391013afadae0178d2e23ac292597f2f64036"
+        ],
+        "RepoDigests": [
+            "vllm/vllm-openai-cpu@sha256:045fb648a61cfcd32d4b9ca5d0c391013afadae0178d2e23ac292597f2f64036"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-10-03T07:58:58.983225337Z",
+        "Config": {
+            "Env": [
+                "PATH=/opt/venv/bin:/opt/binutils/bin:/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "MAX_JOBS=16",
+                "SCCACHE_BUCKET=",
+                "SCCACHE_REGION=",
+                "SCCACHE_S3_NO_CREDENTIALS=",
+                "SCCACHE_IDLE_TIMEOUT=",
+                "CC=/usr/bin/gcc-15",
+                "CXX=/usr/bin/g++-15",
+                "CCACHE_DIR=/root/.cache/ccache",
+                "CMAKE_CXX_COMPILER_LAUNCHER=ccache",
+                "COMPILER_PATH=/opt/binutils/bin",
+                "VIRTUAL_ENV=/opt/venv",
+                "UV_PYTHON_INSTALL_DIR=/opt/uv/python",
+                "UV_HTTP_TIMEOUT=500",
+                "UV_INDEX_STRATEGY=unsafe-best-match",
+                "UV_LINK_MODE=copy",
+                "TARGETARCH=arm64",
+                "LD_PRELOAD=/usr/lib/aarch64-linux-gnu/libtcmalloc_minimal.so.4"
+            ],
+            "Entrypoint": [
+                "vllm",
+                "serve"
+            ],
+            "WorkingDir": "/vllm-workspace",
+            "Labels": {
+                "ai.vllm.build.cpu-arm-bf16": "false",
+                "ai.vllm.build.cpu-x86": "false",
+                "ai.vllm.build.python-version": "3.12",
+                "ai.vllm.build.target-arch": "arm64",
+                "org.opencontainers.image.description": "vLLM inference engine for CPU platforms",
+                "org.opencontainers.image.source": "https://github.com/vllm-project/vllm",
+                "org.opencontainers.image.title": "vLLM CPU",
+                "org.opencontainers.image.vendor": "vLLM Project",
+                "org.opencontainers.image.version": "22.04"
+            }
+        },
+        "Architecture": "arm64",
+        "Variant": "v8",
+        "Os": "linux",
+        "Size": 4528108891,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:244b24abb260690ae90ebdff115f11f95949aba6794a095c369c95b0dffebbea",
+                "sha256:074a9b908edf69d388a2200355157179c72e01e8d484a7017ca7790452ddbadc",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+                "sha256:6e9f4a22b82880ee0716cb5e1cb9a0ab959b618ee9a83af1ed348d2ac90a6cd5",
+                "sha256:eb4ea8aac2e19105d5360ed93ca51e8bb5b8874983624b4239380b6ae024e744",
+                "sha256:07c5770b6bceed5c5d327ea0eb8b3575278a4e96b543a77516bcbd5f0a9c4c54",
+                "sha256:7adb489cad62d62012020f12cb5f9bedee4b59d08586ef1f8f6f3c1f6de2d597",
+                "sha256:3564a156b404ef6ec5133a850b3f750f807fc529706106aec0a452e859c34b93",
+                "sha256:419f643706385579b0a1dc4095724b99371474a3bd9bc4479eabe268bbbcf180",
+                "sha256:517c0207422ffacb17f963915d321a5796d853399bf9a4c4f62dacd4ecb60204",
+                "sha256:0d051d8eeb158ee535ad544f2504eca608c304119b48ff603cc3a63d0ddbf33e",
+                "sha256:79ed8230060f842cd23b9bec6927b4881dc07a200786a0f1e953cf794aae47d7",
+                "sha256:c3133c3f7f629f0b309bb4786d0491dc26decdece8ddf74fac44aa310d06bb42",
+                "sha256:5e3b059a073871fca9a0f10597b1134c9f9c1c0e0b62da8c7f18b4196a4a820b",
+                "sha256:319f311ca546b78ca1f06dbae85513d010fae3bdc98043789240f1a204e0faab",
+                "sha256:1c9adf7daada1e12200b8e297e2084518906eeba5be1701dc5f184ec1972c191"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-11-07T11:28:40.297677209Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+            "digest": "sha256:045fb648a61cfcd32d4b9ca5d0c391013afadae0178d2e23ac292597f2f64036",
+            "size": 3674
+        },
+        "Identity": {
+            "Pull": [
+                {
+                    "Repository": "docker.io/vllm/vllm-openai-cpu"
+                }
+            ]
+        }
+    }
+]

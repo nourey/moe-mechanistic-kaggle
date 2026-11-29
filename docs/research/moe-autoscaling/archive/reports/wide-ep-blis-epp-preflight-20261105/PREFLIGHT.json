@@ -1,0 +1,32 @@
+{
+  "status": "BLOCKED_PENDING_BOUNDARY_REVIEW",
+  "checkout": "/Users/ayberk/dev/llm-d-router",
+  "created_isolated_checkout": true,
+  "head": "3ee50d490cd99a5c7c1046b2171f4602e4c133b2",
+  "branch": "codex/wide-ep-d2-eligibility",
+  "origin": "https://github.com/inference-sim/llm-d-router.git",
+  "working_tree": "",
+  "source_changes": [],
+  "tests_executed": [],
+  "sha256": {
+    "go.mod": "4db09005bdfef1952d67944871dd16d029f2a2e13c01f02b7c7024fd7a934be7",
+    "go.sum": "d002d17264785ce6951b19ae9b20d0ea61565d88faaff961a504ba976d335d6a",
+    "pkg/epp/requestcontrol/director.go": "324c29b3c93bec902a27da072027dc28f324d653422075e213dc1abd9a53cf4d",
+    "pkg/epp/requestcontrol/candidates.go": "7f38ca482d73eac273adcd5934692f82a19760de32baa123ec1bf581ec67ce7f",
+    "pkg/epp/requestcontrol/request_control_config.go": "710d9f5353837380d3017320b098ed30ecb5ee39e6cb0e74c3c10069ffa479e9",
+    "pkg/epp/framework/interface/datalayer/endpoint_metadata.go": "b94bec4f058f58beac54cf7fff9ad029667679897c87fc01595d2fd758483acd",
+    "pkg/epp/datastore/datastore.go": "a956f759f6e0cccddf8d23dee0190292211d342484804a0f88a0d9d625d5d834",
+    "pkg/epp/controller/pod_reconciler.go": "667724c23b09e65fc9d50f05f9c03aad3360e27ef8bb34421f9b3d2e24b7e604",
+    "pkg/epp/framework/interface/requestcontrol/plugins.go": "337e0eaa7c6d2f94282d43b1b7da7a1370a3fc11aaab04d83e88c76bf2a860ca",
+    "pkg/epp/framework/interface/scheduling/types.go": "6419a2da5c4b6ff94f590d49b2929818f99ec6418be28f8f518b8e15c61989b6",
+    "pkg/epp/framework/plugins/scheduling/picker/common.go": "7c8800c09457f8cc4bd06781457f21b383779d4c417d178f1ad29d6d3b40490c",
+    "pkg/epp/scheduling/scheduler.go": "d71226df08804063fff4fb9dcd3862a06e417970f758c4648cc9d8495bd677e7",
+    "pkg/epp/handlers/responder.go": "626538470db3e710269200a299a4014993723dafd4baacb7baf8ae7a1e884fd6",
+    "pkg/epp/framework/plugins/requestcontrol/screener/disaggregatedsetrollout/plugin.go": "437b5e2d19d9ba38eb2faec12003527ce646873fffe77a21c7d71b842020c80c",
+    "cmd/epp/runner/runner.go": "e356a4559d843ab103b61a58b4ce719b7c4d0885ed1633dd53d84f57a58bbe15",
+    "cmd/epp/runner/embed.go": "a4608d425320b3d8197f5fb23888c8420b42a446ef4a867ab3586909c6989446",
+    "pkg/embed/support.go": "24714fb051b2ef55d1bdc605dbbaa81e0c5512f4094af20b1739a9b2cc04ed26",
+    "pkg/embed/router.go": "acf3ab1202fdd8df5f21c2df550eb310fae84a147a8f728a8ef072c1dd3ad160",
+    "pkg/sidecar/proxy/data_parallel.go": "28d4554a39afc9bab65e6327031218e34165a77bdc51f85b1cf5b59cb86c491a"
+  }
+}

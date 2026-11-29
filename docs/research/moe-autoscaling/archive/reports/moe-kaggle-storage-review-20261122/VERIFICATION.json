@@ -1,0 +1,18 @@
+{
+  "checked_utc": "2026-11-22T07:45:42.579586+00:00",
+  "original": "/Users/ayberk/Downloads/moe-storage-20261122T074215Z-763f1ffd.zip",
+  "preserved": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/moe-kaggle-storage-review-20261122/moe-storage-20261122T074215Z-763f1ffd.zip",
+  "archive_sha256": "9c766032a07c8bb0829e1edf1812ead62783e5d0c6b8446c703efb56487fda58",
+  "CRC": "PASS",
+  "internal_hashes_verified": 3,
+  "source_hashes_verified": 4,
+  "commit": "ed52a5decbcf2c9ee5ec81c9080759418bbf22c1",
+  "earlier_venv_present": false,
+  "working_free_bytes": 20940210176,
+  "scratch_and_cache_different_filesystem": true,
+  "scratch_and_cache_parent_small_write_succeeded": true,
+  "quota_verified": false,
+  "model_artifact_bytes": 13841130907,
+  "container_memory_limit_bytes": 32212254720,
+  "D_model_loading": "NOT_EXECUTED"
+}

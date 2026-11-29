@@ -1,0 +1,224 @@
+# MoE Mechanistic Research — Experiment 2: Routing Distribution and Physical Execution
+
+We approve proceeding to the second physical experiment.
+
+Our first A–B–B–A experiment successfully demonstrated the connection between request ownership, KV ownership, actual expert routing, distributed expert contribution and owner progress.
+
+Now we want to investigate a new question:
+
+**When comparable request/token workloads produce different expert-routing distributions, does the physical execution behavior change, and what MoE-specific information is necessary to explain that change?**
+
+Our ultimate objective remains a reduced, mechanistic state-transition model of MoE serving.
+
+## 1. Preserve our existing scientific foundation
+
+Review the latest experiment repository and evidence:
+
+https://github.com/nourey/moe-mechanistic-kaggle
+
+Latest audited result:
+
+https://github.com/nourey/moe-mechanistic-kaggle/commit/003c7abb8676661c00391be8308a0d56746a3825
+
+The first experiment established:
+
+- Actual DP0/DP1 request and KV ownership.
+- Real expert sharding across two GPUs.
+- Request/token/layer/expert/rank correspondence.
+- Identical routing under owner reversal for the same prompt.
+- Real remote expert contribution to the owner's output.
+- Correct request completion and KV release.
+
+Do not repeat this experiment unless a specific new measurement requires it.
+
+Maintain the existing OLMoE FP16, DP2/EP2, Triton/AGRS configuration, model revision and pinned runtime.
+
+## 2. Scientific question
+
+We want to understand the transformation:
+
+Request-owned token work
+→ routing decisions
+→ distributed expert workload
+→ local expert execution and cross-rank communication
+→ coordinated progress
+→ subsequent request/scheduler/KV state.
+
+We are NOT assuming that uneven expert assignments necessarily create a bottleneck.
+
+We must distinguish:
+
+1. Number of expert assignments.
+2. Distribution of assignments across experts and ranks.
+3. Actual computation performed by each GPU.
+4. Communication operations and dependencies.
+5. Observed execution timing and group progress.
+
+These are not interchangeable quantities.
+
+## 3. Experimental conditions
+
+First, prepare a small diagnostic prompt set containing different content but controlled token lengths.
+
+Observe the actual routing produced by OLMoE.
+
+Determine whether the inputs produce meaningfully different expert-work distributions.
+
+Useful comparisons may include:
+
+- Different per-expert concentration with similar token counts.
+- Different rank-level expert assignment distributions.
+- Different per-layer routing patterns despite similar aggregate distributions.
+
+Do not assume that different prompts automatically produce meaningful routing contrasts.
+
+Do not silently select only the most favorable examples.
+
+Preserve all screening results and separate routing-discovery data from independent evaluation data.
+
+Once useful comparisons are identified, freeze the prompt groups and measurement conditions before the main test.
+
+Keep request ownership, token counts, batch conditions and initial system state as comparable as practically possible.
+
+Explain any uncontrolled differences, particularly differences caused by prompt content or actual generated output.
+
+A prompt-content comparison by itself does not establish that routing caused a timing difference.
+
+## 4. Measurements
+
+Reuse the existing request/KV/routing observation mechanisms wherever possible.
+
+For each episode, preserve:
+
+- Run and request identifiers.
+- Verified owner rank.
+- Actual prompt token IDs and lengths.
+- Scheduler grants and batch composition.
+- Request progress.
+- KV allocation/release.
+- Token/layer/expert assignments.
+- Expert-to-rank mapping.
+- Real versus dummy work.
+- Expert work distribution per layer and rank.
+- Worker submission and completion boundaries.
+- Cross-rank execution and collective observations.
+- Terminal outcome and actual generated tokens.
+
+We now need an initial timing measurement, but previous profiler timing completeness has not been established.
+
+Investigate the smallest reliable timing mechanism that can distinguish relevant execution intervals without introducing excessive synchronization or instrumentation overhead.
+
+Separate:
+
+- Profiler-off performance runs.
+- Short, targeted diagnostic/profile runs.
+
+Measure observer overhead where feasible.
+
+Do not treat CUDA kernel counts as execution duration or infer a critical path solely from long collective events.
+
+## 5. State-transition interpretation
+
+Use the Stage 1 state representation:
+
+- Request state.
+- Request-owned KV state.
+- In-flight physical work and dependencies.
+
+Within in-flight work, explicitly preserve the MoE transformation:
+
+Token/layer routing → expert placement → rank-local work → communication/coordination → request progress.
+
+Investigate whether two physically comparable request/scheduler/KV states can exhibit different subsequent execution behavior because of their MoE work distribution.
+
+Identify which additional variables explain these differences and which are merely derived observations.
+
+Do not declare a variable essential solely because it correlates with latency.
+
+We need evidence that preserving it helps explain the relevant transition mechanism.
+
+## 6. Experimental analysis
+
+For each comparison, report:
+
+A. Whether a genuine routing contrast was created.
+
+B. How the per-layer and per-rank expert work differed.
+
+C. Whether actual execution and communication behavior differed.
+
+D. Whether group progress or request completion behavior differed.
+
+E. Which physical dependencies could explain those observations.
+
+F. Which alternative explanations remain possible.
+
+G. What information the reduced state representation would need to preserve.
+
+Also report null results.
+
+If routing differs but execution is effectively unchanged within measurement uncertainty, this is valuable evidence about which details may be safely reduced.
+
+If timing cannot be measured reliably, preserve the structural findings and label timing conclusions unsupported.
+
+## 7. Scope boundaries
+
+This is a controlled MoE execution experiment.
+
+Do not yet:
+
+- Run a large low→high→low saturation benchmark.
+- Claim that expert imbalance establishes a bottleneck.
+- Calibrate BLIS.
+- Predict D2 scaling benefits.
+- Modify the main Qwen research baseline.
+- Assume future routing decisions are known before execution.
+
+We are studying already-realized routing and its physical execution consequences.
+
+Future routing generation inside a reduced simulator remains a separate research question.
+
+## 8. Implementation and Kaggle workflow
+
+Implement the smallest necessary changes in the existing experimental Git repository.
+
+Prefer reusing the verified observation code from the first experiment.
+
+Do not rebuild the environment or create a new general instrumentation framework unnecessarily.
+
+Prepare the experiment in two bounded parts:
+
+**Part A — Routing contrast discovery**
+
+A short diagnostic run to identify and document actual routing differences under controlled input lengths.
+
+**Part B — Physical execution comparison**
+
+A small set of predetermined, repeatable runs to evaluate physical execution differences under the selected conditions.
+
+Do not automatically launch a large experiment if Part A produces no meaningful contrast.
+
+Commit and push the implementation.
+
+I will clone or fetch the exact commit on Kaggle and execute the supplied commands manually.
+
+Return the evidence ZIP so you can inspect the real outputs before deciding the next step.
+
+Do not execute GPU experiments yourself.
+
+## 9. Deliverables
+
+Respond in Turkish with:
+
+1. The precise experimental hypothesis.
+2. Controlled variables and remaining confounders.
+3. The proposed minimal experiment matrix.
+4. What new code/instrumentation is needed.
+5. How execution timing will be measured and qualified.
+6. Acceptance, failure and inconclusive criteria.
+7. Git commit and exact Kaggle execution commands.
+8. The evidence files I should return.
+
+Prioritize a small physical experiment that answers a new scientific question.
+
+**The most important outcome is identifying which MoE-specific physical dependencies must be preserved in our state-transition representation, not simply demonstrating a difference in latency between two prompts.**

@@ -1,0 +1,189 @@
+[
+  {
+    "source": "/Users/ayberk/Downloads/moe-capacity-smoke-20261126T183753Z-ee0cfcf2.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/moe-capacity-smoke-20261126T183753Z-ee0cfcf2.zip",
+    "sha256": "de067208ab3106142fe4d801c8771401678f35559da6abe861edeee7630ceee5",
+    "bytes": 2969198,
+    "zip_entries": 91,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/moe-comm-20261121T221312Z-3bde775e.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/moe-comm-20261121T221312Z-3bde775e.zip",
+    "sha256": "af4c9552e33505fa4ba97b3d5f8e655b61cdfd3ca6dd781f283ea924ef930cce",
+    "bytes": 1504567,
+    "zip_entries": 26,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/moe-env-20261121T204307Z-a7ff0841.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/moe-env-20261121T204307Z-a7ff0841.zip",
+    "sha256": "9ee3260f883353721ddfae0b69761f68dcf4a2612098cd4290553f36356e5afe",
+    "bytes": 13563,
+    "zip_entries": 32,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/moe-kernel-20261121T214329Z-7706125c.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/moe-kernel-20261121T214329Z-7706125c.zip",
+    "sha256": "0dfecc0f95b55864714f26a2044cbfd0833e4a1ee919e41c9165e9e7bcf7ea47",
+    "bytes": 1486374,
+    "zip_entries": 18,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/moe-load-20261123T170150Z-e65b60bf.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/moe-load-20261123T170150Z-e65b60bf.zip",
+    "sha256": "2c88c18c1819493a8f2e309028a25f1546dbbb500c08b3a2cf1573a3855fb40f",
+    "bytes": 1638893,
+    "zip_entries": 78,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/moe-load-sensitivity-20261123T180709Z-c32dd920.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/moe-load-sensitivity-20261123T180709Z-c32dd920.zip",
+    "sha256": "30be2d820291e0ac92bf0340a9ee2cb91ccd19d83967f7b363d9fa47cf591985",
+    "bytes": 2484807,
+    "zip_entries": 165,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/moe-model-20261122T081958Z-585359fe.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/moe-model-20261122T081958Z-585359fe.zip",
+    "sha256": "eb75ee3b092313effa3ec16cf0f11227b8b7fc21d4dab41d44cb02fa8ec3fe87",
+    "bytes": 2285449,
+    "zip_entries": 51,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/moe-observation-20261122T164710Z-5ebcfc6e.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/moe-observation-20261122T164710Z-5ebcfc6e.zip",
+    "sha256": "9f1256a2a236753b6976051af7c5c95b0bf6400161298689dd0c88ef90694966",
+    "bytes": 2481897,
+    "zip_entries": 68,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/moe-routing-compare-20261122T175813Z-36ca5850.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/moe-routing-compare-20261122T175813Z-36ca5850.zip",
+    "sha256": "a4d40a67bf31b01a2c5de699bdfcdad4f8ccc7c49ec9e2da89f12c13448a2771",
+    "bytes": 4730998,
+    "zip_entries": 158,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/moe-routing-discover-20261122T174832Z-3787d471.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/moe-routing-discover-20261122T174832Z-3787d471.zip",
+    "sha256": "f8fc0d3577eb589e3bcd6f004bcd5abda8e9b0ef58464da09c280541d631b940",
+    "bytes": 3907938,
+    "zip_entries": 99,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/moe-runtime-20261121T210750Z-1d519346.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/moe-runtime-20261121T210750Z-1d519346.zip",
+    "sha256": "d58dd1416e8fbc20105f82e2b6dd8d418fcb2c3ec7c615ed8445a9ca207e2772",
+    "bytes": 635251,
+    "zip_entries": 61,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/moe-runtime-20261121T212403Z-5a9e8e9a.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/moe-runtime-20261121T212403Z-5a9e8e9a.zip",
+    "sha256": "b37a822e0a89fdf7411c0d06d4c6b779064f267d97460afd8f44caa813699e92",
+    "bytes": 1280814,
+    "zip_entries": 93,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/moe-storage-20261122T074215Z-763f1ffd.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/moe-storage-20261122T074215Z-763f1ffd.zip",
+    "sha256": "9c766032a07c8bb0829e1edf1812ead62783e5d0c6b8446c703efb56487fda58",
+    "bytes": 3051,
+    "zip_entries": 4,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/kaggle-1525-t4-bootstrap-retry-evidence (1).zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/kaggle-1525-t4-bootstrap-retry-evidence (1).zip",
+    "sha256": "980c5f9fc0429d3ef0c61d0f48502686eb0f4da8c5366f3782ce7038847045ec",
+    "bytes": 641256,
+    "zip_entries": 23,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/kaggle-1525-t4-bootstrap-retry-evidence.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/kaggle-1525-t4-bootstrap-retry-evidence.zip",
+    "sha256": "980c5f9fc0429d3ef0c61d0f48502686eb0f4da8c5366f3782ce7038847045ec",
+    "bytes": 641256,
+    "zip_entries": 23,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/kaggle-1525-t4-cuda-import-evidence.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/kaggle-1525-t4-cuda-import-evidence.zip",
+    "sha256": "f39ca07989c395ae7bf276db26ce3cb8071691d5f225e1dfd8b0a98565d3ae7f",
+    "bytes": 685024,
+    "zip_entries": 43,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  },
+  {
+    "source": "/Users/ayberk/Downloads/kaggle-1525-t4-evidence.zip",
+    "local_archive": "docs/research/moe-autoscaling/archive/local-only/evidence-zips/kaggle-1525-t4-evidence.zip",
+    "sha256": "489971fbcc6b28c69e62e983537861527e7257e005d4d83026d525ad786d6b77",
+    "bytes": 26436,
+    "zip_entries": 17,
+    "crc_status": "PASS",
+    "bad_member": null,
+    "inner_sha_manifest_reverified_here": false,
+    "note": "Container integrity/hash preservation only; scientific result uses retained audit and raw evidence, not CRC alone."
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "renderplans_exit": 0,
+  "guarded_offline_renderplans_exit": 0,
+  "kustomize_exit": 0,
+  "nine_assertion_groups_exit": 0,
+  "plan_inspection_exit": 0,
+  "schema_validation": "NOT TESTED",
+  "source_modified": false,
+  "initial_failed_acquisitions": {
+    "uv_bootstrap_exit": 1,
+    "python_install_exit": 1,
+    "renderer_dependencies_exit": 2
+  },
+  "successful_acquisition_after_escalation": true,
+  "run_path_validation": "source-derived selection only, no lifecycle execution",
+  "M1-002": "IN_PROGRESS",
+  "G0": "unapproved"
+}

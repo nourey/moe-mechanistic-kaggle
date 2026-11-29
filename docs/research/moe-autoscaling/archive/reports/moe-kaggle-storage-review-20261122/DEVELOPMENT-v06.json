@@ -1,0 +1,33 @@
+{
+  "checked_utc": "2026-11-22T08:18:15.604898+00:00",
+  "tag": "olmoe-v0.6.0",
+  "commit": "cbed9137d07c7d2a68ba55b655273d297eb5b66b",
+  "github_head_verified": "cbed9137d07c7d2a68ba55b655273d297eb5b66b",
+  "github_annotated_tag_target_verified": "cbed9137d07c7d2a68ba55b655273d297eb5b66b",
+  "local_tests": {
+    "PASS": 54,
+    "FAIL": 0
+  },
+  "validation": [
+    "Python and ready-cell AST",
+    "EngineArgs fields checked against pinned native source",
+    "ProfilerConfig fields checked",
+    "git diff --check"
+  ],
+  "files": [
+    "README.md",
+    "model-qualification.json",
+    "model_observer.py",
+    "model_qualify.py",
+    "native_model.py",
+    "runtime-lock.txt",
+    "tests/test_model_qualification.py"
+  ],
+  "old_source_unchanged_except_README": true,
+  "GPU_model_execution": "NOT_EXECUTED; awaiting user Kaggle run",
+  "runtime_lock_packages": 199,
+  "model_revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+  "model_bytes": 13841130907,
+  "D_and_E_scope": "Native residency then conditional two-request generation; no full scheduler/request KV ledger",
+  "raw_uploaded_evidence_publicly_pushed": false
+}

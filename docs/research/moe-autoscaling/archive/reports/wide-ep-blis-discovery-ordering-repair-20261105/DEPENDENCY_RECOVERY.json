@@ -1,0 +1,39 @@
+{
+  "sources": [
+    "https://proxy.golang.org",
+    "sum.golang.org"
+  ],
+  "verified_against_unchanged_go_sum": true,
+  "artifacts": [
+    {
+      "source": "/private/tmp/wide-ep-discovery-ordering-repair-20261105/acquired/cache/download/github.com/onsi/ginkgo/v2/@v/v2.31.0.info",
+      "destination": "/private/tmp/wide-ep-discovery-witness-20261105/modcache/cache/download/github.com/onsi/ginkgo/v2/@v/v2.31.0.info",
+      "sha256": "c9fba2f0d5c9536080a2d3726d7f34f954db6855cf6cd452714ca829dec472bb"
+    },
+    {
+      "source": "/private/tmp/wide-ep-discovery-ordering-repair-20261105/acquired/cache/download/github.com/onsi/ginkgo/v2/@v/v2.31.0.mod",
+      "destination": "/private/tmp/wide-ep-discovery-witness-20261105/modcache/cache/download/github.com/onsi/ginkgo/v2/@v/v2.31.0.mod",
+      "sha256": "b4dfa28221978abd453802855249e8a72b63a3f198d192196916f5c5669fe9ee"
+    },
+    {
+      "source": "/private/tmp/wide-ep-discovery-ordering-repair-20261105/acquired/cache/download/github.com/onsi/ginkgo/v2/@v/v2.31.0.zip",
+      "destination": "/private/tmp/wide-ep-discovery-witness-20261105/modcache/cache/download/github.com/onsi/ginkgo/v2/@v/v2.31.0.zip",
+      "sha256": "1a75e85b023fbd5f26c123ea9a9e5521409ed15e50cb6ef9cf774cea3d3243f5"
+    },
+    {
+      "source": "/private/tmp/wide-ep-discovery-ordering-repair-20261105/acquired/cache/download/github.com/onsi/gomega/@v/v1.42.1.info",
+      "destination": "/private/tmp/wide-ep-discovery-witness-20261105/modcache/cache/download/github.com/onsi/gomega/@v/v1.42.1.info",
+      "sha256": "1f1ed797966252585e3ff358e54441f55551c6f7ac01dba8043a0e29be94538b"
+    },
+    {
+      "source": "/private/tmp/wide-ep-discovery-ordering-repair-20261105/acquired/cache/download/github.com/onsi/gomega/@v/v1.42.1.mod",
+      "destination": "/private/tmp/wide-ep-discovery-witness-20261105/modcache/cache/download/github.com/onsi/gomega/@v/v1.42.1.mod",
+      "sha256": "e127ae6328337708b529a3383b9f3290a36c3e4e7f3afc51a7c017f4eb0f4cd8"
+    },
+    {
+      "source": "/private/tmp/wide-ep-discovery-ordering-repair-20261105/acquired/cache/download/github.com/onsi/gomega/@v/v1.42.1.zip",
+      "destination": "/private/tmp/wide-ep-discovery-witness-20261105/modcache/cache/download/github.com/onsi/gomega/@v/v1.42.1.zip",
+      "sha256": "1ea45c06ef1506ec317ec28bb88fe604cad5bcefb7df2be3cd8e81b50cf6d241"
+    }
+  ]
+}

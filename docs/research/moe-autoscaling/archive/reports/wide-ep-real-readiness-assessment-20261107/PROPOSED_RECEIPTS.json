@@ -1,0 +1,434 @@
+{
+  "scope": "Six proposed-schema projections of retained Real E0 CPU metadata. Fixture UIDs and addresses. No network probe, engine response or runtime attestation.",
+  "receiptTimeLimitation": "The original GET /status did not publish an evidence observation time or expiry. The manifest observation time is not reused as a readiness timestamp.",
+  "source": {
+    "path": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/wide-ep-real-bootstrap-20261107/BOOTSTRAP_RECEIPTS_NORMAL.json",
+    "sha256": "f203b807fda921ce6ee830455fa5a59c7936d7563306aa3108e137d1128b6b3a",
+    "test": "TestRealBootstrapE0NOCHANGE/prefill-first",
+    "line": 1950
+  },
+  "ranks": [
+    {
+      "schemaVersion": "wide-ep-readiness/v1-proposal",
+      "exampleOnly": true,
+      "researchRun": "cpu-example-20261107",
+      "authorityIncarnation": "real-535AIVI47FIC2PRFOYUT3235OI",
+      "pool": {
+        "namespace": "research",
+        "name": "wide-ep"
+      },
+      "group": "P",
+      "generation": 4,
+      "pod": {
+        "namespace": "research",
+        "name": "p",
+        "uid": "10000000-0000-4000-8000-000000000001"
+      },
+      "rank": {
+        "index": 0,
+        "endpointID": "p-rank-0",
+        "routerAddress": "ADDRESS_562ae54e8151:8000"
+      },
+      "configuredServingEndpoint": "ADDRESS_562ae54e8151:8000",
+      "verifiedServingEndpoint": null,
+      "frontendProcessIncarnation": null,
+      "engineCoreIncarnation": null,
+      "clockDomain": null,
+      "probeNonce": null,
+      "validForAdmission": false,
+      "levels": {
+        "discoveryIdentity": {
+          "state": "VERIFIED",
+          "reason": "EXACT_METADATA_AT_LOCAL_FIXTURE_GENERATION",
+          "source": "runner datastore and operator fixture manifest",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "endpointAndEngineIncarnation": {
+          "state": "UNVERIFIED",
+          "reason": "NO_SUPPORTED_RANK_TO_ENGINE_INCARNATION_RECEIPT",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "engineServing": {
+          "state": "UNVERIFIED",
+          "reason": "NO_AUTHORITATIVE_SERVING_OBSERVATION",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "groupEPExecution": {
+          "state": "UNVERIFIED",
+          "reason": "NOT_EXERCISED",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "remoteKVTransfer": {
+          "state": "UNVERIFIED",
+          "reason": "NOT_EXERCISED",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "schemaVersion": "wide-ep-readiness/v1-proposal",
+      "exampleOnly": true,
+      "researchRun": "cpu-example-20261107",
+      "authorityIncarnation": "real-535AIVI47FIC2PRFOYUT3235OI",
+      "pool": {
+        "namespace": "research",
+        "name": "wide-ep"
+      },
+      "group": "P",
+      "generation": 4,
+      "pod": {
+        "namespace": "research",
+        "name": "p",
+        "uid": "10000000-0000-4000-8000-000000000001"
+      },
+      "rank": {
+        "index": 1,
+        "endpointID": "p-rank-1",
+        "routerAddress": "ADDRESS_562ae54e8151:8001"
+      },
+      "configuredServingEndpoint": "ADDRESS_562ae54e8151:8001",
+      "verifiedServingEndpoint": null,
+      "frontendProcessIncarnation": null,
+      "engineCoreIncarnation": null,
+      "clockDomain": null,
+      "probeNonce": null,
+      "validForAdmission": false,
+      "levels": {
+        "discoveryIdentity": {
+          "state": "VERIFIED",
+          "reason": "EXACT_METADATA_AT_LOCAL_FIXTURE_GENERATION",
+          "source": "runner datastore and operator fixture manifest",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "endpointAndEngineIncarnation": {
+          "state": "UNVERIFIED",
+          "reason": "NO_SUPPORTED_RANK_TO_ENGINE_INCARNATION_RECEIPT",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "engineServing": {
+          "state": "UNVERIFIED",
+          "reason": "NO_AUTHORITATIVE_SERVING_OBSERVATION",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "groupEPExecution": {
+          "state": "UNVERIFIED",
+          "reason": "NOT_EXERCISED",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "remoteKVTransfer": {
+          "state": "UNVERIFIED",
+          "reason": "NOT_EXERCISED",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "schemaVersion": "wide-ep-readiness/v1-proposal",
+      "exampleOnly": true,
+      "researchRun": "cpu-example-20261107",
+      "authorityIncarnation": "real-535AIVI47FIC2PRFOYUT3235OI",
+      "pool": {
+        "namespace": "research",
+        "name": "wide-ep"
+      },
+      "group": "D1",
+      "generation": 4,
+      "pod": {
+        "namespace": "research",
+        "name": "d1",
+        "uid": "10000000-0000-4000-8000-000000000002"
+      },
+      "rank": {
+        "index": 0,
+        "endpointID": "d1-rank-0",
+        "routerAddress": "ADDRESS_cbb122b02f23:8000"
+      },
+      "configuredServingEndpoint": "localhost:8200",
+      "verifiedServingEndpoint": null,
+      "frontendProcessIncarnation": null,
+      "engineCoreIncarnation": null,
+      "clockDomain": null,
+      "probeNonce": null,
+      "validForAdmission": false,
+      "levels": {
+        "discoveryIdentity": {
+          "state": "VERIFIED",
+          "reason": "EXACT_METADATA_AT_LOCAL_FIXTURE_GENERATION",
+          "source": "runner datastore and operator fixture manifest",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "endpointAndEngineIncarnation": {
+          "state": "UNVERIFIED",
+          "reason": "NO_SUPPORTED_RANK_TO_ENGINE_INCARNATION_RECEIPT",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "engineServing": {
+          "state": "UNVERIFIED",
+          "reason": "NO_AUTHORITATIVE_SERVING_OBSERVATION",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "groupEPExecution": {
+          "state": "UNVERIFIED",
+          "reason": "NOT_EXERCISED",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "remoteKVTransfer": {
+          "state": "UNVERIFIED",
+          "reason": "NOT_EXERCISED",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "schemaVersion": "wide-ep-readiness/v1-proposal",
+      "exampleOnly": true,
+      "researchRun": "cpu-example-20261107",
+      "authorityIncarnation": "real-535AIVI47FIC2PRFOYUT3235OI",
+      "pool": {
+        "namespace": "research",
+        "name": "wide-ep"
+      },
+      "group": "D1",
+      "generation": 4,
+      "pod": {
+        "namespace": "research",
+        "name": "d1",
+        "uid": "10000000-0000-4000-8000-000000000002"
+      },
+      "rank": {
+        "index": 1,
+        "endpointID": "d1-rank-1",
+        "routerAddress": "ADDRESS_cbb122b02f23:8001"
+      },
+      "configuredServingEndpoint": "localhost:8201",
+      "verifiedServingEndpoint": null,
+      "frontendProcessIncarnation": null,
+      "engineCoreIncarnation": null,
+      "clockDomain": null,
+      "probeNonce": null,
+      "validForAdmission": false,
+      "levels": {
+        "discoveryIdentity": {
+          "state": "VERIFIED",
+          "reason": "EXACT_METADATA_AT_LOCAL_FIXTURE_GENERATION",
+          "source": "runner datastore and operator fixture manifest",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "endpointAndEngineIncarnation": {
+          "state": "UNVERIFIED",
+          "reason": "NO_SUPPORTED_RANK_TO_ENGINE_INCARNATION_RECEIPT",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "engineServing": {
+          "state": "UNVERIFIED",
+          "reason": "NO_AUTHORITATIVE_SERVING_OBSERVATION",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "groupEPExecution": {
+          "state": "UNVERIFIED",
+          "reason": "NOT_EXERCISED",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "remoteKVTransfer": {
+          "state": "UNVERIFIED",
+          "reason": "NOT_EXERCISED",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "schemaVersion": "wide-ep-readiness/v1-proposal",
+      "exampleOnly": true,
+      "researchRun": "cpu-example-20261107",
+      "authorityIncarnation": "real-535AIVI47FIC2PRFOYUT3235OI",
+      "pool": {
+        "namespace": "research",
+        "name": "wide-ep"
+      },
+      "group": "D2",
+      "generation": 4,
+      "pod": {
+        "namespace": "research",
+        "name": "d2",
+        "uid": "10000000-0000-4000-8000-000000000003"
+      },
+      "rank": {
+        "index": 0,
+        "endpointID": "d2-rank-0",
+        "routerAddress": "ADDRESS_4e50f98a756e:8000"
+      },
+      "configuredServingEndpoint": "localhost:8200",
+      "verifiedServingEndpoint": null,
+      "frontendProcessIncarnation": null,
+      "engineCoreIncarnation": null,
+      "clockDomain": null,
+      "probeNonce": null,
+      "validForAdmission": false,
+      "levels": {
+        "discoveryIdentity": {
+          "state": "VERIFIED",
+          "reason": "EXACT_METADATA_AT_LOCAL_FIXTURE_GENERATION",
+          "source": "runner datastore and operator fixture manifest",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "endpointAndEngineIncarnation": {
+          "state": "UNVERIFIED",
+          "reason": "NO_SUPPORTED_RANK_TO_ENGINE_INCARNATION_RECEIPT",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "engineServing": {
+          "state": "UNVERIFIED",
+          "reason": "NO_AUTHORITATIVE_SERVING_OBSERVATION",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "groupEPExecution": {
+          "state": "UNVERIFIED",
+          "reason": "NOT_EXERCISED",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "remoteKVTransfer": {
+          "state": "UNVERIFIED",
+          "reason": "NOT_EXERCISED",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        }
+      }
+    },
+    {
+      "schemaVersion": "wide-ep-readiness/v1-proposal",
+      "exampleOnly": true,
+      "researchRun": "cpu-example-20261107",
+      "authorityIncarnation": "real-535AIVI47FIC2PRFOYUT3235OI",
+      "pool": {
+        "namespace": "research",
+        "name": "wide-ep"
+      },
+      "group": "D2",
+      "generation": 4,
+      "pod": {
+        "namespace": "research",
+        "name": "d2",
+        "uid": "10000000-0000-4000-8000-000000000003"
+      },
+      "rank": {
+        "index": 1,
+        "endpointID": "d2-rank-1",
+        "routerAddress": "ADDRESS_4e50f98a756e:8001"
+      },
+      "configuredServingEndpoint": "localhost:8201",
+      "verifiedServingEndpoint": null,
+      "frontendProcessIncarnation": null,
+      "engineCoreIncarnation": null,
+      "clockDomain": null,
+      "probeNonce": null,
+      "validForAdmission": false,
+      "levels": {
+        "discoveryIdentity": {
+          "state": "VERIFIED",
+          "reason": "EXACT_METADATA_AT_LOCAL_FIXTURE_GENERATION",
+          "source": "runner datastore and operator fixture manifest",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "endpointAndEngineIncarnation": {
+          "state": "UNVERIFIED",
+          "reason": "NO_SUPPORTED_RANK_TO_ENGINE_INCARNATION_RECEIPT",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "engineServing": {
+          "state": "UNVERIFIED",
+          "reason": "NO_AUTHORITATIVE_SERVING_OBSERVATION",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "groupEPExecution": {
+          "state": "UNVERIFIED",
+          "reason": "NOT_EXERCISED",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        },
+        "remoteKVTransfer": {
+          "state": "UNVERIFIED",
+          "reason": "NOT_EXERCISED",
+          "source": "unavailable",
+          "observedAt": null,
+          "expiresAt": null
+        }
+      }
+    }
+  ],
+  "proposedClassificationExamples": [
+    {
+      "scenario": "Fresh sidecar GET /health returns HTTP 200",
+      "signal": "OBSERVED",
+      "engineServing": "UNVERIFIED",
+      "reason": "SIDECAR_LOCAL_HEALTH_ONLY"
+    },
+    {
+      "scenario": "Engine response finishes after the collector monotonic deadline",
+      "signal": "EXPIRED",
+      "engineServing": "EXPIRED",
+      "reason": "MAX_AGE_EXCEEDED"
+    },
+    {
+      "scenario": "Authenticated reply has the same Pod UID but a different engine nonce",
+      "signal": "REJECTED",
+      "engineServing": "UNVERIFIED",
+      "reason": "ENGINE_INCARNATION_CHANGED"
+    },
+    {
+      "scenario": "Datastore applies a new G during collection",
+      "signal": "REJECTED",
+      "engineServing": "UNVERIFIED",
+      "reason": "DISCOVERY_CHANGED_DURING_OBSERVATION"
+    }
+  ]
+}

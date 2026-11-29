@@ -1,0 +1,239 @@
+# Execute M0-003 — Endpoint, Transfer and Group-Observation Contracts
+
+M0-001 and M0-002 have been VALIDATED within their bounded source/CPU feasibility scopes.
+
+**M0-003 is now approved for execution only.**
+
+Read the persistent project documentation first:
+
+- `docs/research/wide-ep-blis/ROADMAP.md`
+- `docs/research/wide-ep-blis/TASKS.md`
+- `docs/research/wide-ep-blis/DECISIONS.md`
+- `docs/research/wide-ep-blis/EVIDENCE.md`
+
+Follow the existing M0-003 task definition and acceptance criteria.
+
+Do not begin M0-004 or implementation work.
+
+## Objective
+
+Define precise, source-backed contracts connecting the proposed real GPU deployment to the BLIS simulation environment.
+
+Our candidate stack is:
+
+- Qwen3-30B-A3B BF16.
+- Real vLLM 0.31.0.
+- BLIS compatibility engine 0.31.0.
+- One prefill group P, two decode groups D1 and D2.
+- TP1/PP1/DP2/EP2 per group.
+- Two ranks per group, six GPUs in total.
+- D2 initially loaded and ready, but excluded from routing.
+
+This configuration remains PROPOSED, not approved as a working GPU deployment.
+
+The primary concern is **behavioral and observational equivalence** between real GPU inference and BLIS.
+
+## 1. Group, rank and endpoint identity
+
+Determine how the real system and BLIS represent:
+
+- Model and revision identity.
+- Prefill versus decode role.
+- Serving-group identity.
+- DP rank and EP membership.
+- Pod and GPU placement.
+- Rank-level HTTP endpoints.
+- Group coordinators.
+- EPP endpoint discovery.
+
+Specify a canonical mapping:
+
+`ServingGroup → ranks → routed endpoints`
+
+For P, D1 and D2, explain how every group and rank can be identified unambiguously in both environments.
+
+Identify existing identity fields and any missing mappings.
+
+Do not confuse two decode groups with increasing one group's DP or EP degree.
+
+## 2. Readiness and routing eligibility
+
+Investigate how real llm-d and BLIS determine when an endpoint can receive traffic.
+
+Distinguish:
+
+- GPU resources allocated.
+- Model loaded.
+- Rank initialized.
+- Complete group ready.
+- Endpoint discovered.
+- Group eligible for routing.
+- First request dispatched.
+- First request completed.
+
+Determine whether current EPP behavior provides a group-wide readiness barrier or whether such coordination must be implemented separately.
+
+For the first warm-activation experiment, all D2 ranks must become eligible together.
+
+Verify how this could be represented in BLIS without incorrectly exposing partially initialized groups.
+
+## 3. Prefill/decode KV transfer contract
+
+Trace the real vLLM 0.31.0 P/D KV-transfer path and the corresponding BLIS compatibility implementation.
+
+Identify:
+
+- Request identity across prefill and decode.
+- Destination selection.
+- KV reservation.
+- Transfer initialization.
+- Transfer completion.
+- NIXL addressing and side-channel ports.
+- Remote KV availability.
+- Waiting and blocked states.
+- Transfer failures.
+- Retry or fallback behavior.
+- Request and transfer ownership.
+
+Determine whether current BLIS state transitions reproduce the relevant vLLM semantics.
+
+Clearly separate state-machine correctness from physical transfer-time accuracy.
+
+Explain how D2 activation should affect new transfers and why previously assigned requests/transfers must retain their bindings unless the real system explicitly migrates them.
+
+## 4. Runtime metrics and observation contract
+
+Identify the exact real-vLLM and BLIS observation sources for:
+
+- Total waiting requests.
+- Capacity waiting.
+- Deferred waiting.
+- Running requests.
+- KV utilization and available blocks.
+- Preemptions.
+- EPP in-flight requests.
+- Per-rank scheduling and activity.
+- Request routing decisions.
+- Prefill/decode transfer waiting.
+- TTFT, TPOT and request completion.
+- Group readiness and eligibility.
+
+For each observation specify:
+
+- Metric name or instrumentation source.
+- Required labels.
+- Rank/group/role granularity.
+- Units and aggregation semantics.
+- Event timestamp versus publication timestamp.
+- Collection frequency and possible staleness.
+- BLIS equivalent.
+- Known semantic differences.
+- Additional instrumentation required.
+
+Do not invent metrics that the selected vLLM version does not expose.
+
+Specifically verify whether capacity/deferred waiting can be reproduced faithfully.
+
+Distinguish EPP in-flight **request** count from token-in-flight metrics.
+
+## 5. Physical topology and communication
+
+Compare the observation and transfer contracts for:
+
+A. Six GPUs on one host.
+
+B. Three hosts with two GPUs each.
+
+C. Two hosts with D1 and D2 colocated.
+
+Determine which parts of the contract are topology-independent and which depend on placement, NIC contention, GPU interconnects, NIXL transport and communication costs.
+
+**Do not select the physical GPU topology merely because current BLIS code supports it more conveniently.**
+
+Identify what changes BLIS would require to represent a different topology faithfully.
+
+Keep the difference between intra-group EP communication and inter-group P/D KV transfer explicit.
+
+## 6. Warm D2 activation invariants
+
+Define exact correctness requirements for our initial P+D1 versus P+D1+D2 experiment.
+
+At minimum:
+
+- D1 and D2 remain independent groups.
+- All ranks retain their assigned group identities.
+- D2 is fully initialized before activation.
+- D2 receives no inference requests while ineligible.
+- Group activation exposes all D2 endpoints consistently.
+- New requests can reach D2 after activation.
+- Existing requests remain correctly assigned.
+- KV reservations and transfers remain consistent.
+- Queue and KV state are independent between decode groups.
+- Request accounting remains conserved.
+- No artificial throughput multiplier substitutes for actual scheduling.
+- Activation does not automatically move existing KV state or backlog.
+
+Define which invariants can be tested with CPU-only simulation and which require actual GPU qualification.
+
+## 7. Required deliverables
+
+Produce:
+
+### A. Endpoint and identity contract
+
+A clear mapping of serving groups, ranks, endpoints and roles between vLLM, EPP and BLIS.
+
+### B. KV-transfer state-machine comparison
+
+Real vLLM versus BLIS, including missing or approximate behaviors.
+
+### C. Metric equivalence matrix
+
+Exact mappings, aggregation rules, fidelity gaps and instrumentation requirements.
+
+### D. Warm-activation contract
+
+The behavioral requirements that M2a must eventually implement.
+
+### E. Topology sensitivity assessment
+
+What changes between single-node and multi-node layouts, and what current BLIS cannot represent.
+
+### F. Implementation-impact inventory
+
+Identify source files/modules likely to require changes later, but do not implement them.
+
+### G. M0-003 acceptance checklist
+
+Provide evidence for every completed acceptance criterion and explicitly identify unresolved blockers.
+
+### H. Recommendation for M0-004
+
+State whether enough information is available to select our bounded fidelity domain and what decisions still require approval.
+
+## 8. Persistent tracking
+
+Update:
+
+- TASKS.md
+- EVIDENCE.md
+- DECISIONS.md
+- ROADMAP.md
+
+Record exact source references, revisions, verified contracts and unresolved limitations.
+
+Keep all architecture choices PROPOSED unless explicitly approved.
+
+If justified, execute narrowly scoped existing CPU tests. Report exactly what was executed, including failures.
+
+## Constraints
+
+This is a read-only source investigation plus documentation task.
+
+Do not modify simulator or serving source code.
+
+Do not run GPU experiments, commit, push, open PRs, or begin M0-004.
+
+Only mark M0-003 VALIDATED if the documented acceptance criteria are met.
+
+Finish with a concise Turkish summary and stop for external review.

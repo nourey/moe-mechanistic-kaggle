@@ -1,0 +1,16 @@
+{
+  "host/cmd/wide_ep_blis_static_topology_test.go": [
+    "TestWideEPStaticQwenHostedE0ResidentExclusion"
+  ],
+  "host/sim/llmd/hosted_eligibility_test.go": [
+    "TestHostedE0D1LossFailsClosedWithoutD2Fallback",
+    "TestHostedE0GatewayBootstrapRefusals",
+    "TestHostedE0GatewayRoutingProgressAndReplay"
+  ],
+  "router/pkg/embed/hosted_eligibility_test.go": [
+    "TestHostedE0ActualLoaderAndRouting",
+    "TestHostedE0BootstrapAndClosureRefusals",
+    "TestHostedE0D2WitnessAndDiscoveryInvalidation",
+    "TestHostedE0NewIncarnationStartsAtZero"
+  ]
+}

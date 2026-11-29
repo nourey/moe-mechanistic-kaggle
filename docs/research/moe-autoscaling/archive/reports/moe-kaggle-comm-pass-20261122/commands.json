@@ -1,0 +1,15 @@
+[
+  {
+    "label": "two-rank-NCCL",
+    "argv": [
+      "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/bin/python",
+      "-B",
+      "/kaggle/working/moe-mechanistic-kaggle-nccl-v0.4.0/nccl_check.py",
+      "--coordinator",
+      "/kaggle/working/moe-comm-20261121T221312Z-3bde775e"
+    ],
+    "started_utc": "2026-11-21T22:13:12.825460+00:00",
+    "exit_code": 0,
+    "timed_out": false
+  }
+]

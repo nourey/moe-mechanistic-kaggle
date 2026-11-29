@@ -1,0 +1,12 @@
+{
+  "base_dir": "/Users/ayberk/dev/llm-d-benchmark",
+  "values_file": {
+    "path": "/Users/ayberk/dev/llm-d-benchmark/config/templates/values/defaults.yaml"
+  },
+  "template_dir": {
+    "path": "/Users/ayberk/dev/llm-d-benchmark/config/templates/jinja"
+  },
+  "scenario_file": {
+    "path": "/Users/ayberk/dev/llm-d-benchmark/config/scenarios/research/wide-ep-blis.yaml"
+  }
+}

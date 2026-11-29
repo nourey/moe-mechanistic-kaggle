@@ -1,0 +1,15 @@
+{
+  "status": "BLOCKED",
+  "package_sha256": "951b0d6b2ed44d1f13b71a7b2ac95eef7b7597e763239c049756485085fa1c2f",
+  "package_verified_unchanged": true,
+  "checked": {
+    "kaggle_cli_on_path": false,
+    "kaggle_or_kagglehub_import_in_checked_local_interpreters": false,
+    "standard_kaggle_credential_environment_or_files": "not found (presence checks only)",
+    "connected_authenticated_kaggle_browser_or_api": "unavailable in this session"
+  },
+  "probe": "not executed",
+  "runtime": "not executed",
+  "smoke": "not executed",
+  "gpu_availability": "unverified"
+}

@@ -1,0 +1,7 @@
+{
+  "original_source_sha256": "8b03234fe64e6cc6954f386e09e06405d7a9bac501ebd19dd7e57d8db8ebc412",
+  "changes": {
+    "order": "remove constructor rejection of after-guard filters",
+    "selection-fence": "release discovery read fence before profile filters and picker"
+  }
+}

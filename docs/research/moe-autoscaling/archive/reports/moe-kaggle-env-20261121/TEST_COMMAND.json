@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.13/bin/python3.13",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "cwd": "/Users/ayberk/dev/moe-mechanistic-kaggle",
+  "exit_code": 0,
+  "stdout": "tests-01.stdout",
+  "stderr": "tests-01.stderr",
+  "scope": "CPU tests with explicit synthetic command responses only; no actual Kaggle or GPU tests."
+}

@@ -1,0 +1,3220 @@
+{
+  "status": "PASS_OFFLINE_RECONSTRUCTION",
+  "causal_effect": "PARTIAL_NOT_STABLE_ACROSS_OBSERVER_POLICIES",
+  "archive": {
+    "sha256": "30be2d820291e0ac92bf0340a9ee2cb91ccd19d83967f7b363d9fa47cf591985",
+    "files": 165,
+    "manifest_verified": 164,
+    "crc": "PASS"
+  },
+  "source": {
+    "commit": "18b255594a6a1037c9c3d3e6f183ee5c4090348d",
+    "source_files": 24,
+    "native_base": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
+    "native_files_per_cell": 23,
+    "runtime_lock": "3713cff8f0c02e5e5c77d5b0ec5271c9c4cf565aea50583d08f86387f6f2e558",
+    "nested_manifest": 36
+  },
+  "gpu_inventory": "GPU-f06f4c3a-4ef0-1bda-901c-0faff7505afd, Tesla T4, 15360, 14912, 580.178.04\nGPU-72e2ced0-75aa-6a09-81ad-f22780993687, Tesla T4, 15360, 14912, 580.178.04\n",
+  "cells": [
+    {
+      "name": "seq4_observed",
+      "status": "PASS_RECONSTRUCTED",
+      "stage_checks": [
+        {
+          "stage": "warmup",
+          "requests": 16,
+          "native_owners": "PASS",
+          "full_native_accounting": "PASS",
+          "output_length_histogram": {
+            "8": 16
+          }
+        },
+        {
+          "stage": "trajectory",
+          "requests": 85,
+          "native_owners": "PASS",
+          "full_native_accounting": "PASS",
+          "output_length_histogram": {
+            "8": 85
+          }
+        }
+      ],
+      "requests": 85,
+      "residence_s": {
+        "n": 85,
+        "mean": 11.262935428929412,
+        "median": 9.993234123,
+        "p90": 18.753731214,
+        "p95": 19.500524745,
+        "maximum": 21.353454207,
+        "minimum": 1.960518366
+      },
+      "native_accept_delay_s": {
+        "n": 85,
+        "mean": 0.33523482015294115,
+        "median": 0.326219224,
+        "p90": 0.7833154574000001,
+        "p95": 0.7965793778,
+        "maximum": 1.128210268,
+        "minimum": 0.00264613
+      },
+      "phase_stats": [
+        {
+          "name": "low_initial",
+          "pending_start": 0,
+          "pending_end": 1,
+          "pending_at_sixths": [
+            2,
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "residence_s": {
+            "n": 10,
+            "mean": 3.6250013445000002,
+            "median": 2.1795441540000002,
+            "p90": 6.0488638027,
+            "p95": 7.175144019849998,
+            "maximum": 8.301424237,
+            "minimum": 1.960518366
+          }
+        },
+        {
+          "name": "medium",
+          "pending_start": 1,
+          "pending_end": 10,
+          "pending_at_sixths": [
+            6,
+            9,
+            8,
+            9,
+            9,
+            10
+          ],
+          "residence_s": {
+            "n": 28,
+            "mean": 8.519096972285714,
+            "median": 8.3335317205,
+            "p90": 9.261629988300001,
+            "p95": 9.2640158728,
+            "maximum": 9.689211003,
+            "minimum": 7.845263312
+          }
+        },
+        {
+          "name": "high",
+          "pending_start": 10,
+          "pending_end": 21,
+          "pending_at_sixths": [
+            12,
+            14,
+            16,
+            18,
+            19,
+            21
+          ],
+          "residence_s": {
+            "n": 37,
+            "mean": 15.260883842486486,
+            "median": 15.05331577,
+            "p90": 19.3073159464,
+            "p95": 19.7149969142,
+            "maximum": 21.039523114,
+            "minimum": 9.993234123
+          }
+        },
+        {
+          "name": "low_recovery",
+          "pending_start": 21,
+          "pending_end": 3,
+          "pending_at_sixths": [
+            19,
+            17,
+            14,
+            11,
+            9,
+            3
+          ],
+          "residence_s": {
+            "n": 10,
+            "mean": 11.7912080618,
+            "median": 11.808655791,
+            "p90": 19.699218343800002,
+            "p95": 20.5263362754,
+            "maximum": 21.353454207,
+            "minimum": 2.453814892
+          }
+        }
+      ],
+      "backlog_boundaries": [
+        0,
+        1,
+        10,
+        21,
+        3,
+        0
+      ],
+      "peak_outstanding": 22,
+      "drain_seconds": 2.274154191,
+      "offer_lateness_ms": {
+        "median": 1.045746,
+        "maximum": 3.786012
+      },
+      "kv_capacity_blocks": [
+        2237,
+        2237
+      ],
+      "effective_scheduler": {
+        "max_num_seqs": 4,
+        "max_num_active_seqs": null,
+        "active_requests": 4,
+        "max_num_batched_tokens": 512,
+        "async_scheduling": true,
+        "max_concurrent_batches": 2,
+        "executor_backend": "mp"
+      },
+      "cleanup": "PASS",
+      "warnings": {
+        "sitecustomize_wrapt": 7,
+        "coordinator_out_of_order": 23
+      },
+      "rank_stats": [
+        {
+          "rank": 0,
+          "initial_free": 2236,
+          "minimum_free": 2224,
+          "final_free": 2236,
+          "max_running": 4,
+          "max_waiting": 7,
+          "max_grant_tokens": 35,
+          "native_granted_tokens": 1677
+        },
+        {
+          "rank": 1,
+          "initial_free": 2236,
+          "minimum_free": 2224,
+          "final_free": 2236,
+          "max_running": 4,
+          "max_waiting": 7,
+          "max_grant_tokens": 35,
+          "native_granted_tokens": 1638
+        }
+      ],
+      "accept_to_first_positive_grant_return_s": {
+        "n": 85,
+        "mean": 3.8407011198705883,
+        "median": 1.829513581,
+        "p90": 10.406155196800004,
+        "p95": 11.4016445384,
+        "maximum": 12.899305256,
+        "minimum": 0.000620787
+      },
+      "native_phase_constraints": [
+        {
+          "name": "low_initial",
+          "guard": 0,
+          "boundary": 0,
+          "token_exhausted": 0,
+          "input_exhausted": 0,
+          "refusals": 0
+        },
+        {
+          "name": "medium",
+          "guard": 16,
+          "boundary": 15,
+          "token_exhausted": 0,
+          "input_exhausted": 0,
+          "refusals": 0
+        },
+        {
+          "name": "high",
+          "guard": 58,
+          "boundary": 32,
+          "token_exhausted": 0,
+          "input_exhausted": 0,
+          "refusals": 0
+        },
+        {
+          "name": "low_recovery",
+          "guard": 42,
+          "boundary": 24,
+          "token_exhausted": 0,
+          "input_exhausted": 0,
+          "refusals": 0
+        }
+      ],
+      "samples": [
+        {
+          "ordinal": 1,
+          "phase": "low_initial",
+          "kind": "prefill",
+          "members": 1,
+          "real_rows": 32,
+          "forward_ms": [
+            5033.5087890625,
+            5033.53564453125
+          ],
+          "expert_ms": [
+            4988.046298980713,
+            4643.874164581299
+          ],
+          "dispatch_ms": [
+            2.132927969098091,
+            3.3386880606412888
+          ],
+          "combine_ms": [
+            36.460736621171236,
+            380.10934215784073
+          ]
+        },
+        {
+          "ordinal": 2,
+          "phase": "low_initial",
+          "kind": "mixed",
+          "members": 2,
+          "real_rows": 33,
+          "forward_ms": [
+            891.0806884765625,
+            891.9244995117188
+          ],
+          "expert_ms": [
+            834.5439033508301,
+            858.1779479980469
+          ],
+          "dispatch_ms": [
+            2.04748797044158,
+            1.8135999962687492
+          ],
+          "combine_ms": [
+            51.064416237175465,
+            27.68518314510584
+          ]
+        },
+        {
+          "ordinal": 17,
+          "phase": "low_initial",
+          "kind": "decode",
+          "members": 1,
+          "real_rows": 1,
+          "forward_ms": [
+            149.57373046875,
+            148.71136474609375
+          ],
+          "expert_ms": [
+            117.95628666877747,
+            117.77907264232635
+          ],
+          "dispatch_ms": [
+            1.2593280002474785,
+            0.29337599873542786
+          ],
+          "combine_ms": [
+            27.126655774191022,
+            27.3113277759403
+          ]
+        },
+        {
+          "ordinal": 34,
+          "phase": "low_initial",
+          "kind": "dummy",
+          "members": 0,
+          "real_rows": 0,
+          "forward_ms": [
+            68.90819549560547,
+            68.61417388916016
+          ],
+          "expert_ms": [
+            14.703487992286682,
+            2.5913279745727777
+          ],
+          "dispatch_ms": [
+            4.826111972332001,
+            30.95843142271042
+          ],
+          "combine_ms": [
+            3.7417599707841873,
+            21.26188814640045
+          ]
+        },
+        {
+          "ordinal": 51,
+          "phase": "low_initial",
+          "kind": "decode",
+          "members": 1,
+          "real_rows": 1,
+          "forward_ms": [
+            154.52365112304688,
+            153.65126037597656
+          ],
+          "expert_ms": [
+            126.71759915351868,
+            108.35062444210052
+          ],
+          "dispatch_ms": [
+            1.2879679929465055,
+            0.2934399973601103
+          ],
+          "combine_ms": [
+            23.28384003881365,
+            41.656256107613444
+          ]
+        },
+        {
+          "ordinal": 68,
+          "phase": "low_initial",
+          "kind": "decode",
+          "members": 1,
+          "real_rows": 1,
+          "forward_ms": [
+            144.42239379882812,
+            145.291259765625
+          ],
+          "expert_ms": [
+            125.16729617118835,
+            110.0916793346405
+          ],
+          "dispatch_ms": [
+            0.2949120067059994,
+            1.3272960130125284
+          ],
+          "combine_ms": [
+            15.578208156861365,
+            30.651200095191598
+          ]
+        },
+        {
+          "ordinal": 85,
+          "phase": "low_initial",
+          "kind": "decode",
+          "members": 1,
+          "real_rows": 1,
+          "forward_ms": [
+            141.70559692382812,
+            140.83450317382812
+          ],
+          "expert_ms": [
+            114.14236903190613,
+            121.21596717834473
+          ],
+          "dispatch_ms": [
+            1.2425600178539753,
+            0.2846400048583746
+          ],
+          "combine_ms": [
+            23.06384010333568,
+            15.999647839926183
+          ]
+        },
+        {
+          "ordinal": 102,
+          "phase": "low_initial",
+          "kind": "decode",
+          "members": 1,
+          "real_rows": 1,
+          "forward_ms": [
+            150.02825927734375,
+            150.90130615234375
+          ],
+          "expert_ms": [
+            116.15235209465027,
+            119.169025182724
+          ],
+          "dispatch_ms": [
+            0.2974720001220703,
+            1.3298559859395027
+          ],
+          "combine_ms": [
+            30.200704257003963,
+            27.184095920994878
+          ]
+        },
+        {
+          "ordinal": 119,
+          "phase": "medium",
+          "kind": "mixed",
+          "members": 5,
+          "real_rows": 36,
+          "forward_ms": [
+            902.2054443359375,
+            902.1951904296875
+          ],
+          "expert_ms": [
+            858.1221771240234,
+            868.1534729003906
+          ],
+          "dispatch_ms": [
+            2.3879040330648422,
+            1.100608006119728
+          ],
+          "combine_ms": [
+            37.75456013530493,
+            27.966976080089808
+          ]
+        },
+        {
+          "ordinal": 136,
+          "phase": "medium",
+          "kind": "mixed",
+          "members": 7,
+          "real_rows": 38,
+          "forward_ms": [
+            909.9324951171875,
+            909.9509887695312
+          ],
+          "expert_ms": [
+            861.9808044433594,
+            878.2758140563965
+          ],
+          "dispatch_ms": [
+            1.152000017464161,
+            2.4403840452432632
+          ],
+          "combine_ms": [
+            41.68512035906315,
+            25.136831410229206
+          ]
+        },
+        {
+          "ordinal": 153,
+          "phase": "high",
+          "kind": "mixed",
+          "members": 7,
+          "real_rows": 38,
+          "forward_ms": [
+            917.5859375,
+            917.5794677734375
+          ],
+          "expert_ms": [
+            863.9887390136719,
+            886.252384185791
+          ],
+          "dispatch_ms": [
+            2.0845759958028793,
+            1.1552000045776367
+          ],
+          "combine_ms": [
+            47.2388154193759,
+            25.182176031172276
+          ]
+        },
+        {
+          "ordinal": 170,
+          "phase": "high",
+          "kind": "mixed",
+          "members": 7,
+          "real_rows": 38,
+          "forward_ms": [
+            917.3770751953125,
+            917.4175415039062
+          ],
+          "expert_ms": [
+            865.048770904541,
+            886.1462364196777
+          ],
+          "dispatch_ms": [
+            1.1436480060219765,
+            2.4602560102939606
+          ],
+          "combine_ms": [
+            46.078015737235546,
+            24.709983568638563
+          ]
+        },
+        {
+          "ordinal": 187,
+          "phase": "low_recovery",
+          "kind": "decode",
+          "members": 7,
+          "real_rows": 7,
+          "forward_ms": [
+            494.7027282714844,
+            494.681884765625
+          ],
+          "expert_ms": [
+            431.66112327575684,
+            457.6192321777344
+          ],
+          "dispatch_ms": [
+            0.7517119981348515,
+            0.5963200032711029
+          ],
+          "combine_ms": [
+            58.17865698225796,
+            32.255328157916665
+          ]
+        },
+        {
+          "ordinal": 204,
+          "phase": "low_recovery",
+          "kind": "decode",
+          "members": 2,
+          "real_rows": 2,
+          "forward_ms": [
+            256.4957580566406,
+            256.4925537109375
+          ],
+          "expert_ms": [
+            207.10086631774902,
+            218.55062532424927
+          ],
+          "dispatch_ms": [
+            0.3081279993057251,
+            0.35062400437891483
+          ],
+          "combine_ms": [
+            45.672319516539574,
+            34.22876816987991
+          ]
+        },
+        {
+          "ordinal": 221,
+          "phase": "drain",
+          "kind": "dummy",
+          "members": 0,
+          "real_rows": 0,
+          "forward_ms": [
+            62.81011199951172,
+            62.58073425292969
+          ],
+          "expert_ms": [
+            13.00492787361145,
+            13.50579184293747
+          ],
+          "dispatch_ms": [
+            7.091424062848091,
+            4.413247972726822
+          ],
+          "combine_ms": [
+            5.865151971578598,
+            3.4276160299777985
+          ]
+        }
+      ],
+      "real_diagnostic_groups_by_phase": {
+        "low_initial": 7,
+        "medium": 2,
+        "high": 2,
+        "low_recovery": 2,
+        "drain": 0
+      },
+      "longest_host_forward_by_rank": [
+        {
+          "rank": 0,
+          "ordinal": 1,
+          "start_seconds": 0.005846664,
+          "host_execute_seconds": 4.238011507,
+          "sampled": true,
+          "real_tokens": 32,
+          "largest_dispatch_return_to_next_dispatch_or_forward_return": {
+            "layer": "model.layers.0.mlp.experts.routed_experts",
+            "seconds": 4.18585703
+          },
+          "gpu_interval_ms": 5033.5087890625,
+          "interpretation": "Host interval; unsampled expert/kernel/compile/collective cause UNKNOWN"
+        },
+        {
+          "rank": 1,
+          "ordinal": 1,
+          "start_seconds": 0.004788619,
+          "host_execute_seconds": 3.883195723,
+          "sampled": true,
+          "real_tokens": 0,
+          "largest_dispatch_return_to_next_dispatch_or_forward_return": {
+            "layer": "model.layers.0.mlp.experts.routed_experts",
+            "seconds": 3.834538439
+          },
+          "gpu_interval_ms": 5033.53564453125,
+          "interpretation": "Host interval; unsampled expert/kernel/compile/collective cause UNKNOWN"
+        }
+      ],
+      "post_first_grant_to_terminal_s": {
+        "n": 85,
+        "mean": 7.0869994889058825,
+        "median": 7.820825144,
+        "p90": 7.8247114808000005,
+        "p95": 7.8256227952,
+        "maximum": 8.297457011,
+        "minimum": 1.956954286
+      },
+      "pipeline": [
+        {
+          "request_id": "trajectory-0000",
+          "submit_to_accept_s": 0.003189298,
+          "accept_to_first_grant_call_return_s": 0.000777928,
+          "first_grant_call_return_to_client_terminal_s": 8.297457011,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0002",
+          "submit_to_accept_s": 0.420530223,
+          "accept_to_first_grant_call_return_s": 0.000743887,
+          "first_grant_call_return_to_client_terminal_s": 3.762420622,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0004",
+          "submit_to_accept_s": 0.065200466,
+          "accept_to_first_grant_call_return_s": 0.000777915,
+          "first_grant_call_return_to_client_terminal_s": 1.958467273,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0006",
+          "submit_to_accept_s": 0.00327562,
+          "accept_to_first_grant_call_return_s": 0.000667731,
+          "first_grant_call_return_to_client_terminal_s": 1.957949997,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0008",
+          "submit_to_accept_s": 0.00264613,
+          "accept_to_first_grant_call_return_s": 0.00091795,
+          "first_grant_call_return_to_client_terminal_s": 1.956954286,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0010",
+          "submit_to_accept_s": 0.784849955,
+          "accept_to_first_grant_call_return_s": 0.000996264,
+          "first_grant_call_return_to_client_terminal_s": 7.500714485,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0012",
+          "submit_to_accept_s": 0.095886728,
+          "accept_to_first_grant_call_return_s": 0.00083789,
+          "first_grant_call_return_to_client_terminal_s": 7.765004923,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0014",
+          "submit_to_accept_s": 0.05370017,
+          "accept_to_first_grant_call_return_s": 0.001075153,
+          "first_grant_call_return_to_client_terminal_s": 7.798465976,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0016",
+          "submit_to_accept_s": 0.026832766,
+          "accept_to_first_grant_call_return_s": 0.001326337,
+          "first_grant_call_return_to_client_terminal_s": 7.817104209,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0018",
+          "submit_to_accept_s": 0.011541522,
+          "accept_to_first_grant_call_return_s": 0.919592632,
+          "first_grant_call_return_to_client_terminal_s": 7.826812831,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0020",
+          "submit_to_accept_s": 0.506233294,
+          "accept_to_first_grant_call_return_s": 0.000969464,
+          "first_grant_call_return_to_client_terminal_s": 7.825351608,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0022",
+          "submit_to_accept_s": 0.498848725,
+          "accept_to_first_grant_call_return_s": 0.000868289,
+          "first_grant_call_return_to_client_terminal_s": 7.82479282,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0024",
+          "submit_to_accept_s": 0.489958279,
+          "accept_to_first_grant_call_return_s": 0.001698753,
+          "first_grant_call_return_to_client_terminal_s": 7.823893368,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0026",
+          "submit_to_accept_s": 0.483402463,
+          "accept_to_first_grant_call_return_s": 0.920367094,
+          "first_grant_call_return_to_client_terminal_s": 7.820872572,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0028",
+          "submit_to_accept_s": 0.058616964,
+          "accept_to_first_grant_call_return_s": 0.920399157,
+          "first_grant_call_return_to_client_terminal_s": 7.82049662,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0030",
+          "submit_to_accept_s": 0.057152108,
+          "accept_to_first_grant_call_return_s": 0.911961767,
+          "first_grant_call_return_to_client_terminal_s": 7.821002571,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0032",
+          "submit_to_accept_s": 0.043120699,
+          "accept_to_first_grant_call_return_s": 0.917415404,
+          "first_grant_call_return_to_client_terminal_s": 7.817730811,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0034",
+          "submit_to_accept_s": 0.039021734,
+          "accept_to_first_grant_call_return_s": 1.830690499,
+          "first_grant_call_return_to_client_terminal_s": 7.81949877,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0036",
+          "submit_to_accept_s": 0.030546132,
+          "accept_to_first_grant_call_return_s": 1.419974197,
+          "first_grant_call_return_to_client_terminal_s": 7.812404212,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0038",
+          "submit_to_accept_s": 0.349142082,
+          "accept_to_first_grant_call_return_s": 1.824481682,
+          "first_grant_call_return_to_client_terminal_s": 7.819610359,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0040",
+          "submit_to_accept_s": 0.792559549,
+          "accept_to_first_grant_call_return_s": 1.829513581,
+          "first_grant_call_return_to_client_terminal_s": 7.82247892,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0042",
+          "submit_to_accept_s": 0.326098426,
+          "accept_to_first_grant_call_return_s": 3.665938261,
+          "first_grant_call_return_to_client_terminal_s": 7.819498935,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0044",
+          "submit_to_accept_s": 0.781013711,
+          "accept_to_first_grant_call_return_s": 3.244363914,
+          "first_grant_call_return_to_client_terminal_s": 7.821244058,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0046",
+          "submit_to_accept_s": 0.31417349,
+          "accept_to_first_grant_call_return_s": 4.160094413,
+          "first_grant_call_return_to_client_terminal_s": 7.821815398,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0048",
+          "submit_to_accept_s": 0.349098704,
+          "accept_to_first_grant_call_return_s": 4.57959555,
+          "first_grant_call_return_to_client_terminal_s": 7.81929872,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0050",
+          "submit_to_accept_s": 0.80784392,
+          "accept_to_first_grant_call_return_s": 5.488239106,
+          "first_grant_call_return_to_client_terminal_s": 7.821479141,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0052",
+          "submit_to_accept_s": 0.337298418,
+          "accept_to_first_grant_call_return_s": 5.994040228,
+          "first_grant_call_return_to_client_terminal_s": 7.820803639,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0054",
+          "submit_to_accept_s": 0.789025044,
+          "accept_to_first_grant_call_return_s": 5.991570672,
+          "first_grant_call_return_to_client_terminal_s": 7.821314122,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0056",
+          "submit_to_accept_s": 0.328185341,
+          "accept_to_first_grant_call_return_s": 6.90616797,
+          "first_grant_call_return_to_client_terminal_s": 7.818962459,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0058",
+          "submit_to_accept_s": 0.77862478,
+          "accept_to_first_grant_call_return_s": 7.824777984,
+          "first_grant_call_return_to_client_terminal_s": 7.820825144,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0060",
+          "submit_to_accept_s": 0.814484988,
+          "accept_to_first_grant_call_return_s": 7.822584861,
+          "first_grant_call_return_to_client_terminal_s": 7.822015497,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0062",
+          "submit_to_accept_s": 0.352962193,
+          "accept_to_first_grant_call_return_s": 8.732975358,
+          "first_grant_call_return_to_client_terminal_s": 7.82378051,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0064",
+          "submit_to_accept_s": 0.797584335,
+          "accept_to_first_grant_call_return_s": 8.739768158,
+          "first_grant_call_return_to_client_terminal_s": 7.823403696,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0066",
+          "submit_to_accept_s": 0.334464863,
+          "accept_to_first_grant_call_return_s": 10.57242283,
+          "first_grant_call_return_to_client_terminal_s": 7.823492775,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0068",
+          "submit_to_accept_s": 0.787501,
+          "accept_to_first_grant_call_return_s": 10.156753747,
+          "first_grant_call_return_to_client_terminal_s": 7.825043631,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0070",
+          "submit_to_accept_s": 0.326219224,
+          "accept_to_first_grant_call_return_s": 11.067467838,
+          "first_grant_call_return_to_client_terminal_s": 7.824528656,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0072",
+          "submit_to_accept_s": 0.360808596,
+          "accept_to_first_grant_call_return_s": 11.483677445,
+          "first_grant_call_return_to_client_terminal_s": 7.824589472,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0074",
+          "submit_to_accept_s": 0.811556679,
+          "accept_to_first_grant_call_return_s": 12.402816623,
+          "first_grant_call_return_to_client_terminal_s": 7.825149812,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0076",
+          "submit_to_accept_s": 0.624209927,
+          "accept_to_first_grant_call_return_s": 11.06853648,
+          "first_grant_call_return_to_client_terminal_s": 7.822667952,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0078",
+          "submit_to_accept_s": 0.180378344,
+          "accept_to_first_grant_call_return_s": 7.826158297,
+          "first_grant_call_return_to_client_terminal_s": 7.347685891,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0080",
+          "submit_to_accept_s": 0.659055561,
+          "accept_to_first_grant_call_return_s": 3.660332238,
+          "first_grant_call_return_to_client_terminal_s": 6.289572383,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0082",
+          "submit_to_accept_s": 0.634727672,
+          "accept_to_first_grant_call_return_s": 0.919018349,
+          "first_grant_call_return_to_client_terminal_s": 4.367097175,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0084",
+          "submit_to_accept_s": 0.145211938,
+          "accept_to_first_grant_call_return_s": 0.001042439,
+          "first_grant_call_return_to_client_terminal_s": 2.307560515,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0001",
+          "submit_to_accept_s": 1.128210268,
+          "accept_to_first_grant_call_return_s": 0.000630247,
+          "first_grant_call_return_to_client_terminal_s": 4.669738795,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0003",
+          "submit_to_accept_s": 0.026592465,
+          "accept_to_first_grant_call_return_s": 0.00110835,
+          "first_grant_call_return_to_client_terminal_s": 2.306941839,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0005",
+          "submit_to_accept_s": 0.037256757,
+          "accept_to_first_grant_call_return_s": 0.000620787,
+          "first_grant_call_return_to_client_terminal_s": 1.95958046,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0007",
+          "submit_to_accept_s": 0.003507123,
+          "accept_to_first_grant_call_return_s": 0.001139297,
+          "first_grant_call_return_to_client_terminal_s": 1.957371413,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0009",
+          "submit_to_accept_s": 0.002804014,
+          "accept_to_first_grant_call_return_s": 0.000649115,
+          "first_grant_call_return_to_client_terminal_s": 5.721886178,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0011",
+          "submit_to_accept_s": 0.120325295,
+          "accept_to_first_grant_call_return_s": 0.000840937,
+          "first_grant_call_return_to_client_terminal_s": 7.742896678,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0013",
+          "submit_to_accept_s": 0.074488242,
+          "accept_to_first_grant_call_return_s": 0.000852556,
+          "first_grant_call_return_to_client_terminal_s": 7.788096941,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0015",
+          "submit_to_accept_s": 0.037349572,
+          "accept_to_first_grant_call_return_s": 0.003042496,
+          "first_grant_call_return_to_client_terminal_s": 7.809701706,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0017",
+          "submit_to_accept_s": 0.01815226,
+          "accept_to_first_grant_call_return_s": 0.00088928,
+          "first_grant_call_return_to_client_terminal_s": 7.828933263,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0019",
+          "submit_to_accept_s": 0.013615017,
+          "accept_to_first_grant_call_return_s": 0.497674262,
+          "first_grant_call_return_to_client_terminal_s": 7.822727569,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0021",
+          "submit_to_accept_s": 0.505316326,
+          "accept_to_first_grant_call_return_s": 0.002039675,
+          "first_grant_call_return_to_client_terminal_s": 7.825690592,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0023",
+          "submit_to_accept_s": 0.491977117,
+          "accept_to_first_grant_call_return_s": 0.001169051,
+          "first_grant_call_return_to_client_terminal_s": 7.826887122,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0025",
+          "submit_to_accept_s": 0.489939956,
+          "accept_to_first_grant_call_return_s": 0.002393899,
+          "first_grant_call_return_to_client_terminal_s": 7.822105918,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0027",
+          "submit_to_accept_s": 0.482402931,
+          "accept_to_first_grant_call_return_s": 0.496744086,
+          "first_grant_call_return_to_client_terminal_s": 7.821895739,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0029",
+          "submit_to_accept_s": 0.058276526,
+          "accept_to_first_grant_call_return_s": 0.920181417,
+          "first_grant_call_return_to_client_terminal_s": 7.821589074,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0031",
+          "submit_to_accept_s": 0.04951184,
+          "accept_to_first_grant_call_return_s": 0.916434987,
+          "first_grant_call_return_to_client_terminal_s": 7.815679226,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0033",
+          "submit_to_accept_s": 0.039963814,
+          "accept_to_first_grant_call_return_s": 0.919057984,
+          "first_grant_call_return_to_client_terminal_s": 7.818162962,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0035",
+          "submit_to_accept_s": 0.033788168,
+          "accept_to_first_grant_call_return_s": 1.414007135,
+          "first_grant_call_return_to_client_terminal_s": 7.81680821,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0037",
+          "submit_to_accept_s": 0.529951332,
+          "accept_to_first_grant_call_return_s": 0.912572828,
+          "first_grant_call_return_to_client_terminal_s": 7.81855102,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0039",
+          "submit_to_accept_s": 0.5714107,
+          "accept_to_first_grant_call_return_s": 1.825227955,
+          "first_grant_call_return_to_client_terminal_s": 7.818585207,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0041",
+          "submit_to_accept_s": 0.10218102,
+          "accept_to_first_grant_call_return_s": 2.750693092,
+          "first_grant_call_return_to_client_terminal_s": 7.818040852,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0043",
+          "submit_to_accept_s": 0.555772086,
+          "accept_to_first_grant_call_return_s": 3.241447739,
+          "first_grant_call_return_to_client_terminal_s": 7.821844863,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0045",
+          "submit_to_accept_s": 0.091913211,
+          "accept_to_first_grant_call_return_s": 4.163427028,
+          "first_grant_call_return_to_client_terminal_s": 7.820111584,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0047",
+          "submit_to_accept_s": 0.542420575,
+          "accept_to_first_grant_call_return_s": 4.158266878,
+          "first_grant_call_return_to_client_terminal_s": 7.819583954,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0049",
+          "submit_to_accept_s": 0.576299513,
+          "accept_to_first_grant_call_return_s": 4.57806431,
+          "first_grant_call_return_to_client_terminal_s": 7.821705439,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0051",
+          "submit_to_accept_s": 0.116168536,
+          "accept_to_first_grant_call_return_s": 5.983551366,
+          "first_grant_call_return_to_client_terminal_s": 7.823973036,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0053",
+          "submit_to_accept_s": 0.562396867,
+          "accept_to_first_grant_call_return_s": 5.996721071,
+          "first_grant_call_return_to_client_terminal_s": 7.822873067,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0055",
+          "submit_to_accept_s": 0.099513518,
+          "accept_to_first_grant_call_return_s": 6.904967895,
+          "first_grant_call_return_to_client_terminal_s": 7.82422188,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0057",
+          "submit_to_accept_s": 0.551113568,
+          "accept_to_first_grant_call_return_s": 6.908144236,
+          "first_grant_call_return_to_client_terminal_s": 7.823173894,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0059",
+          "submit_to_accept_s": 0.089844926,
+          "accept_to_first_grant_call_return_s": 8.318402866,
+          "first_grant_call_return_to_client_terminal_s": 7.820963053,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0061",
+          "submit_to_accept_s": 0.123900876,
+          "accept_to_first_grant_call_return_s": 8.743427926,
+          "first_grant_call_return_to_client_terminal_s": 7.820671615,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0063",
+          "submit_to_accept_s": 0.573725584,
+          "accept_to_first_grant_call_return_s": 8.737038962,
+          "first_grant_call_return_to_client_terminal_s": 7.823206298,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0065",
+          "submit_to_accept_s": 0.10822043,
+          "accept_to_first_grant_call_return_s": 9.658952482,
+          "first_grant_call_return_to_client_terminal_s": 7.822612772,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0067",
+          "submit_to_accept_s": 0.564095983,
+          "accept_to_first_grant_call_return_s": 10.14962756,
+          "first_grant_call_return_to_client_terminal_s": 7.823668261,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0069",
+          "submit_to_accept_s": 0.09799289,
+          "accept_to_first_grant_call_return_s": 11.073512912,
+          "first_grant_call_return_to_client_terminal_s": 7.82414252,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0071",
+          "submit_to_accept_s": 0.132622245,
+          "accept_to_first_grant_call_return_s": 11.487145226,
+          "first_grant_call_return_to_client_terminal_s": 7.821198818,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0073",
+          "submit_to_accept_s": 0.589843827,
+          "accept_to_first_grant_call_return_s": 11.486450782,
+          "first_grant_call_return_to_client_terminal_s": 7.82238791,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0075",
+          "submit_to_accept_s": 0.630665414,
+          "accept_to_first_grant_call_return_s": 12.899305256,
+          "first_grant_call_return_to_client_terminal_s": 7.823483537,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0077",
+          "submit_to_accept_s": 0.18950907,
+          "accept_to_first_grant_call_return_s": 9.661829291,
+          "first_grant_call_return_to_client_terminal_s": 7.346575456,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0079",
+          "submit_to_accept_s": 0.170771918,
+          "accept_to_first_grant_call_return_s": 5.991560907,
+          "first_grant_call_return_to_client_terminal_s": 6.846018575,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0081",
+          "submit_to_accept_s": 0.647102815,
+          "accept_to_first_grant_call_return_s": 1.834104916,
+          "first_grant_call_return_to_client_terminal_s": 5.716440703,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0083",
+          "submit_to_accept_s": 0.207263057,
+          "accept_to_first_grant_call_return_s": 0.001279809,
+          "first_grant_call_return_to_client_terminal_s": 4.092914733,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        }
+      ],
+      "groups": 224,
+      "real_groups": 157,
+      "multi_request_batches": 175,
+      "sampled_decode_rows": 37
+    },
+    {
+      "name": "seq8_reference",
+      "status": "PASS_RECONSTRUCTED",
+      "stage_checks": [
+        {
+          "stage": "warmup",
+          "requests": 16,
+          "native_owners": "PASS",
+          "full_native_accounting": "UNKNOWN_BY_DESIGN",
+          "output_length_histogram": {
+            "8": 16
+          }
+        },
+        {
+          "stage": "trajectory",
+          "requests": 85,
+          "native_owners": "PASS",
+          "full_native_accounting": "UNKNOWN_BY_DESIGN",
+          "output_length_histogram": {
+            "8": 85
+          }
+        }
+      ],
+      "requests": 85,
+      "residence_s": {
+        "n": 85,
+        "mean": 9.751152395529411,
+        "median": 10.741001014,
+        "p90": 14.8616534764,
+        "p95": 15.0715286316,
+        "maximum": 15.554732549,
+        "minimum": 1.959725161
+      },
+      "native_accept_delay_s": {
+        "n": 85,
+        "mean": 0.48883147329411764,
+        "median": 0.075825832,
+        "p90": 1.6292641268000023,
+        "p95": 2.4725332279999996,
+        "maximum": 3.809498065,
+        "minimum": 0.002377748
+      },
+      "phase_stats": [
+        {
+          "name": "low_initial",
+          "pending_start": 0,
+          "pending_end": 1,
+          "pending_at_sixths": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "residence_s": {
+            "n": 10,
+            "mean": 2.3387580953000002,
+            "median": 1.9619748865,
+            "p90": 2.341740676399999,
+            "p95": 4.0361868286999965,
+            "maximum": 5.730632981,
+            "minimum": 1.959725161
+          }
+        },
+        {
+          "name": "medium",
+          "pending_start": 1,
+          "pending_end": 9,
+          "pending_at_sixths": [
+            6,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "residence_s": {
+            "n": 28,
+            "mean": 9.193491762714286,
+            "median": 8.2906230565,
+            "p90": 12.515414122500003,
+            "p95": 14.169840323899999,
+            "maximum": 14.196296748,
+            "minimum": 8.281346027
+          }
+        },
+        {
+          "name": "high",
+          "pending_start": 9,
+          "pending_end": 22,
+          "pending_at_sixths": [
+            12,
+            17,
+            21,
+            22,
+            18,
+            22
+          ],
+          "residence_s": {
+            "n": 37,
+            "mean": 13.705437092243242,
+            "median": 14.261734456,
+            "p90": 15.1255724008,
+            "p95": 15.330830902399999,
+            "maximum": 15.554732549,
+            "minimum": 10.741001014
+          }
+        },
+        {
+          "name": "low_recovery",
+          "pending_start": 22,
+          "pending_end": 1,
+          "pending_at_sixths": [
+            18,
+            11,
+            1,
+            1,
+            1,
+            1
+          ],
+          "residence_s": {
+            "n": 10,
+            "mean": 4.0941430898,
+            "median": 2.137765629,
+            "p90": 8.5630732078,
+            "p95": 9.713209756899998,
+            "maximum": 10.863346306,
+            "minimum": 1.96244559
+          }
+        }
+      ],
+      "backlog_boundaries": [
+        0,
+        1,
+        9,
+        22,
+        1,
+        0
+      ],
+      "peak_outstanding": 23,
+      "drain_seconds": 1.783613596,
+      "offer_lateness_ms": {
+        "median": 1.168284,
+        "maximum": 2.547013
+      },
+      "kv_capacity_blocks": [
+        2238,
+        2238
+      ],
+      "effective_scheduler": {
+        "max_num_seqs": 8,
+        "max_num_active_seqs": null,
+        "active_requests": 8,
+        "max_num_batched_tokens": 512,
+        "async_scheduling": true,
+        "max_concurrent_batches": 2,
+        "executor_backend": "mp"
+      },
+      "cleanup": "PASS",
+      "warnings": {
+        "sitecustomize_wrapt": 7,
+        "coordinator_out_of_order": 14
+      },
+      "native_KV_scheduler_worker_MoE": "UNKNOWN_BY_DESIGN; acceptance only"
+    },
+    {
+      "name": "seq8_observed",
+      "status": "PASS_RECONSTRUCTED",
+      "stage_checks": [
+        {
+          "stage": "warmup",
+          "requests": 16,
+          "native_owners": "PASS",
+          "full_native_accounting": "PASS",
+          "output_length_histogram": {
+            "8": 16
+          }
+        },
+        {
+          "stage": "trajectory",
+          "requests": 85,
+          "native_owners": "PASS",
+          "full_native_accounting": "PASS",
+          "output_length_histogram": {
+            "8": 85
+          }
+        }
+      ],
+      "requests": 85,
+      "residence_s": {
+        "n": 85,
+        "mean": 10.504870313058824,
+        "median": 9.62366146,
+        "p90": 20.943842491799998,
+        "p95": 22.0981328604,
+        "maximum": 23.206172551,
+        "minimum": 1.962535522
+      },
+      "native_accept_delay_s": {
+        "n": 85,
+        "mean": 0.6290122308470588,
+        "median": 0.103477097,
+        "p90": 1.150811757,
+        "p95": 2.0015286991999974,
+        "maximum": 10.461133755,
+        "minimum": 0.002573704
+      },
+      "phase_stats": [
+        {
+          "name": "low_initial",
+          "pending_start": 0,
+          "pending_end": 1,
+          "pending_at_sixths": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "residence_s": {
+            "n": 10,
+            "mean": 2.34308823,
+            "median": 1.9652602745,
+            "p90": 2.3476603270999985,
+            "p95": 4.0456685250499955,
+            "maximum": 5.743676723,
+            "minimum": 1.962535522
+          }
+        },
+        {
+          "name": "medium",
+          "pending_start": 1,
+          "pending_end": 9,
+          "pending_at_sixths": [
+            6,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "residence_s": {
+            "n": 28,
+            "mean": 8.486761440107143,
+            "median": 8.302266462999999,
+            "p90": 9.0503340137,
+            "p95": 9.2850302379,
+            "maximum": 9.62366146,
+            "minimum": 8.292199165
+          }
+        },
+        {
+          "name": "high",
+          "pending_start": 9,
+          "pending_end": 16,
+          "pending_at_sixths": [
+            12,
+            14,
+            16,
+            16,
+            15,
+            16
+          ],
+          "residence_s": {
+            "n": 37,
+            "mean": 14.507904091297297,
+            "median": 11.032220589,
+            "p90": 22.2029896644,
+            "p95": 22.579054300799996,
+            "maximum": 23.206172551,
+            "minimum": 9.680573836
+          }
+        },
+        {
+          "name": "low_recovery",
+          "pending_start": 16,
+          "pending_end": 1,
+          "pending_at_sixths": [
+            15,
+            17,
+            18,
+            17,
+            7,
+            1
+          ],
+          "residence_s": {
+            "n": 10,
+            "mean": 9.5061322609,
+            "median": 8.7614682235,
+            "p90": 18.3041047995,
+            "p95": 18.989026896749998,
+            "maximum": 19.673948994,
+            "minimum": 1.996436998
+          }
+        }
+      ],
+      "backlog_boundaries": [
+        0,
+        1,
+        9,
+        16,
+        1,
+        0
+      ],
+      "peak_outstanding": 18,
+      "drain_seconds": 1.817564005,
+      "offer_lateness_ms": {
+        "median": 1.083852,
+        "maximum": 3.48143
+      },
+      "kv_capacity_blocks": [
+        2238,
+        2238
+      ],
+      "effective_scheduler": {
+        "max_num_seqs": 8,
+        "max_num_active_seqs": null,
+        "active_requests": 8,
+        "max_num_batched_tokens": 512,
+        "async_scheduling": true,
+        "max_concurrent_batches": 2,
+        "executor_backend": "mp"
+      },
+      "cleanup": "PASS",
+      "warnings": {
+        "sitecustomize_wrapt": 7,
+        "coordinator_out_of_order": 18
+      },
+      "rank_stats": [
+        {
+          "rank": 0,
+          "initial_free": 2237,
+          "minimum_free": 2214,
+          "final_free": 2237,
+          "max_running": 8,
+          "max_waiting": 2,
+          "max_grant_tokens": 69,
+          "native_granted_tokens": 1677
+        },
+        {
+          "rank": 1,
+          "initial_free": 2237,
+          "minimum_free": 2213,
+          "final_free": 2237,
+          "max_running": 8,
+          "max_waiting": 2,
+          "max_grant_tokens": 70,
+          "native_granted_tokens": 1638
+        }
+      ],
+      "accept_to_first_positive_grant_return_s": {
+        "n": 85,
+        "mean": 0.0014717899882352942,
+        "median": 0.001295771,
+        "p90": 0.0023631712000000012,
+        "p95": 0.0031087379999999998,
+        "maximum": 0.004675047,
+        "minimum": 0.000513431
+      },
+      "native_phase_constraints": [
+        {
+          "name": "low_initial",
+          "guard": 0,
+          "boundary": 0,
+          "token_exhausted": 0,
+          "input_exhausted": 0,
+          "refusals": 0
+        },
+        {
+          "name": "medium",
+          "guard": 0,
+          "boundary": 0,
+          "token_exhausted": 0,
+          "input_exhausted": 0,
+          "refusals": 0
+        },
+        {
+          "name": "high",
+          "guard": 0,
+          "boundary": 0,
+          "token_exhausted": 0,
+          "input_exhausted": 0,
+          "refusals": 0
+        },
+        {
+          "name": "low_recovery",
+          "guard": 0,
+          "boundary": 0,
+          "token_exhausted": 0,
+          "input_exhausted": 0,
+          "refusals": 0
+        }
+      ],
+      "samples": [
+        {
+          "ordinal": 1,
+          "phase": "low_initial",
+          "kind": "prefill",
+          "members": 1,
+          "real_rows": 32,
+          "forward_ms": [
+            892.189208984375,
+            892.8910522460938
+          ],
+          "expert_ms": [
+            833.2010879516602,
+            855.9642295837402
+          ],
+          "dispatch_ms": [
+            1.4962240159511566,
+            4.2220799922943115
+          ],
+          "combine_ms": [
+            50.130368422716856,
+            27.389984015375376
+          ]
+        },
+        {
+          "ordinal": 2,
+          "phase": "low_initial",
+          "kind": "decode",
+          "members": 1,
+          "real_rows": 1,
+          "forward_ms": [
+            160.26751708984375,
+            161.18138122558594
+          ],
+          "expert_ms": [
+            110.35212826728821,
+            126.41123223304749
+          ],
+          "dispatch_ms": [
+            0.2940800040960312,
+            1.3567040022462606
+          ],
+          "combine_ms": [
+            46.234239662997425,
+            30.168767793104053
+          ]
+        },
+        {
+          "ordinal": 17,
+          "phase": "low_initial",
+          "kind": "prefill",
+          "members": 1,
+          "real_rows": 32,
+          "forward_ms": [
+            896.8031005859375,
+            895.9674072265625
+          ],
+          "expert_ms": [
+            826.5711708068848,
+            853.7231025695801
+          ],
+          "dispatch_ms": [
+            10.247455820441246,
+            1.5120639875531197
+          ],
+          "combine_ms": [
+            54.434015560895205,
+            27.227392323315144
+          ]
+        },
+        {
+          "ordinal": 34,
+          "phase": "low_initial",
+          "kind": "decode",
+          "members": 1,
+          "real_rows": 1,
+          "forward_ms": [
+            160.11724853515625,
+            161.0298614501953
+          ],
+          "expert_ms": [
+            110.1912317276001,
+            126.27926325798035
+          ],
+          "dispatch_ms": [
+            0.31222400069236755,
+            1.404768019914627
+          ],
+          "combine_ms": [
+            46.209951885044575,
+            30.114720187149942
+          ]
+        },
+        {
+          "ordinal": 51,
+          "phase": "low_initial",
+          "kind": "decode",
+          "members": 1,
+          "real_rows": 1,
+          "forward_ms": [
+            159.37062072753906,
+            158.498779296875
+          ],
+          "expert_ms": [
+            120.63846397399902,
+            116.05532813072205
+          ],
+          "dispatch_ms": [
+            1.228064015507698,
+            0.29747200198471546
+          ],
+          "combine_ms": [
+            34.237183534540236,
+            38.824863908812404
+          ]
+        },
+        {
+          "ordinal": 68,
+          "phase": "low_initial",
+          "kind": "decode",
+          "members": 1,
+          "real_rows": 1,
+          "forward_ms": [
+            144.72317504882812,
+            145.59231567382812
+          ],
+          "expert_ms": [
+            125.40412831306458,
+            110.2260468006134
+          ],
+          "dispatch_ms": [
+            0.2988479994237423,
+            1.3723520189523697
+          ],
+          "combine_ms": [
+            15.58598374389112,
+            30.775551962666214
+          ]
+        },
+        {
+          "ordinal": 85,
+          "phase": "low_initial",
+          "kind": "decode",
+          "members": 1,
+          "real_rows": 1,
+          "forward_ms": [
+            141.55059814453125,
+            140.67657470703125
+          ],
+          "expert_ms": [
+            114.23401546478271,
+            121.29011154174805
+          ],
+          "dispatch_ms": [
+            1.2164160013198853,
+            0.2970560025423765
+          ],
+          "combine_ms": [
+            22.800287805497646,
+            15.74179196357727
+          ]
+        },
+        {
+          "ordinal": 102,
+          "phase": "low_initial",
+          "kind": "decode",
+          "members": 1,
+          "real_rows": 1,
+          "forward_ms": [
+            150.56268310546875,
+            151.4349822998047
+          ],
+          "expert_ms": [
+            116.65017509460449,
+            119.40703964233398
+          ],
+          "dispatch_ms": [
+            0.29734400287270546,
+            1.3728000074625015
+          ],
+          "combine_ms": [
+            30.20671962108463,
+            27.455327949486673
+          ]
+        },
+        {
+          "ordinal": 119,
+          "phase": "low_initial",
+          "kind": "decode",
+          "members": 1,
+          "real_rows": 1,
+          "forward_ms": [
+            154.7989501953125,
+            153.92218017578125
+          ],
+          "expert_ms": [
+            127.02169609069824,
+            108.74956691265106
+          ],
+          "dispatch_ms": [
+            1.2603840120136738,
+            0.2951040007174015
+          ],
+          "combine_ms": [
+            23.25686389580369,
+            41.53958401270211
+          ]
+        },
+        {
+          "ordinal": 136,
+          "phase": "low_initial",
+          "kind": "decode",
+          "members": 1,
+          "real_rows": 1,
+          "forward_ms": [
+            149.28076171875,
+            150.16009521484375
+          ],
+          "expert_ms": [
+            118.45027184486389,
+            118.16323173046112
+          ],
+          "dispatch_ms": [
+            0.29795200005173683,
+            1.3885439932346344
+          ],
+          "combine_ms": [
+            27.10937584284693,
+            27.391648018732667
+          ]
+        },
+        {
+          "ordinal": 153,
+          "phase": "medium",
+          "kind": "mixed",
+          "members": 6,
+          "real_rows": 37,
+          "forward_ms": [
+            909.2392578125,
+            909.2302856445312
+          ],
+          "expert_ms": [
+            849.6071701049805,
+            880.0445823669434
+          ],
+          "dispatch_ms": [
+            2.202207997441292,
+            1.1677120104432106
+          ],
+          "combine_ms": [
+            53.2549756988883,
+            23.02035218477249
+          ]
+        },
+        {
+          "ordinal": 170,
+          "phase": "medium",
+          "kind": "mixed",
+          "members": 8,
+          "real_rows": 39,
+          "forward_ms": [
+            917.854736328125,
+            917.8802490234375
+          ],
+          "expert_ms": [
+            869.1790084838867,
+            886.4561576843262
+          ],
+          "dispatch_ms": [
+            1.1620480045676231,
+            2.2325119972229004
+          ],
+          "combine_ms": [
+            42.47532844170928,
+            24.953888297080994
+          ]
+        },
+        {
+          "ordinal": 187,
+          "phase": "high",
+          "kind": "mixed",
+          "members": 13,
+          "real_rows": 75,
+          "forward_ms": [
+            1253.91259765625,
+            1253.939208984375
+          ],
+          "expert_ms": [
+            1183.520709991455,
+            1179.457633972168
+          ],
+          "dispatch_ms": [
+            1.3961919993162155,
+            1.6848960146307945
+          ],
+          "combine_ms": [
+            63.180865712463856,
+            67.23843180388212
+          ]
+        },
+        {
+          "ordinal": 204,
+          "phase": "low_recovery",
+          "kind": "decode",
+          "members": 10,
+          "real_rows": 10,
+          "forward_ms": [
+            369.2433776855469,
+            369.234619140625
+          ],
+          "expert_ms": [
+            298.3802556991577,
+            321.4188766479492
+          ],
+          "dispatch_ms": [
+            0.5229760017246008,
+            0.5656320042908192
+          ],
+          "combine_ms": [
+            65.87606360018253,
+            42.84390354715288
+          ]
+        },
+        {
+          "ordinal": 221,
+          "phase": "low_recovery",
+          "kind": "decode",
+          "members": 1,
+          "real_rows": 1,
+          "forward_ms": [
+            157.85824584960938,
+            156.9833984375
+          ],
+          "expert_ms": [
+            129.32172656059265,
+            110.65340805053711
+          ],
+          "dispatch_ms": [
+            1.2809600085020065,
+            0.29276800714433193
+          ],
+          "combine_ms": [
+            23.997728093527257,
+            42.676095716655254
+          ]
+        },
+        {
+          "ordinal": 238,
+          "phase": "drain",
+          "kind": "dummy",
+          "members": 0,
+          "real_rows": 0,
+          "forward_ms": [
+            64.87654113769531,
+            65.81999969482422
+          ],
+          "expert_ms": [
+            7.028415998443961,
+            13.614016056060791
+          ],
+          "dispatch_ms": [
+            16.594688177108765,
+            6.237728029489517
+          ],
+          "combine_ms": [
+            13.483456119894981,
+            4.432000026106834
+          ]
+        }
+      ],
+      "real_diagnostic_groups_by_phase": {
+        "low_initial": 10,
+        "medium": 2,
+        "high": 1,
+        "low_recovery": 2,
+        "drain": 0
+      },
+      "longest_host_forward_by_rank": [
+        {
+          "rank": 0,
+          "ordinal": 198,
+          "start_seconds": 75.383156736,
+          "host_execute_seconds": 8.48462009,
+          "sampled": false,
+          "real_tokens": 38,
+          "largest_dispatch_return_to_next_dispatch_or_forward_return": {
+            "layer": "model.layers.0.mlp.experts.routed_experts",
+            "seconds": 8.433933271
+          },
+          "gpu_interval_ms": null,
+          "interpretation": "Host interval; unsampled expert/kernel/compile/collective cause UNKNOWN"
+        },
+        {
+          "rank": 1,
+          "ordinal": 198,
+          "start_seconds": 75.38208789,
+          "host_execute_seconds": 8.453876693,
+          "sampled": false,
+          "real_tokens": 69,
+          "largest_dispatch_return_to_next_dispatch_or_forward_return": {
+            "layer": "model.layers.0.mlp.experts.routed_experts",
+            "seconds": 8.404827078
+          },
+          "gpu_interval_ms": null,
+          "interpretation": "Host interval; unsampled expert/kernel/compile/collective cause UNKNOWN"
+        }
+      ],
+      "post_first_grant_to_terminal_s": {
+        "n": 85,
+        "mean": 9.87438629222353,
+        "median": 8.925796004,
+        "p90": 20.676766378400007,
+        "p95": 21.4835714494,
+        "maximum": 22.065531323,
+        "minimum": 1.958742897
+      },
+      "pipeline": [
+        {
+          "request_id": "trajectory-0000",
+          "submit_to_accept_s": 0.003001209,
+          "accept_to_first_grant_call_return_s": 0.000653258,
+          "first_grant_call_return_to_client_terminal_s": 1.964162291,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0002",
+          "submit_to_accept_s": 0.002573704,
+          "accept_to_first_grant_call_return_s": 0.000892519,
+          "first_grant_call_return_to_client_terminal_s": 1.960524922,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0004",
+          "submit_to_accept_s": 0.002636755,
+          "accept_to_first_grant_call_return_s": 0.000977263,
+          "first_grant_call_return_to_client_terminal_s": 1.958921504,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0006",
+          "submit_to_accept_s": 0.002896858,
+          "accept_to_first_grant_call_return_s": 0.000772715,
+          "first_grant_call_return_to_client_terminal_s": 1.961462665,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0008",
+          "submit_to_accept_s": 0.003093692,
+          "accept_to_first_grant_call_return_s": 0.000721206,
+          "first_grant_call_return_to_client_terminal_s": 1.958958407,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0010",
+          "submit_to_accept_s": 0.789020799,
+          "accept_to_first_grant_call_return_s": 0.0007461,
+          "first_grant_call_return_to_client_terminal_s": 7.517148896,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0012",
+          "submit_to_accept_s": 0.103477097,
+          "accept_to_first_grant_call_return_s": 0.000797443,
+          "first_grant_call_return_to_client_terminal_s": 8.201974429,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0014",
+          "submit_to_accept_s": 0.067771591,
+          "accept_to_first_grant_call_return_s": 0.000832167,
+          "first_grant_call_return_to_client_terminal_s": 8.235543243,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0016",
+          "submit_to_accept_s": 0.044746065,
+          "accept_to_first_grant_call_return_s": 0.001098418,
+          "first_grant_call_return_to_client_terminal_s": 8.255934788,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0018",
+          "submit_to_accept_s": 0.03163954,
+          "accept_to_first_grant_call_return_s": 0.001801048,
+          "first_grant_call_return_to_client_terminal_s": 8.266214914,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0020",
+          "submit_to_accept_s": 0.030639813,
+          "accept_to_first_grant_call_return_s": 0.001113408,
+          "first_grant_call_return_to_client_terminal_s": 8.267042446,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0022",
+          "submit_to_accept_s": 0.030824788,
+          "accept_to_first_grant_call_return_s": 0.001243997,
+          "first_grant_call_return_to_client_terminal_s": 8.267071611,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0024",
+          "submit_to_accept_s": 0.027096715,
+          "accept_to_first_grant_call_return_s": 0.001272032,
+          "first_grant_call_return_to_client_terminal_s": 8.265989442,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0026",
+          "submit_to_accept_s": 0.026052033,
+          "accept_to_first_grant_call_return_s": 0.001680311,
+          "first_grant_call_return_to_client_terminal_s": 8.266289925,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0028",
+          "submit_to_accept_s": 0.023949331,
+          "accept_to_first_grant_call_return_s": 0.002420802,
+          "first_grant_call_return_to_client_terminal_s": 8.265829032,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0030",
+          "submit_to_accept_s": 0.022733947,
+          "accept_to_first_grant_call_return_s": 0.00192643,
+          "first_grant_call_return_to_client_terminal_s": 8.274066481,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0032",
+          "submit_to_accept_s": 0.020812339,
+          "accept_to_first_grant_call_return_s": 0.00307141,
+          "first_grant_call_return_to_client_terminal_s": 8.600207479,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0034",
+          "submit_to_accept_s": 0.019731521,
+          "accept_to_first_grant_call_return_s": 0.00311807,
+          "first_grant_call_return_to_client_terminal_s": 8.929721098,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0036",
+          "submit_to_accept_s": 0.018554972,
+          "accept_to_first_grant_call_return_s": 0.00104915,
+          "first_grant_call_return_to_client_terminal_s": 9.268970162,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0038",
+          "submit_to_accept_s": 0.755286077,
+          "accept_to_first_grant_call_return_s": 0.001951676,
+          "first_grant_call_return_to_client_terminal_s": 9.616292793,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0040",
+          "submit_to_accept_s": 0.301532918,
+          "accept_to_first_grant_call_return_s": 0.001155567,
+          "first_grant_call_return_to_client_terminal_s": 9.945175298,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0042",
+          "submit_to_accept_s": 0.163525221,
+          "accept_to_first_grant_call_return_s": 0.001243515,
+          "first_grant_call_return_to_client_terminal_s": 9.952747837,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0044",
+          "submit_to_accept_s": 0.950277307,
+          "accept_to_first_grant_call_return_s": 0.001315828,
+          "first_grant_call_return_to_client_terminal_s": 9.976854422,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0046",
+          "submit_to_accept_s": 0.496716117,
+          "accept_to_first_grant_call_return_s": 0.001613577,
+          "first_grant_call_return_to_client_terminal_s": 10.304275907,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0048",
+          "submit_to_accept_s": 0.363127051,
+          "accept_to_first_grant_call_return_s": 0.002276725,
+          "first_grant_call_return_to_client_terminal_s": 9.989803969,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0050",
+          "submit_to_accept_s": 1.166893347,
+          "accept_to_first_grant_call_return_s": 0.001174322,
+          "first_grant_call_return_to_client_terminal_s": 10.313839843,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0052",
+          "submit_to_accept_s": 0.717494132,
+          "accept_to_first_grant_call_return_s": 0.001104225,
+          "first_grant_call_return_to_client_terminal_s": 10.320181858,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0054",
+          "submit_to_accept_s": 0.590062895,
+          "accept_to_first_grant_call_return_s": 0.001341032,
+          "first_grant_call_return_to_client_terminal_s": 10.315660908,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0056",
+          "submit_to_accept_s": 0.463900823,
+          "accept_to_first_grant_call_return_s": 0.001510962,
+          "first_grant_call_return_to_client_terminal_s": 9.998924283,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0058",
+          "submit_to_accept_s": 0.022188786,
+          "accept_to_first_grant_call_return_s": 0.001300786,
+          "first_grant_call_return_to_client_terminal_s": 10.318217956,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0060",
+          "submit_to_accept_s": 1.147664106,
+          "accept_to_first_grant_call_return_s": 0.001462548,
+          "first_grant_call_return_to_client_terminal_s": 10.002811363,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0062",
+          "submit_to_accept_s": 0.701242874,
+          "accept_to_first_grant_call_return_s": 0.0033962,
+          "first_grant_call_return_to_client_terminal_s": 20.97383117,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0064",
+          "submit_to_accept_s": 0.573481119,
+          "accept_to_first_grant_call_return_s": 0.001695643,
+          "first_grant_call_return_to_client_terminal_s": 20.231169191,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0066",
+          "submit_to_accept_s": 0.449035812,
+          "accept_to_first_grant_call_return_s": 0.001403726,
+          "first_grant_call_return_to_client_terminal_s": 22.063244043,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0068",
+          "submit_to_accept_s": 1.253356064,
+          "accept_to_first_grant_call_return_s": 0.00138317,
+          "first_grant_call_return_to_client_terminal_s": 21.585797946,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0070",
+          "submit_to_accept_s": 0.809116943,
+          "accept_to_first_grant_call_return_s": 0.004675047,
+          "first_grant_call_return_to_client_terminal_s": 21.072466568,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0072",
+          "submit_to_accept_s": 0.686040602,
+          "accept_to_first_grant_call_return_s": 0.0014067,
+          "first_grant_call_return_to_client_terminal_s": 20.190686689,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0074",
+          "submit_to_accept_s": 0.558757844,
+          "accept_to_first_grant_call_return_s": 0.001116464,
+          "first_grant_call_return_to_client_terminal_s": 19.296910391,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0076",
+          "submit_to_accept_s": 10.461133755,
+          "accept_to_first_grant_call_return_s": 0.001621474,
+          "first_grant_call_return_to_client_terminal_s": 7.68914466,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0078",
+          "submit_to_accept_s": 4.946438281,
+          "accept_to_first_grant_call_return_s": 0.001477537,
+          "first_grant_call_return_to_client_terminal_s": 7.689260521,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0080",
+          "submit_to_accept_s": 3.02637658,
+          "accept_to_first_grant_call_return_s": 0.001653697,
+          "first_grant_call_return_to_client_terminal_s": 4.618311909,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0082",
+          "submit_to_accept_s": 0.010617526,
+          "accept_to_first_grant_call_return_s": 0.000891446,
+          "first_grant_call_return_to_client_terminal_s": 2.736842781,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0084",
+          "submit_to_accept_s": 0.004023526,
+          "accept_to_first_grant_call_return_s": 0.001003525,
+          "first_grant_call_return_to_client_terminal_s": 1.991409947,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0001",
+          "submit_to_accept_s": 0.002786773,
+          "accept_to_first_grant_call_return_s": 0.000671406,
+          "first_grant_call_return_to_client_terminal_s": 1.966866993,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0003",
+          "submit_to_accept_s": 0.003312004,
+          "accept_to_first_grant_call_return_s": 0.000958278,
+          "first_grant_call_return_to_client_terminal_s": 1.958742897,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0005",
+          "submit_to_accept_s": 0.002730318,
+          "accept_to_first_grant_call_return_s": 0.00052765,
+          "first_grant_call_return_to_client_terminal_s": 1.962130343,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0007",
+          "submit_to_accept_s": 0.002970293,
+          "accept_to_first_grant_call_return_s": 0.000653846,
+          "first_grant_call_return_to_client_terminal_s": 1.962605808,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0009",
+          "submit_to_accept_s": 0.003460216,
+          "accept_to_first_grant_call_return_s": 0.000695287,
+          "first_grant_call_return_to_client_terminal_s": 5.73952122,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0011",
+          "submit_to_accept_s": 0.123581644,
+          "accept_to_first_grant_call_return_s": 0.000665596,
+          "first_grant_call_return_to_client_terminal_s": 8.185721211,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0013",
+          "submit_to_accept_s": 0.0853266,
+          "accept_to_first_grant_call_return_s": 0.001220865,
+          "first_grant_call_return_to_client_terminal_s": 8.21794437,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0015",
+          "submit_to_accept_s": 0.052884292,
+          "accept_to_first_grant_call_return_s": 0.001836799,
+          "first_grant_call_return_to_client_terminal_s": 8.248142532,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0017",
+          "submit_to_accept_s": 0.037347482,
+          "accept_to_first_grant_call_return_s": 0.003895121,
+          "first_grant_call_return_to_client_terminal_s": 8.25904322,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0019",
+          "submit_to_accept_s": 0.031750682,
+          "accept_to_first_grant_call_return_s": 0.003187954,
+          "first_grant_call_return_to_client_terminal_s": 8.267815019,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0021",
+          "submit_to_accept_s": 0.030205812,
+          "accept_to_first_grant_call_return_s": 0.001317541,
+          "first_grant_call_return_to_client_terminal_s": 8.267698473,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0023",
+          "submit_to_accept_s": 0.03236391,
+          "accept_to_first_grant_call_return_s": 0.001261861,
+          "first_grant_call_return_to_client_terminal_s": 8.261973939,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0025",
+          "submit_to_accept_s": 0.026702794,
+          "accept_to_first_grant_call_return_s": 0.000941441,
+          "first_grant_call_return_to_client_terminal_s": 8.269448832,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0027",
+          "submit_to_accept_s": 0.024328805,
+          "accept_to_first_grant_call_return_s": 0.002939948,
+          "first_grant_call_return_to_client_terminal_s": 8.266607712,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0029",
+          "submit_to_accept_s": 0.022676278,
+          "accept_to_first_grant_call_return_s": 0.001001381,
+          "first_grant_call_return_to_client_terminal_s": 8.269206747,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0031",
+          "submit_to_accept_s": 0.020751014,
+          "accept_to_first_grant_call_return_s": 0.001273107,
+          "first_grant_call_return_to_client_terminal_s": 8.596581541,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0033",
+          "submit_to_accept_s": 0.021728916,
+          "accept_to_first_grant_call_return_s": 0.000815699,
+          "first_grant_call_return_to_client_terminal_s": 8.925796004,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0035",
+          "submit_to_accept_s": 0.020057203,
+          "accept_to_first_grant_call_return_s": 0.001944944,
+          "first_grant_call_return_to_client_terminal_s": 9.256446291,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0037",
+          "submit_to_accept_s": 0.018948005,
+          "accept_to_first_grant_call_return_s": 0.001926894,
+          "first_grant_call_return_to_client_terminal_s": 9.602786561,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0039",
+          "submit_to_accept_s": 0.066423574,
+          "accept_to_first_grant_call_return_s": 0.001543726,
+          "first_grant_call_return_to_client_terminal_s": 9.612606536,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0041",
+          "submit_to_accept_s": 0.851935499,
+          "accept_to_first_grant_call_return_s": 0.001220892,
+          "first_grant_call_return_to_client_terminal_s": 9.956649521,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0043",
+          "submit_to_accept_s": 0.397051872,
+          "accept_to_first_grant_call_return_s": 0.001188751,
+          "first_grant_call_return_to_client_terminal_s": 9.969513288,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0045",
+          "submit_to_accept_s": 0.260259107,
+          "accept_to_first_grant_call_return_s": 0.001423355,
+          "first_grant_call_return_to_client_terminal_s": 9.976367802,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0047",
+          "submit_to_accept_s": 1.052110211,
+          "accept_to_first_grant_call_return_s": 0.001204564,
+          "first_grant_call_return_to_client_terminal_s": 9.994699231,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0049",
+          "submit_to_accept_s": 0.60261468,
+          "accept_to_first_grant_call_return_s": 0.00126664,
+          "first_grant_call_return_to_client_terminal_s": 10.314478609,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0051",
+          "submit_to_accept_s": 0.476751305,
+          "accept_to_first_grant_call_return_s": 0.001573249,
+          "first_grant_call_return_to_client_terminal_s": 10.313724169,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0053",
+          "submit_to_accept_s": 0.027954128,
+          "accept_to_first_grant_call_return_s": 0.001295771,
+          "first_grant_call_return_to_client_terminal_s": 10.32063812,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0055",
+          "submit_to_accept_s": 1.152910191,
+          "accept_to_first_grant_call_return_s": 0.001050147,
+          "first_grant_call_return_to_client_terminal_s": 10.000164598,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0057",
+          "submit_to_accept_s": 0.709280053,
+          "accept_to_first_grant_call_return_s": 0.001287637,
+          "first_grant_call_return_to_client_terminal_s": 10.321652899,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0059",
+          "submit_to_accept_s": 0.584153766,
+          "accept_to_first_grant_call_return_s": 0.001225972,
+          "first_grant_call_return_to_client_terminal_s": 10.317267157,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0061",
+          "submit_to_accept_s": 0.45779343,
+          "accept_to_first_grant_call_return_s": 0.001902442,
+          "first_grant_call_return_to_client_terminal_s": 10.002924474,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0063",
+          "submit_to_accept_s": 0.011426011,
+          "accept_to_first_grant_call_return_s": 0.001360278,
+          "first_grant_call_return_to_client_terminal_s": 20.97486187,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0065",
+          "submit_to_accept_s": 1.138953887,
+          "accept_to_first_grant_call_return_s": 0.001687341,
+          "first_grant_call_return_to_client_terminal_s": 22.065531323,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0067",
+          "submit_to_accept_s": 0.693229372,
+          "accept_to_first_grant_call_return_s": 0.001674657,
+          "first_grant_call_return_to_client_terminal_s": 21.585917978,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0069",
+          "submit_to_accept_s": 0.564165304,
+          "accept_to_first_grant_call_return_s": 0.000819043,
+          "first_grant_call_return_to_client_terminal_s": 21.586117089,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0071",
+          "submit_to_accept_s": 0.120045273,
+          "accept_to_first_grant_call_return_s": 0.002830218,
+          "first_grant_call_return_to_client_terminal_s": 21.074665463,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0073",
+          "submit_to_accept_s": 1.247094981,
+          "accept_to_first_grant_call_return_s": 0.001313535,
+          "first_grant_call_return_to_client_terminal_s": 19.293530203,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0075",
+          "submit_to_accept_s": 0.379129121,
+          "accept_to_first_grant_call_return_s": 0.001127393,
+          "first_grant_call_return_to_client_terminal_s": 19.29369248,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0077",
+          "submit_to_accept_s": 7.703253137,
+          "accept_to_first_grant_call_return_s": 0.001712861,
+          "first_grant_call_return_to_client_terminal_s": 7.686471655,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0079",
+          "submit_to_accept_s": 2.188571858,
+          "accept_to_first_grant_call_return_s": 0.001409467,
+          "first_grant_call_return_to_client_terminal_s": 7.686612936,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0081",
+          "submit_to_accept_s": 0.266412004,
+          "accept_to_first_grant_call_return_s": 0.001372022,
+          "first_grant_call_return_to_client_terminal_s": 4.618288898,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        },
+        {
+          "request_id": "trajectory-0083",
+          "submit_to_accept_s": 0.061065342,
+          "accept_to_first_grant_call_return_s": 0.000513431,
+          "first_grant_call_return_to_client_terminal_s": 1.991482839,
+          "scope": "Host call boundaries, not pure scheduler or GPU cost"
+        }
+      ],
+      "groups": 240,
+      "real_groups": 157,
+      "multi_request_batches": 119,
+      "sampled_decode_rows": 42
+    },
+    {
+      "name": "seq4_reference",
+      "status": "PASS_RECONSTRUCTED",
+      "stage_checks": [
+        {
+          "stage": "warmup",
+          "requests": 16,
+          "native_owners": "PASS",
+          "full_native_accounting": "UNKNOWN_BY_DESIGN",
+          "output_length_histogram": {
+            "8": 16
+          }
+        },
+        {
+          "stage": "trajectory",
+          "requests": 85,
+          "native_owners": "PASS",
+          "full_native_accounting": "UNKNOWN_BY_DESIGN",
+          "output_length_histogram": {
+            "8": 85
+          }
+        }
+      ],
+      "requests": 85,
+      "residence_s": {
+        "n": 85,
+        "mean": 11.118194103611765,
+        "median": 10.001171143,
+        "p90": 18.759074899999998,
+        "p95": 19.503837603,
+        "maximum": 21.357444057,
+        "minimum": 1.958520447
+      },
+      "native_accept_delay_s": {
+        "n": 85,
+        "mean": 0.3222151261411765,
+        "median": 0.32352486,
+        "p90": 0.7858447876000001,
+        "p95": 0.799735356,
+        "maximum": 0.824434127,
+        "minimum": 0.002608844
+      },
+      "phase_stats": [
+        {
+          "name": "low_initial",
+          "pending_start": 0,
+          "pending_end": 1,
+          "pending_at_sixths": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "residence_s": {
+            "n": 10,
+            "mean": 2.3385185815,
+            "median": 1.9608685385,
+            "p90": 2.3423682633999987,
+            "p95": 4.038220049199996,
+            "maximum": 5.734071835,
+            "minimum": 1.958520447
+          }
+        },
+        {
+          "name": "medium",
+          "pending_start": 1,
+          "pending_end": 10,
+          "pending_at_sixths": [
+            6,
+            9,
+            8,
+            9,
+            9,
+            10
+          ],
+          "residence_s": {
+            "n": 28,
+            "mean": 8.524961023571429,
+            "median": 8.336502958,
+            "p90": 9.2720961652,
+            "p95": 9.27429603845,
+            "maximum": 9.698324315,
+            "minimum": 7.850363299
+          }
+        },
+        {
+          "name": "high",
+          "pending_start": 10,
+          "pending_end": 21,
+          "pending_at_sixths": [
+            12,
+            14,
+            16,
+            18,
+            19,
+            21
+          ],
+          "residence_s": {
+            "n": 37,
+            "mean": 15.270491478243244,
+            "median": 15.063555247,
+            "p90": 19.311596901,
+            "p95": 19.7197500102,
+            "maximum": 21.04369267,
+            "minimum": 10.001171143
+          }
+        },
+        {
+          "name": "low_recovery",
+          "pending_start": 21,
+          "pending_end": 3,
+          "pending_at_sixths": [
+            19,
+            17,
+            14,
+            11,
+            9,
+            3
+          ],
+          "residence_s": {
+            "n": 10,
+            "mean": 11.795421963699999,
+            "median": 11.8140008265,
+            "p90": 19.702095489599998,
+            "p95": 20.529769773299996,
+            "maximum": 21.357444057,
+            "minimum": 2.45775544
+          }
+        }
+      ],
+      "backlog_boundaries": [
+        0,
+        1,
+        10,
+        21,
+        3,
+        0
+      ],
+      "peak_outstanding": 22,
+      "drain_seconds": 2.27747904,
+      "offer_lateness_ms": {
+        "median": 1.034457,
+        "maximum": 2.661105
+      },
+      "kv_capacity_blocks": [
+        2237,
+        2237
+      ],
+      "effective_scheduler": {
+        "max_num_seqs": 4,
+        "max_num_active_seqs": null,
+        "active_requests": 4,
+        "max_num_batched_tokens": 512,
+        "async_scheduling": true,
+        "max_concurrent_batches": 2,
+        "executor_backend": "mp"
+      },
+      "cleanup": "PASS",
+      "warnings": {
+        "sitecustomize_wrapt": 7,
+        "coordinator_out_of_order": 10
+      },
+      "native_KV_scheduler_worker_MoE": "UNKNOWN_BY_DESIGN; acceptance only"
+    }
+  ],
+  "matched_contrasts": [
+    {
+      "axis": "active_limit",
+      "left": "seq4_observed",
+      "right": "seq8_observed",
+      "median_residence_ratio_right_over_left": 0.9630177119387798,
+      "paired_residence_delta_seconds": {
+        "trajectory-0000": -6.333607479,
+        "trajectory-0001": -3.828254138,
+        "trajectory-0002": -2.219703587,
+        "trajectory-0003": -0.371629475,
+        "trajectory-0004": -0.061910132,
+        "trajectory-0005": -0.032069693,
+        "trajectory-0006": 0.00323889,
+        "trajectory-0007": 0.004212114,
+        "trajectory-0008": 0.002254939,
+        "trajectory-0009": 0.018337416,
+        "trajectory-0010": 0.020355091,
+        "trajectory-0011": 0.445905541,
+        "trajectory-0012": 0.444519428,
+        "trajectory-0013": 0.441054096,
+        "trajectory-0014": 0.450905702,
+        "trajectory-0015": 0.452769849,
+        "trajectory-0016": 0.456515959,
+        "trajectory-0017": 0.45231102,
+        "trajectory-0018": -0.458291483,
+        "trajectory-0019": -0.031263193,
+        "trajectory-0020": -0.033758699,
+        "trajectory-0021": -0.033824767,
+        "trajectory-0022": -0.025369438,
+        "trajectory-0023": -0.02443358,
+        "trajectory-0024": -0.021192211,
+        "trajectory-0025": -0.017346706,
+        "trajectory-0026": -0.93061986,
+        "trajectory-0027": -0.507166291,
+        "trajectory-0028": -0.507313576,
+        "trajectory-0029": -0.507162611,
+        "trajectory-0030": -0.491389588,
+        "trajectory-0031": -0.163020391,
+        "trajectory-0032": -0.154175686,
+        "trajectory-0033": 0.171155859,
+        "trajectory-0034": -0.736640314,
+        "trajectory-0035": 0.013844925,
+        "trajectory-0036": 0.025649743,
+        "trajectory-0037": 0.36258628,
+        "trajectory-0038": 0.380296423,
+        "trajectory-0039": -0.534650026,
+        "trajectory-0040": -0.196688267,
+        "trajectory-0041": 0.138890948,
+        "trajectory-0042": -1.694019049,
+        "trajectory-0043": -1.251310777,
+        "trajectory-0044": -0.918174126,
+        "trajectory-0045": -1.837401559,
+        "trajectory-0046": -1.4934777,
+        "trajectory-0047": -1.472257401,
+        "trajectory-0048": -2.392785229,
+        "trajectory-0049": -2.057709333,
+        "trajectory-0050": -2.635654655,
+        "trajectory-0051": -3.131644215,
+        "trajectory-0052": -3.11336207,
+        "trajectory-0053": -4.032102986,
+        "trajectory-0054": -3.694845003,
+        "trajectory-0055": -3.674578357,
+        "trajectory-0056": -4.588979702,
+        "trajectory-0057": -4.250211109,
+        "trajectory-0058": -6.08252038,
+        "trajectory-0059": -5.32656395,
+        "trajectory-0060": -5.307147329,
+        "trajectory-0061": -6.225380071,
+        "trajectory-0062": 4.768752183,
+        "trajectory-0063": 3.853677315,
+        "trajectory-0064": 3.445589764,
+        "trajectory-0065": 5.616386867,
+        "trajectory-0066": 3.783303113,
+        "trajectory-0067": 3.743430203,
+        "trajectory-0068": 4.071238802,
+        "trajectory-0069": 3.155453114,
+        "trajectory-0070": 2.66804284,
+        "trajectory-0071": 1.756574665,
+        "trajectory-0072": 1.209058478,
+        "trajectory-0073": 0.6432562,
+        "trajectory-0074": -1.182738415,
+        "trajectory-0075": -1.679505213,
+        "trajectory-0076": -1.36351447,
+        "trajectory-0077": -1.806476164,
+        "trajectory-0078": -2.717046193,
+        "trajectory-0079": -3.131757139,
+        "trajectory-0080": -2.962617996,
+        "trajectory-0081": -3.31157551,
+        "trajectory-0082": -3.172491443,
+        "trajectory-0083": -2.248395987,
+        "trajectory-0084": -0.457377894
+      },
+      "peak_outstanding_delta": -4,
+      "drain_seconds_delta": -0.4565901860000001,
+      "output_length_changes": [],
+      "output_token_changes": []
+    },
+    {
+      "axis": "active_limit",
+      "left": "seq4_reference",
+      "right": "seq8_reference",
+      "median_residence_ratio_right_over_left": 1.073974323648868,
+      "paired_residence_delta_seconds": {
+        "trajectory-0000": 0.006018587,
+        "trajectory-0001": -0.005209988,
+        "trajectory-0002": 0.002719241,
+        "trajectory-0003": -0.004475417,
+        "trajectory-0004": 0.002512993,
+        "trajectory-0005": 0.002188944,
+        "trajectory-0006": 0.002104531,
+        "trajectory-0007": -0.000133064,
+        "trajectory-0008": 0.000108165,
+        "trajectory-0009": -0.003438854,
+        "trajectory-0010": 0.000480686,
+        "trajectory-0011": 0.422215482,
+        "trajectory-0012": 0.421580387,
+        "trajectory-0013": 0.424441681,
+        "trajectory-0014": 0.434163919,
+        "trajectory-0015": 0.438980893,
+        "trajectory-0016": 0.439736289,
+        "trajectory-0017": 0.438768952,
+        "trajectory-0018": -0.471333085,
+        "trajectory-0019": -0.048232504,
+        "trajectory-0020": -0.049619915,
+        "trajectory-0021": -0.045815975,
+        "trajectory-0022": -0.040626563,
+        "trajectory-0023": -0.038849753,
+        "trajectory-0024": -0.039667,
+        "trajectory-0025": -0.03421432,
+        "trajectory-0026": -0.945865466,
+        "trajectory-0027": -0.521771564,
+        "trajectory-0028": -0.522031544,
+        "trajectory-0029": -0.522224358,
+        "trajectory-0030": -0.509340985,
+        "trajectory-0031": -0.182036661,
+        "trajectory-0032": -0.172864222,
+        "trajectory-0033": 3.019111776,
+        "trajectory-0034": 2.113434304,
+        "trajectory-0035": 4.882870524,
+        "trajectory-0036": 4.902514203,
+        "trajectory-0037": 4.925055515,
+        "trajectory-0038": 4.951187067,
+        "trajectory-0039": 4.035020065,
+        "trajectory-0040": 4.048951823,
+        "trajectory-0041": 4.390120068,
+        "trajectory-0042": 2.560636126,
+        "trajectory-0043": 3.000027651,
+        "trajectory-0044": 3.341837256,
+        "trajectory-0045": 2.424294658,
+        "trajectory-0046": 1.515728302,
+        "trajectory-0047": 0.599050337,
+        "trajectory-0048": -0.315443981,
+        "trajectory-0049": -1.23518837,
+        "trajectory-0050": -2.138438627,
+        "trajectory-0051": 0.626707413,
+        "trajectory-0052": 0.649489447,
+        "trajectory-0053": 0.665381187,
+        "trajectory-0054": 0.691021689,
+        "trajectory-0055": -0.221139201,
+        "trajectory-0056": -0.204344652,
+        "trajectory-0057": 0.135522851,
+        "trajectory-0058": -1.696222988,
+        "trajectory-0059": -1.254615195,
+        "trajectory-0060": -0.913927113,
+        "trajectory-0061": -1.83457465,
+        "trajectory-0062": -2.739535547,
+        "trajectory-0063": -3.65803011,
+        "trajectory-0064": -4.570771353,
+        "trajectory-0065": -5.492988527,
+        "trajectory-0066": -6.396127764,
+        "trajectory-0067": -5.647677144,
+        "trajectory-0068": -6.067269388,
+        "trajectory-0069": -6.517014461,
+        "trajectory-0070": -6.500366854,
+        "trajectory-0071": -7.416619011,
+        "trajectory-0072": -7.943914651,
+        "trajectory-0073": -8.475086979,
+        "trajectory-0074": -10.302691656,
+        "trajectory-0075": -10.494097751,
+        "trajectory-0076": -11.210680563,
+        "trajectory-0077": -11.655649314,
+        "trajectory-0078": -11.264455138,
+        "trajectory-0079": -10.765094977,
+        "trajectory-0080": -8.587375418,
+        "trajectory-0081": -6.239750331,
+        "trajectory-0082": -3.9587957,
+        "trajectory-0083": -2.342564025,
+        "trajectory-0084": -0.494325522
+      },
+      "peak_outstanding_delta": 1,
+      "drain_seconds_delta": -0.4938654439999999,
+      "output_length_changes": [],
+      "output_token_changes": []
+    },
+    {
+      "axis": "observer",
+      "left": "seq4_reference",
+      "right": "seq4_observed",
+      "median_residence_ratio_right_over_left": 0.9992063909429691,
+      "paired_residence_delta_seconds": {
+        "trajectory-0000": 6.342245737,
+        "trajectory-0001": 3.833644161,
+        "trajectory-0002": 2.224339028,
+        "trajectory-0003": 0.369130343,
+        "trajectory-0004": 0.06456383,
+        "trajectory-0005": 0.038937557,
+        "trajectory-0006": 0.001985421,
+        "trajectory-0007": 2.4865e-05,
+        "trajectory-0008": -0.001310784,
+        "trajectory-0009": -0.008732528,
+        "trajectory-0010": -0.0072625,
+        "trajectory-0011": -0.007740122,
+        "trajectory-0012": -0.008901466,
+        "trajectory-0013": -0.004237645,
+        "trajectory-0014": -0.004926111,
+        "trajectory-0015": -0.004024428,
+        "trajectory-0016": -0.005099987,
+        "trajectory-0017": -0.00440277,
+        "trajectory-0018": -0.003085495,
+        "trajectory-0019": -0.002688491,
+        "trajectory-0020": -0.003746211,
+        "trajectory-0021": -0.001901087,
+        "trajectory-0022": -0.002872252,
+        "trajectory-0023": -0.004099432,
+        "trajectory-0024": -0.008781345,
+        "trajectory-0025": -0.004231961,
+        "trajectory-0026": -0.004298565,
+        "trajectory-0027": -0.004613039,
+        "trajectory-0028": -0.004096655,
+        "trajectory-0029": -0.003523368,
+        "trajectory-0030": -0.004366751,
+        "trajectory-0031": -0.008925181,
+        "trajectory-0032": -0.007377275,
+        "trajectory-0033": -0.008742541,
+        "trajectory-0034": -0.009113312,
+        "trajectory-0035": -0.009802927,
+        "trajectory-0036": -0.011166466,
+        "trajectory-0037": -0.010166053,
+        "trajectory-0038": -0.00793702,
+        "trajectory-0039": -0.011490529,
+        "trajectory-0040": -0.01026607,
+        "trajectory-0041": -0.014085568,
+        "trajectory-0042": -0.009443641,
+        "trajectory-0043": -0.011816728,
+        "trajectory-0044": -0.012791163,
+        "trajectory-0045": -0.01170837,
+        "trajectory-0046": -0.011537886,
+        "trajectory-0047": -0.013205424,
+        "trajectory-0048": -0.011922708,
+        "trajectory-0049": -0.012032277,
+        "trajectory-0050": -0.011931943,
+        "trajectory-0051": -0.012045798,
+        "trajectory-0052": -0.011120427,
+        "trajectory-0053": -0.009788566,
+        "trajectory-0054": -0.013323251,
+        "trajectory-0055": -0.014422038,
+        "trajectory-0056": -0.010239477,
+        "trajectory-0057": -0.011180851,
+        "trajectory-0058": -0.010761625,
+        "trajectory-0059": -0.011928983,
+        "trajectory-0060": -0.009574316,
+        "trajectory-0061": -0.009856297,
+        "trajectory-0062": -0.007293774,
+        "trajectory-0063": -0.009053429,
+        "trajectory-0064": -0.008213195,
+        "trajectory-0065": -0.009236671,
+        "trajectory-0066": -0.008475467,
+        "trajectory-0067": -0.006975239,
+        "trajectory-0068": -0.003255832,
+        "trajectory-0069": -0.005755599,
+        "trajectory-0070": -0.003434763,
+        "trajectory-0071": -0.005550242,
+        "trajectory-0072": -0.00470256,
+        "trajectory-0073": -0.00495524,
+        "trajectory-0074": -0.004169556,
+        "trajectory-0075": -0.00398985,
+        "trajectory-0076": -0.002753512,
+        "trajectory-0077": -0.005437345,
+        "trajectory-0078": -0.002968368,
+        "trajectory-0079": -0.004440598,
+        "trajectory-0080": -0.006249473,
+        "trajectory-0081": -0.004547487,
+        "trajectory-0082": -0.00324592,
+        "trajectory-0083": -0.004565918,
+        "trajectory-0084": -0.003940548
+      },
+      "peak_outstanding_delta": 0,
+      "drain_seconds_delta": -0.003324848999999741,
+      "output_length_changes": [],
+      "output_token_changes": []
+    },
+    {
+      "axis": "observer",
+      "left": "seq8_reference",
+      "right": "seq8_observed",
+      "median_residence_ratio_right_over_left": 0.8959743554121593,
+      "paired_residence_delta_seconds": {
+        "trajectory-0000": 0.002619671,
+        "trajectory-0001": 0.010600011,
+        "trajectory-0002": 0.0019162,
+        "trajectory-0003": 0.001976285,
+        "trajectory-0004": 0.000140705,
+        "trajectory-0005": 0.00467892,
+        "trajectory-0006": 0.00311978,
+        "trajectory-0007": 0.004370043,
+        "trajectory-0008": 0.00083599,
+        "trajectory-0009": 0.013043742,
+        "trajectory-0010": 0.012611905,
+        "trajectory-0011": 0.015949937,
+        "trajectory-0012": 0.014037575,
+        "trajectory-0013": 0.01237477,
+        "trajectory-0014": 0.011815672,
+        "trajectory-0015": 0.009764528,
+        "trajectory-0016": 0.011679683,
+        "trajectory-0017": 0.009139298,
+        "trajectory-0018": 0.009956107,
+        "trajectory-0019": 0.01428082,
+        "trajectory-0020": 0.012115005,
+        "trajectory-0021": 0.010090121,
+        "trajectory-0022": 0.012384873,
+        "trajectory-0023": 0.010316741,
+        "trajectory-0024": 0.009693444,
+        "trajectory-0025": 0.012635653,
+        "trajectory-0026": 0.010947041,
+        "trajectory-0027": 0.009992234,
+        "trajectory-0028": 0.010621313,
+        "trajectory-0029": 0.011538379,
+        "trajectory-0030": 0.013584646,
+        "trajectory-0031": 0.010091089,
+        "trajectory-0032": 0.011311261,
+        "trajectory-0033": -2.856698458,
+        "trajectory-0034": -2.85918793,
+        "trajectory-0035": -4.878828526,
+        "trajectory-0036": -4.888030926,
+        "trajectory-0037": -4.572635288,
+        "trajectory-0038": -4.578827664,
+        "trajectory-0039": -4.58116062,
+        "trajectory-0040": -4.25590616,
+        "trajectory-0041": -4.265314688,
+        "trajectory-0042": -4.264098816,
+        "trajectory-0043": -4.263155156,
+        "trajectory-0044": -4.272802545,
+        "trajectory-0045": -4.273404587,
+        "trajectory-0046": -3.020743888,
+        "trajectory-0047": -2.084513162,
+        "trajectory-0048": -2.089263956,
+        "trajectory-0049": -0.83455324,
+        "trajectory-0050": -0.509147971,
+        "trajectory-0051": -3.770397426,
+        "trajectory-0052": -3.773971944,
+        "trajectory-0053": -4.707272739,
+        "trajectory-0054": -4.399189943,
+        "trajectory-0055": -3.467861194,
+        "trajectory-0056": -4.394874527,
+        "trajectory-0057": -4.396914811,
+        "trajectory-0058": -4.397059017,
+        "trajectory-0059": -4.083877738,
+        "trajectory-0060": -4.402794532,
+        "trajectory-0061": -4.400661718,
+        "trajectory-0062": 7.500993956,
+        "trajectory-0063": 7.502653996,
+        "trajectory-0064": 8.008147922,
+        "trajectory-0065": 11.100138723,
+        "trajectory-0066": 10.17095541,
+        "trajectory-0067": 9.384132108,
+        "trajectory-0068": 10.135252358,
+        "trajectory-0069": 9.666711976,
+        "trajectory-0070": 9.164974931,
+        "trajectory-0071": 9.167643434,
+        "trajectory-0072": 9.148270569,
+        "trajectory-0073": 9.113387939,
+        "trajectory-0074": 9.115783685,
+        "trajectory-0075": 8.810602688,
+        "trajectory-0076": 9.844412581,
+        "trajectory-0077": 9.843735805,
+        "trajectory-0078": 8.544440577,
+        "trajectory-0079": 7.62889724,
+        "trajectory-0080": 5.618507949,
+        "trajectory-0081": 2.923627334,
+        "trajectory-0082": 0.783058337,
+        "trajectory-0083": 0.08960212,
+        "trajectory-0084": 0.03300708
+      },
+      "peak_outstanding_delta": -5,
+      "drain_seconds_delta": 0.033950409000000015,
+      "output_length_changes": [],
+      "output_token_changes": []
+    }
+  ],
+  "terminal_outputs_all_identical": true,
+  "total_requests": 404,
+  "main_requests": 340,
+  "native_owners_verified": 404,
+  "padding_comparisons": 992,
+  "all_padding_equal": true
+}

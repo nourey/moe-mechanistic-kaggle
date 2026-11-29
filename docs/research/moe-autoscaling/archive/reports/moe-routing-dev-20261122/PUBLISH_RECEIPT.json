@@ -1,0 +1,10 @@
+{
+  "commit": "aaea832329e81a057769ed19298b2e06714e70ea",
+  "tag": "routing-v0.8.0",
+  "remote_main_verified": "aaea832329e81a057769ed19298b2e06714e70ea",
+  "remote_tag_verified": "aaea832329e81a057769ed19298b2e06714e70ea",
+  "working_tree": "CLEAN",
+  "tests": "84 PASS",
+  "GPU": "NOT_RUN",
+  "patch_sha256": "ee93fd80be64f9151fea5ab86f184fe8969007d1028d3cd4f34c2853878a6b55"
+}

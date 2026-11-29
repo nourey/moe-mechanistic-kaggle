@@ -1,0 +1,254 @@
+# llm-d #1525 — Finalize the 4-GPU MoE Experiment and Resource Proposal
+
+We have implemented and validated the initial experiment infrastructure in:
+
+Repository: https://github.com/nourey/moe-mechanistic-kaggle
+
+Commit: `1d274fcc12057fe1c6b91803fba8cef04128460e`
+
+Tag: `capacity-v0.11.0`
+
+The 2×T4 physical B-condition smoke test has PASSED. The repository also passed 144/144 CPU tests.
+
+We now want to prepare a scientifically defensible experiment proposal before requesting four physical GPUs from the llm-d community.
+
+**Do not implement new code yet. Your task is to finalize the experimental reasoning, workload protocol, success criteria and resource proposal.**
+
+Respond in Turkish, except for the final llm-d proposal, which should be written in clear, professional English.
+
+## Background — our actual objective
+
+Our research is motivated by llm-d autoscaling issue #1525.
+
+We want to understand which physical mechanisms restrict the progress of MoE serving groups under load, and which restrictions are relieved when additional decode capacity becomes available.
+
+We are particularly interested in:
+
+- Expert routing and workload distribution.
+- Physical expert execution.
+- Padding and tiled computation.
+- Expert parallel communication.
+- Cross-rank synchronization.
+- Scheduler progress and request queues.
+- KV allocation, ownership and release.
+- How these mechanisms affect service capacity and SLO-goodput.
+
+Our eventual objective is a reduced mechanistic representation in BLIS, calibrated and validated against independent physical evidence.
+
+We are NOT trying to demonstrate that simply adding GPUs increases throughput.
+
+We want to understand **why additional capacity helps, when it helps, and which observable physical conditions could predict its benefit.**
+
+## Existing experiment design
+
+The current implementation includes:
+
+- A: D1(EP1), one GPU. Not feasible on our current T4 memory configuration.
+- B: D1(EP2), two GPUs.
+- C0: Four GPUs, two resident EP2 groups, but all main requests go to D1.
+- C1: The same four-GPU topology, with requests routed to D2 as well after the predefined midpoint.
+
+The primary comparison is C0 versus C1.
+
+Both groups are already loaded in C0 and C1, so the comparison separates D2 residency from activating D2 for new requests.
+
+The model is OLMoE-1B-7B-0924, FP16, with 16 MoE layers, 64 experts per layer and top-8 routing.
+
+The backend uses native vLLM with TritonExperts and AllGather/ReduceScatter. Prefill and decode are collocated.
+
+The current workload has:
+
+- 85 scheduled offers over 100 seconds.
+- Four low/medium/high/low phases.
+- 32 input tokens per request.
+- A maximum of 8 output tokens.
+- Frozen prompt content and arrival schedules.
+- Configurable intensity.
+- Open-loop submission.
+- A fixed C1 activation boundary at the workload midpoint.
+
+There are reference and diagnostic observation modes, retained request and KV accounting, bounded MoE sampling, and reproducible evidence archives.
+
+These are the existing capabilities, not proof that the workload is sufficient for our scientific question.
+
+Read the actual repository code, configuration and `CAPACITY_EXPERIMENT.md` before making recommendations.
+
+## TASK 1 — Finalize the workload design
+
+Critically evaluate whether the current workload is capable of exposing meaningful MoE-specific capacity limitations and testing their relief through D2.
+
+Answer explicitly:
+
+1. Are 32 input tokens and 8 generated tokens sufficient? If not, what is the smallest justified extension?
+2. Does the current low→medium→high→low schedule serve our intervention question, or should the main C0/C1 comparison use a different schedule?
+3. How should we select load intensity on unfamiliar four-GPU hardware without assuming that Kaggle T4 rates transfer?
+4. How can we identify a region where D1 is under meaningful pressure, without confusing scheduler configuration limits with physical execution limits?
+5. How should we choose narrative, identifiers or mixed prompts? Could different prompt families reveal different MoE execution behavior?
+6. How will we verify that the intended workload was actually delivered, including late submissions, native admission delays, completion accounting and stable routing assignments?
+7. What must remain identical between C0 and C1?
+8. How should we handle the existing C1 midpoint activation and backlog carried from the first half?
+9. Which small independent repetitions and warmup controls are necessary?
+
+Produce a **specific, bounded experiment matrix**, not a long list of hypothetical possibilities.
+
+Separate:
+
+- Preliminary hardware feasibility.
+- Small capacity-range discovery.
+- Primary C0/C1 intervention.
+- Minimal confirmation runs.
+
+Do not automatically expand into many workload dimensions.
+
+Most importantly: **we need a workload that exposes a meaningful capacity restriction and lets us study what actually changes when D2 receives new requests.**
+
+## TASK 2 — Define success criteria and the scientific interpretation
+
+Define exactly what the experiment must establish at three distinct levels.
+
+### Level A — Experimental validity
+
+Confirm that the four GPUs and two EP2 groups are physically independent, the model and runtime are correct, requests follow the frozen schedule, actual ownership matches the plan, outputs are accounted for, KV conservation holds and the run terminates cleanly.
+
+### Level B — Capacity intervention
+
+Determine whether activating D2 changes:
+
+- SLO-goodput.
+- Throughput and request completion progress.
+- TTFT, TPOT and end-to-end latency.
+- Backlog and scheduler waiting.
+- Per-group work distribution.
+- Batch composition.
+
+Explain how to select defensible SLO thresholds **before inspecting intervention results**.
+
+Distinguish better latency from better sustainable goodput.
+
+Avoid treating a finite 85-request cohort as a direct measurement of steady-state hardware capacity.
+
+### Level C — MoE-specific physical explanation
+
+This is the most important scientific requirement.
+
+We want to investigate which MoE-specific mechanisms restrict group progress and how they change after the routing intervention.
+
+Consider:
+
+- Real expert assignments per layer and rank.
+- Active expert distributions.
+- Native padded/tiled work.
+- Expert execution intervals.
+- Dispatch/combine dependencies.
+- Collective participation and synchronization.
+- Request-owned versus remote expert work.
+- Prefill/decode batch composition.
+
+Specify which observations would support a proposed physical explanation, what could falsify it and what would remain merely correlated.
+
+Do not label active-expert imbalance, high padding or long collective durations as bottlenecks without showing how they restrict progress.
+
+The earlier approximately 300 ms difference between identifiers and narrative prompts remains an unresolved physical observation. Explain whether and how the new experiment could help investigate its relevance to capacity, without making its complete explanation mandatory.
+
+### BLIS connection
+
+Specify what evidence would justify adding a particular state variable or transition mechanism to BLIS.
+
+We want to distinguish:
+
+1. Mechanisms that have been physically observed.
+2. Parameters that can be calibrated.
+3. Predictions that must be validated on independent workloads.
+4. Measurements that are retrospective and cannot be prospective autoscaling signals.
+
+Do not start BLIS implementation or calibration.
+
+## TASK 3 — Prepare a one-page llm-d resource proposal
+
+Write a concise, technically credible proposal in English for SIG Autoscaling and, if appropriate, SIG Benchmarking maintainers.
+
+It must answer four questions directly.
+
+### A. Why this experiment and workload?
+
+What physical problem are we investigating?
+
+Why was this workload selected?
+
+How will we verify that it was generated correctly and created meaningful pressure?
+
+### B. Why this MoE model and configuration?
+
+Why OLMoE-1B-7B-0924?
+
+Why FP16 and EP2?
+
+Which actual MoE mechanisms are exercised?
+
+What are the limitations of transferring conclusions to larger Wide-EP deployments and DeepEP-based systems?
+
+### C. What resources are required and why?
+
+Specify:
+
+- Four dedicated, homogeneous physical NVIDIA GPUs.
+- Minimum feasible GPU memory requirements, with runtime headroom.
+- Single-host versus multi-host assumptions.
+- CUDA/NCCL and software requirements.
+- CPU, RAM, storage and evidence requirements.
+- A realistic, bounded initial GPU-time request.
+
+Do not invent access to an llm-d cluster or promise that any particular GPU SKU is available.
+
+If a GPU-hour estimate depends on missing information, distinguish a provisional request budget from a measured runtime.
+
+Explain why two GPUs cannot establish the full C0/C1 intervention.
+
+### D. What data and outcomes will be produced?
+
+Describe the physical observations, request-level measurements, evidence archives and intended analysis.
+
+Explain how the results could contribute to:
+
+- MoE-specific autoscaling signals.
+- Understanding whether additional decode capacity actually relieves relevant restrictions.
+- Reduced mechanistic modeling in BLIS.
+- Future validation against llm-d Wide-EP deployments.
+
+The requested allocation is for a reproducible research experiment, not general development access.
+
+Include links to the experiment repository, exact commit and relevant llm-d issue.
+
+## Required deliverables
+
+Provide exactly these three artifacts:
+
+**1. WORKLOAD_PLAN**
+
+A concise, executable experimental matrix with workload settings, rationale, selection procedure, controls, repetitions, and workload-integrity checks.
+
+**2. SUCCESS_CRITERIA**
+
+A clear table of validity criteria, capacity-intervention outcomes, MoE-specific evidence requirements, interpretations, failure cases and BLIS relevance.
+
+**3. LLM_D_GPU_PROPOSAL**
+
+A one-page English proposal suitable for maintainer review.
+
+The proposal should be understandable without reading the entire repository.
+
+## Working constraints
+
+- Review the actual implementation before evaluating it.
+- Distinguish existing capabilities from recommended changes.
+- Identify any required code changes, but do not implement them yet.
+- Reuse the existing experiment infrastructure.
+- Avoid a new benchmarking framework.
+- Do not run GPU experiments.
+- Do not push commits.
+- Do not claim that D2 benefit or MoE bottleneck relief has already been demonstrated.
+- Do not turn this into an exhaustive scientific research program.
+
+**Keep the work focused and practical. We want a defensible, executable four-GPU experiment that llm-d maintainers can evaluate and potentially support with GPU access.**
+
+End with a short section titled **"Blocking issues before requesting GPUs"**, containing only issues that genuinely must be resolved before submitting the proposal. Do not treat every scientific uncertainty as a blocker.

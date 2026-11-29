@@ -1,0 +1,9 @@
+{
+  "commit": "18b255594a6a1037c9c3d3e6f183ee5c4090348d",
+  "tag": "load-sensitivity-v0.10.1",
+  "branch": "main",
+  "remote": "git@github.com:nourey/moe-mechanistic-kaggle.git",
+  "push": "PASS",
+  "working_tree": "CLEAN",
+  "gpu_execution": "NOT_RUN"
+}

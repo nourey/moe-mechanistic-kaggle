@@ -1,0 +1,440 @@
+# llm-d #1525 — Research Round 3: Causal Discrimination of Wide-EP MoE Serving Bottlenecks
+
+## 1. Objective
+
+We are continuing our research into the physical behavior of Wide-EP Mixture-of-Experts serving systems.
+
+This is an iterative research discussion. **Do not implement anything, design a complete benchmark, or run experiments yet.**
+
+Our immediate objective is to establish a defensible way to distinguish the physical causes of serving performance degradation.
+
+Previous investigations identified several relevant mechanisms involving:
+
+- DP-rank scheduling, request admission and KV-cache ownership.
+- Attention, context length and batch execution efficiency.
+- Expert routing, placement and execution.
+- DeepEP dispatch/combine, synchronization and rank waiting.
+- Remote KV transfer and prefill/decode dependencies.
+- Interactions among these mechanisms.
+
+We also established that DP ranks in our target DP2/EP2 implementation are not independent decode servers. They have rank-local request ownership and KV state, while expert computation and group progression introduce dependencies between them.
+
+These findings are useful, but **they do not yet constitute a sufficiently precise causal diagnosis of performance bottlenecks**.
+
+Our next goal is to close that gap.
+
+## 2. Central research question
+
+**When a Wide-EP MoE decode group experiences degraded serving performance, what evidence allows us to determine which physical dependencies are actually limiting progress, which observations are downstream symptoms, and which constraints could be relieved by admitting another resident EP2 decode group?**
+
+The distinction matters because incorrect causal attribution will lead to an incorrect problem definition and potentially an ineffective scaling strategy.
+
+For example, suppose we observe:
+
+- Increasing queue length.
+- Increasing KV-cache usage.
+- Decreasing useful token service rate.
+- Deteriorating TPOT.
+
+This does not establish that KV capacity is the root cause.
+
+Possible explanations include:
+
+- KV allocation directly blocking scheduling.
+- Scheduler limits restricting otherwise eligible work.
+- Slower expert execution increasing request lifetime.
+- Collective synchronization delaying shared EP progression.
+- Context and batch changes simultaneously affecting execution cost and KV demand.
+- Remote KV transfer or completion delays affecting admission.
+
+Some explanations may coexist, reinforce one another or become binding at different times.
+
+**We need a method for distinguishing these possibilities without assuming in advance which explanation is correct.**
+
+## 3. Important methodological correction: Do not center the research on scenario families
+
+We previously considered whether recurring bottleneck patterns could be grouped into scenario families.
+
+This was only a tentative intuition, not an established or accepted research framework.
+
+**Do not organize the investigation around predefined bottleneck scenarios, classes, categories or taxonomies.**
+
+Do not assume that the system must fall into one of three or four operating regimes.
+
+The research must remain centered on physical mechanisms, dependencies, their interactions and the evidence required to distinguish them.
+
+If meaningful recurring patterns naturally emerge, you may mention them as an optional observation. But:
+
+- Do not force clustering.
+- Do not design a classifier.
+- Do not treat similar metric patterns as proof of common causation.
+- Do not assume that scenario-based reasoning is necessary.
+- Do not make scenario classification a required research outcome.
+
+It is entirely acceptable to conclude that such grouping would be premature or misleading.
+
+## 4. Reexamine the physical causal structure
+
+Use the actual pinned implementation and our previous research reports.
+
+Relevant local repositories:
+
+- `/Users/ayberk/dev/vllm`
+- `/Users/ayberk/dev/blis-vllm`
+- `/Users/ayberk/dev/inference-sim`
+- `/Users/ayberk/dev/llm-d`
+- `/Users/ayberk/dev/llm-d-router`
+- `/Users/ayberk/dev/llm-d-benchmark`
+
+Research records:
+
+`/Users/ayberk/dev/llm-d/docs/research/wide-ep-blis/`
+
+Target architecture:
+
+Qwen3-30B-A3B, P/D-disaggregated serving, DP2/EP2 groups, with a potential additional resident decode group D2.
+
+We previously established three distinct concepts:
+
+**Initiating cause:** What initially produces a change in the system's behavior.
+
+**Currently binding constraint:** What is actually preventing additional useful progress at a particular moment.
+
+**D2-relievable dependency:** What could change when new decode requests are admitted to another complete EP2 group.
+
+Preserve these distinctions, but challenge their adequacy if necessary.
+
+An initiating cause may create another constraint, which later becomes independently binding.
+
+There may be no single identifiable root cause.
+
+A physically real bottleneck is not necessarily one that D2 can relieve.
+
+## 5. The main task: Causal discrimination
+
+For each important candidate physical mechanism, answer the following questions.
+
+### A. What exactly happens?
+
+Identify the actual implementation-level or physical operation that limits useful progress.
+
+Avoid vague explanations such as "the GPU is saturated" or "the expert is hot."
+
+Specify what is constrained:
+
+- Eligible work?
+- KV allocation?
+- Scheduling grants?
+- Execution time?
+- Critical-path synchronization?
+- Communication progress?
+- Resource sharing?
+- Request completion?
+
+### B. What would we observe?
+
+Identify the concrete observations that the mechanism can generate.
+
+Pay attention to:
+
+- Scheduler decisions and their reasons.
+- Positive token grants versus merely running requests.
+- KV allocation attempts, results, reservations and preemptions.
+- Batch composition and context state.
+- Expert routing and execution time.
+- Collective arrival, completion and waiting.
+- Remote KV transfer and scheduler consumption.
+- Useful token progression and terminal request outcomes.
+
+Do not simply list metrics. Explain why each observation follows from the proposed mechanism.
+
+### C. What other explanation could produce the same observation?
+
+Identify competing physical causes.
+
+For example:
+
+A long collective interval might result from slow data transport, but it might also result from a delayed peer, preceding compute work or host-side submission delay.
+
+High KV occupancy might reflect binding allocation pressure, long-lived requests or a workload with large contexts.
+
+Explain these ambiguities explicitly.
+
+### D. What is the minimum discriminating evidence?
+
+This is the most important question.
+
+Determine which **combination of observations** would allow us to distinguish the candidate mechanism from its strongest competing explanations.
+
+For example:
+
+To identify KV allocation as a currently binding constraint, is it sufficient to observe occupancy?
+
+Clearly not.
+
+What additional scheduler decision, block availability, allocation result and subsequent token-grant evidence is required?
+
+Similarly, to identify expert execution as the critical-path limitation, what must be observed across rank execution, expert kernels and collective dependencies?
+
+For every proposed diagnostic combination, explain precisely:
+
+- What conclusion it supports.
+- What competing explanation it weakens or excludes.
+- What alternative explanations still remain.
+- What would falsify that conclusion.
+
+Do not call a metric combination causally sufficient unless it actually is.
+
+### E. Can observation alone establish the cause?
+
+Explicitly distinguish:
+
+1. Directly observed implementation decisions.
+2. Evidence supporting a physical explanation.
+3. Evidence identifying a currently binding constraint.
+4. Evidence supporting a causal effect of changing that constraint.
+
+Source code establishing an execution dependency does not establish its quantitative performance impact.
+
+Temporal precedence is not sufficient to establish causation.
+
+If passive observations cannot distinguish two explanations, determine what minimal controlled variation or perturbation would be needed conceptually.
+
+Do not turn this into a complete GPU experiment plan.
+
+If the distinction remains fundamentally unidentifiable under the proposed measurements, state that clearly.
+
+## 6. Investigate interactions and feedback
+
+Do not study mechanisms as isolated components.
+
+Examine how changing one physical dependency affects others.
+
+Particularly important relationships include:
+
+- Expert execution time ↔ request lifetime ↔ KV residency.
+- KV availability ↔ scheduler admission ↔ active batch shape.
+- Batch composition ↔ expert routing and execution efficiency.
+- DP-rank work distribution ↔ shared EP group progress.
+- Expert execution ↔ dispatch/combine synchronization.
+- Remote KV completion ↔ destination scheduling ↔ source ownership release.
+- Workload variation ↔ multiple simultaneous resource demands.
+
+Identify where a change in one mechanism can create an apparent bottleneck elsewhere.
+
+Also analyze whether the same downstream symptoms can arise through different paths.
+
+Do not assume these relationships are monotonic.
+
+For example, slower decoding may increase the lifetime of KV allocations but reduce the rate at which new KV blocks are created. The net occupancy response is conditional.
+
+Likewise, larger batches may improve throughput efficiency but worsen latency.
+
+Where several physical mechanisms interact, explain whether they can be separated at all and what assumptions would be necessary.
+
+## 7. Separate local scheduling from group-level MoE execution
+
+This deserves particular attention in our selected architecture.
+
+Each DP rank has local request scheduling and KV ownership, but the EP group executes coupled expert computation.
+
+Investigate the causal distinction between:
+
+**Local inability to admit or schedule useful work**
+
+and
+
+**Slow progression of work already admitted into the shared EP execution path.**
+
+Determine how to distinguish these cases when both may produce increasing queues, KV residency and latency.
+
+Pay particular attention to:
+
+- A DP rank having no local request work while still participating in expert computation.
+- Unequal request ownership producing unequal physical GPU work.
+- Expert tokens being processed on GPU ranks other than the request owner.
+- The difference between expert token-count imbalance and execution-time imbalance.
+- Collective synchronization caused by late-arriving ranks versus actual transport limitations.
+- Which effects are active in our exact configuration.
+
+Our current four-GPU smoke candidate uses `cudagraph_mode=NONE` and has DBO disabled. Do not attribute behavior in that configuration to graph padding without checking whether the relevant code path can execute.
+
+Distinguish source-confirmed execution semantics from unmeasured performance expectations.
+
+## 8. Connect causal diagnosis to D2 admission
+
+We are ultimately interested in enabling new decode request bindings to an already resident D2 group.
+
+Both intervention conditions contain the same P, D1 and D2 GPU resources.
+
+The change is D2's eligibility to receive new decode requests.
+
+Existing D1 requests and their KV state are not migrated to D2.
+
+For each important physical limitation, determine:
+
+1. What resource or dependency limits progress before intervention?
+2. What exactly does admitting new requests to D2 change directly?
+3. Through which intermediate physical mechanisms could D1 or system-wide pressure decrease?
+4. What conditions are necessary for genuine relief?
+5. What constraints could remain unchanged?
+6. Could a different constraint become binding?
+7. Could smaller batches or shared-resource contention reduce the expected benefit?
+8. What observations would show that a physical constraint was actually relieved?
+9. What additional observations would show that this relief improved SLO-compliant goodput?
+
+Keep these four outcomes distinct:
+
+**Pressure reduction → service behavior change → latency change → SLO-goodput change.**
+
+They must not be treated as automatically equivalent.
+
+Also explain cases where D2 relieves a downstream constraint without eliminating the initiating cause.
+
+Do not assume that D2's benefit is proportional to additional GPU count.
+
+## 9. Implications for BLIS — without beginning calibration
+
+Inspect whether our actual BLIS implementation represents the physical distinctions identified above.
+
+For each important dependency, determine whether BLIS:
+
+- Represents it explicitly.
+- Represents it approximately.
+- Collapses multiple physical causes into one effective cost.
+- Requires externally supplied or observed state to explain it.
+- Does not represent it.
+
+The question is not whether BLIS contains a feature with the correct name.
+
+The question is whether its state transitions and cost calculations can produce the different observable consequences expected from distinct physical mechanisms.
+
+For example:
+
+Could BLIS distinguish a case where KV allocation is directly limiting scheduling from a case where slow EP execution produces secondary KV pressure?
+
+Would those conditions produce different modeled responses when D2 becomes eligible?
+
+Would a simpler rank-aware service model make the same distinction just as effectively?
+
+Do not assume BLIS is necessary.
+
+Do not modify BLIS or propose detailed new implementations yet.
+
+First establish which physical dependencies would need to be modeled correctly to explain D2's effect.
+
+## 10. Research priorities
+
+Do not optimize this investigation for a future online autoscaling algorithm.
+
+At this stage, we are trying to understand the physical system.
+
+Detailed profiling, costly instrumentation or offline analysis may be essential for establishing the correct explanation.
+
+Questions about short observation windows, online metric overhead, KEDA trigger implementation or future-output prediction should remain secondary.
+
+Also avoid treating an explanatory variable as a valid prospective predictor merely because it can be measured retrospectively.
+
+The distinction matters, but we are **not yet selecting the final prediction interface**.
+
+We first need a defensible physical understanding.
+
+## 11. Required output — Turkish
+
+Structure the report around the following deliverables.
+
+### A. Refined physical problem statement
+
+Explain what must be distinguished in order to understand loss of effective Wide-EP MoE decode capacity.
+
+### B. Causal discrimination analysis
+
+For each important mechanism, present:
+
+| Item | Required explanation |
+|---|---|
+| Physical limitation | What actually restricts progress? |
+| Observable consequences | What changes and why? |
+| Strongest competing explanations | What else could produce the same evidence? |
+| Minimum discriminating observations | What information separates the explanations? |
+| Falsification | What evidence would contradict the diagnosis? |
+| Identifiability limit | What remains unknowable without additional evidence? |
+
+Prioritize the most consequential mechanisms rather than producing a large metric catalog.
+
+### C. Interactions and causal ambiguity
+
+Identify the most important feedback relationships and cases where an apparent bottleneck is a downstream consequence.
+
+### D. Implementation-grounded observability assessment
+
+For each essential discriminating observation, state whether it is:
+
+- Already exposed by the pinned implementation.
+- Internally available but not exported.
+- Obtainable through profiling.
+- Not currently available or not verified.
+
+Give exact source references and clarify whether the evidence exists at request, DP rank, expert, GPU or EP-group scope.
+
+Do not invent metrics or instrumentation capabilities.
+
+### E. D2 causal response
+
+Explain what additional resident decode capacity physically changes, what it does not change, and how we would distinguish real relief from merely changing pressure metrics.
+
+### F. BLIS representation check
+
+Evaluate whether BLIS can preserve the causal distinctions needed to explain serving behavior and D2 response.
+
+Identify potential simplifications or blind spots without proposing implementation work.
+
+### G. State of the problem definition
+
+Conclude:
+
+- Which physical relationships are established from source code.
+- Which performance relationships are supported by empirical evidence.
+- Which remain plausible hypotheses.
+- Which cannot currently be distinguished.
+- Whether the scientific problem is now sufficiently defined to proceed toward a GPU measurement contract.
+
+Do not claim readiness merely because the analysis is extensive.
+
+### H. Remaining critical questions
+
+Provide no more than five unresolved questions.
+
+For each, explain why its answer would materially change our physical problem definition or required evidence.
+
+Avoid generic suggestions for more research.
+
+## 12. What not to do
+
+Do not:
+
+- Write experiment code.
+- Build a benchmark.
+- Run GPU tests.
+- Modify source files or canonical research records.
+- Open GitHub issues or PRs.
+- Define arbitrary metric thresholds.
+- Create a scenario classifier or forced bottleneck taxonomy.
+- Select a final autoscaling algorithm.
+- Fit BLIS parameters.
+- Treat correlation or temporal ordering alone as proof of causation.
+- Present unsupported physical performance claims as established facts.
+
+This task may legitimately end with unresolved ambiguity.
+
+If two physical explanations cannot be distinguished using currently available evidence, that is a valuable finding. Explain precisely what makes them observationally equivalent and what evidence could break the ambiguity.
+
+## Final instruction
+
+**Our objective is to reach a correct problem definition, not to finish the research in one response.**
+
+If the available source evidence is insufficient, preserve the uncertainty and identify the smallest conceptual or observational gap that must be closed next.
+
+Once we understand which physical mechanisms matter, how they interact, and what evidence distinguishes them, we will separately define the GPU measurement contract and then determine how the resulting observations should be used to calibrate and validate BLIS.
+
+Respond in Turkish. Be critical, precise and implementation-grounded. Do not merely restate the previous reports.

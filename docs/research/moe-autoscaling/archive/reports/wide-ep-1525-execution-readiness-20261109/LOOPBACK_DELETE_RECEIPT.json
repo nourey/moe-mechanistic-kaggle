@@ -1,0 +1,28 @@
+[
+  [
+    "/apis/apps/v1/namespaces/wide-ep-1525-nixl-smoke/deployments/target?timeout=30s",
+    {
+      "apiVersion": "v1",
+      "kind": "DeleteOptions",
+      "propagationPolicy": "Foreground",
+      "preconditions": {
+        "uid": "current-uid",
+        "resourceVersion": "10"
+      }
+    },
+    null
+  ],
+  [
+    "/apis/apps/v1/namespaces/wide-ep-1525-nixl-smoke/deployments/target?timeout=30s",
+    {
+      "apiVersion": "v1",
+      "kind": "DeleteOptions",
+      "propagationPolicy": "Foreground",
+      "preconditions": {
+        "uid": "old-uid",
+        "resourceVersion": "9"
+      }
+    },
+    null
+  ]
+]

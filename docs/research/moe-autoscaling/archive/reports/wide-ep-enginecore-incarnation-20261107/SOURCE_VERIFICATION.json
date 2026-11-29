@@ -1,0 +1,15 @@
+{
+  "head": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
+  "workspace": "/Users/ayberk/dev/vllm",
+  "git_status": [
+    " M vllm/entrypoints/launchers/api_server/routers.py",
+    " M vllm/envs.py",
+    " M vllm/v1/engine/async_llm.py",
+    " M vllm/v1/engine/core.py",
+    " M vllm/v1/engine/core_client.py",
+    "?? tests/v1/engine/test_enginecore_incarnation.py",
+    "?? vllm/entrypoints/serve/instrumentator/enginecore_incarnation.py"
+  ],
+  "accepted_router_host_native_schema_hashes_matched": 2197,
+  "accepted_benchmark_overlay_sha256": "b631df6e00bea2cc58264f91ac113277210cdb4fecbfb51e1d30af8f8ff10487"
+}

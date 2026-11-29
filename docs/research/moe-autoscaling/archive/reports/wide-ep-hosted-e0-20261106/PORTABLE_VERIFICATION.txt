@@ -1,0 +1,1 @@
+PASS: inventory; exact 11-file patch reconstruction/hashes; cumulative schema patch; protected source/locks; 142 normal/race functions plus refined cases; 48 identified E0 routing receipts; six-rank resources; expected failures; actual linked modules.

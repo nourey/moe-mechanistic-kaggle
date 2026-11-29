@@ -1,0 +1,31 @@
+{
+  "status": "PASS_OFFLINE_ONLY",
+  "parsed_python_files": 8,
+  "documentation_python_and_shell_blocks": 3,
+  "frozen_traces": [
+    {
+      "intensity": 0.25,
+      "sha256": "4af79a46cb25c1ff03afe95b202b7238d42aae637a7f0405d0c0fdd87da2df6b",
+      "offers": 85,
+      "duration_seconds": 400.0
+    },
+    {
+      "intensity": 1,
+      "sha256": "1c141e90837f1f1ac0e11c4b7099d03c4ba2e787443583a32ddbc7462f901a55",
+      "offers": 85,
+      "duration_seconds": 100.0
+    },
+    {
+      "intensity": 4,
+      "sha256": "cefa2cc5c4659ecadda24f88d4506a61ee56d2b302baf1780437bb9e0b7be474",
+      "offers": 85,
+      "duration_seconds": 25.0
+    }
+  ],
+  "smoke_sha256": "3c8427d54cbb81a69c1d04ff8485646ad435458cdd32f9a2964f8947cad6ad8e",
+  "weight_floor_bytes": {
+    "EP1": 13838323712,
+    "EP2": 7395872768
+  },
+  "GPU_execution": "NOT_EXECUTED"
+}

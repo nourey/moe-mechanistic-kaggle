@@ -1,0 +1,4 @@
+466bb64cec4189092796a32b49974759477fbfdfc37136d41c984776a7b43367  config/specification/research/wide-ep-blis.yaml.j2
+b482e6b476e6f6c429b82548fd9e9f18cece951e171c8e0c72417f7808cafa51  config/scenarios/research/wide-ep-blis.yaml
+6915d0794da14e5c016cc8939b2a7f596de4d97e960d6e2e79e72ccba9c606c2  config/deployments/research/wide-ep-blis/kustomization.yaml
+d33169ed6e95a5cb342fb8720772c5ec0e250bda459a3ec109e14614a174b700  config/deployments/research/wide-ep-blis/stack.yaml

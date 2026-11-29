@@ -1,0 +1,526 @@
+# llm-d / BLIS — Mechanistic MoE Serving Research
+## Research Roadmap and Detailed Design of Stage 1
+
+We have agreed on a new research direction. I want you to understand the entire plan before proposing the detailed execution of its first stage.
+
+**Your current task is to review the research context and produce a detailed Stage 1 proposal for our approval. Do not implement anything yet.**
+
+Respond in Turkish.
+
+# 1. Fundamental research objective
+
+Our objective is not merely to reproduce the throughput or latency of a particular LLM deployment.
+
+We want to investigate whether the physical and computational behavior of a real Wide-EP MoE serving system can be represented by a smaller, mechanistically meaningful dynamical model.
+
+The central idea is:
+
+**If we preserve the physical state variables, dependencies and transition mechanisms that determine serving behavior, can we explain and predict how the system evolves without actually executing the complete LLM?**
+
+BLIS is our current candidate for representing these mechanisms.
+
+However, we do not assume BLIS is already correct, complete or necessarily superior to simpler models.
+
+We are interested in the underlying scientific idea: a reduced representation of serving dynamics that can generalize across workloads and, where physically justified, across different system compositions.
+
+We are not trying to construct a miniature LLM that generates similar text.
+
+We are trying to reproduce the computational and resource-management dynamics that matter for serving.
+
+# 2. Our six-stage research plan
+
+## Stage 1 — Define the physical state and transition representation
+
+Identify how to express the real MoE serving system as a dynamical state-transition model.
+
+Determine which quantities describe the system state, which are external inputs, which are configuration parameters, and which are observable outcomes.
+
+Investigate which physical dependencies must be preserved and which details might be safely reduced.
+
+Define how we will eventually evaluate differences between real and simulated state trajectories.
+
+**This is your current assignment.**
+
+## Stage 2 — Two-GPU physical mechanism experiment
+
+Run one real Qwen3-30B-A3B DP2/EP2 MoE group on two compatible GPUs.
+
+Apply controlled workload variations involving:
+
+- Request arrival and load.
+- DP-rank request ownership.
+- Context lengths.
+- Batch composition.
+- Prompt content.
+- Expert routing and workload distribution.
+
+Observe the resulting state evolution, including scheduler/KV behavior and MoE-specific execution dependencies.
+
+We will use these measurements to investigate and refine the Stage 1 representation.
+
+Two GPUs are an experimental starting point, not proof of broader scaling behavior.
+
+## Stage 3 — BLIS calibration and independent two-GPU validation
+
+Use part of the real two-GPU data to calibrate the relevant BLIS physical-cost mechanisms.
+
+Freeze the parameters.
+
+Evaluate BLIS on previously unseen conditions.
+
+Our primary evaluation is not a single throughput or latency error.
+
+We want to compare:
+
+**Real-system state trajectories versus BLIS state trajectories under corresponding inputs and initial conditions.**
+
+We will evaluate both the differences between states and the differences in their transitions.
+
+An accurate terminal result obtained through incorrect intermediate dynamics must remain distinguishable from a mechanically faithful prediction.
+
+## Stage 4 — Four-GPU composition experiment
+
+Construct the real P+D1 configuration:
+
+- P: EP2.
+- D1: EP2.
+- Four GPUs total.
+
+Investigate whether the previously characterized EP2 mechanisms remain valid when combined with prefill/decode disaggregation, NIXL transfer and additional ownership dependencies.
+
+New physical mechanisms may require independent characterization.
+
+However, we should not silently refit existing EP2 parameters solely because the GPU count changed.
+
+## Stage 5 — Six-GPU D2 intervention experiment
+
+Construct:
+
+- P: EP2.
+- D1: EP2.
+- D2: EP2.
+
+Keep D2 resident in both intervention conditions.
+
+Compare:
+
+- E0: D2 cannot receive new decode requests.
+- E1: D2 becomes eligible for new decode requests.
+
+Before observing the real intervention results, use the frozen model to predict how enabling D2 changes the system's state evolution and serving outcomes.
+
+Then perform the real GPU intervention and compare the results.
+
+We will investigate both the total SLO-goodput effect and the physical state transitions responsible for it.
+
+## Stage 6 — Derive and evaluate an autoscaling signal
+
+If the mechanistic representation proves sufficiently useful, investigate whether it can estimate the marginal benefit of additional decode capacity.
+
+Compare BLIS-based approaches with strong simpler alternatives, including work-rate and rank-aware service models.
+
+The final scaling signal should be as simple as possible while preserving the predictive information actually needed.
+
+This stage is deliberately deferred.
+
+# 3. The immediate scientific problem: Stage 1
+
+We want to begin by formulating the real serving system as a state-dependent dynamical process.
+
+Conceptually:
+
+\[
+z_{t+\Delta t}=F(z_t,u_t;\theta)
+\]
+
+where:
+
+- \(z_t\): system state.
+- \(u_t\): external inputs and interventions.
+- \(\theta\): relevant model, software, hardware and topology configuration.
+- \(F\): physical and computational transition mechanism.
+
+This expression is conceptual, not a predetermined implementation.
+
+The actual serving system may be asynchronous, event-driven and partially observed. A fixed-time deterministic transition function may therefore be inappropriate or incomplete.
+
+Consider event-driven transitions, discrete/continuous hybrid behavior, hidden state and conditional variability where necessary.
+
+Do not assume that all information needed to determine future execution is contained in the metrics currently exported by vLLM.
+
+**A central research question is whether a reduced state can retain enough information to explain subsequent transitions under the interventions of interest.**
+
+# 4. Investigate the candidate state variables
+
+Inspect the actual vLLM, DeepEP, NIXL, router and BLIS implementations.
+
+Candidate dimensions include:
+
+### Request and scheduling state
+
+- Per-rank request ownership.
+- Waiting, running and deferred membership.
+- Request progress.
+- Context lengths and remaining work.
+- Scheduling eligibility.
+- Token grants.
+- Scheduler limits.
+
+### KV and memory state
+
+- KV allocation and ownership.
+- Free and reserved capacity.
+- Allocation pressure.
+- Preemption.
+- Request-associated KV residency.
+
+### Batch and execution state
+
+- Actual batch composition.
+- Per-rank active work.
+- Attention workload.
+- Execution progress.
+- In-flight operations and their dependencies.
+
+### MoE-specific state
+
+- Expert placement.
+- Expert routing distributions.
+- Per-expert and per-rank workload.
+- Expert execution dependencies.
+- Dispatch/combine operations.
+- Collective participation and synchronization.
+- Critical-path behavior.
+
+### Transfer and resource state
+
+- In-flight P/D transfers.
+- Remote KV readiness and ownership transitions.
+- Communication-resource occupancy.
+- Shared-resource contention.
+
+These are candidates, not an approved state vector.
+
+For every candidate variable, ask:
+
+1. What physical information does it represent?
+2. Does it actually influence a future transition?
+3. Is it an independent state variable, an input, a parameter or a derived observation?
+4. Is it already represented by another variable?
+5. Can it be omitted without losing behavior relevant to our research?
+6. Is it observable in the real implementation?
+7. Can BLIS represent it?
+8. What physical behavior might become incorrect if it is omitted?
+
+Avoid constructing a large state vector merely because many metrics exist.
+
+A compact representation does not necessarily mean a fixed number of scalar values. Reusable local state and transition rules across an increasing number of requests or ranks may be a more meaningful reduction.
+
+# 5. Preserve physical causality
+
+Our prior investigations established several important distinctions.
+
+In the target DP2/EP2 system:
+
+- Request scheduling and KV ownership are rank-local.
+- Expert computation can involve both EP ranks.
+- A rank without local requests may still participate in expert execution.
+- DP request imbalance and expert workload imbalance are different.
+- Expert token imbalance does not automatically imply critical-path delay.
+- Long collective duration does not automatically identify network transport as the bottleneck.
+- High KV usage does not automatically imply KV allocation is restricting progress.
+
+We must also distinguish:
+
+- Initiating cause.
+- Currently binding physical constraint.
+- D2-relievable dependency.
+
+These concepts must remain distinct in the proposed representation.
+
+Do not assume all bottlenecks belong to predefined scenario families.
+
+Scenario-based grouping is only a possible future abstraction if supported by the observed mechanics.
+
+# 6. Investigate state sufficiency
+
+This is a central part of Stage 1.
+
+Suppose two real GPU observations produce apparently identical reduced states.
+
+If the subsequent behavior systematically differs because of information excluded from the representation, the state may be insufficient.
+
+Possible hidden information includes:
+
+- Prompt-dependent expert routing.
+- Expert selection correlations across layers.
+- In-flight GPU operations.
+- CUDA stream dependencies.
+- Kernel shape and memory/cache behavior.
+- Request histories.
+- Transfer ownership and completion state.
+- Shared communication-resource state.
+
+Investigate how we could detect this problem experimentally.
+
+We are interested in the idea that a state representation is adequate when it preserves the distinctions needed to predict the transitions and interventions being studied.
+
+Do not promise that an exact Markovian representation is achievable.
+
+Instead, propose practical, falsifiable tests of state sufficiency.
+
+Also distinguish predictable workload information from future information unavailable to the model.
+
+Do not make online autoscaling requirements the primary concern at this stage.
+
+# 7. Define how state and trajectory accuracy should be evaluated
+
+This is another essential requirement.
+
+We explicitly rejected comparing real and simulated systems using only a single performance value.
+
+We want to compare multidimensional physical states and their evolution.
+
+However, the correct error measure is not yet established.
+
+Investigate how to compare:
+
+- Real and simulated state vectors.
+- State transitions.
+- Event ordering.
+- Request and rank progression.
+- KV ownership and allocation.
+- Batch evolution.
+- Expert execution and group progression.
+- Physical timing.
+- Terminal serving outcomes.
+
+Address these questions:
+
+1. How should heterogeneous state variables be compared?
+2. How do we handle continuous quantities versus discrete events?
+3. How do we align asynchronous real and simulated execution?
+4. How should physically impossible transitions be penalized?
+5. How do we distinguish small timing errors from incorrect causal transitions?
+6. How do we handle observations unavailable in either system?
+7. How should discrepancies accumulate over longer trajectories?
+8. Can two models have similar aggregate errors but different physical fidelity?
+9. How can the comparison reveal missing state variables or missing mechanisms?
+
+You may consider multiple metrics or a structured evaluation framework.
+
+Do not invent a single arbitrary weighted score.
+
+In particular, propose how to distinguish:
+
+**State representation error, transition/dynamics error and intervention-response error.**
+
+These concepts may overlap. Explain what can actually be identified from measurements.
+
+An accurate trajectory under one workload does not prove universal mechanical correctness.
+
+We need explicit validity boundaries and independent evaluation.
+
+# 8. Inspect BLIS's actual representation
+
+Use the existing local implementation.
+
+Relevant repositories:
+
+- `/Users/ayberk/dev/llm-d`
+- `/Users/ayberk/dev/vllm`
+- `/Users/ayberk/dev/blis-vllm`
+- `/Users/ayberk/dev/inference-sim`
+- `/Users/ayberk/dev/llm-d-router`
+- `/Users/ayberk/dev/llm-d-benchmark`
+
+Canonical research records:
+
+`/Users/ayberk/dev/llm-d/docs/research/wide-ep-blis/`
+
+Read at least:
+
+- `RESEARCH_HANDOFF.md`
+- `MOE_CAUSAL_REFERENCE.md`
+- `PD1_GPU_MEASUREMENT_CONTRACT.md`
+- `PREREGISTRATION.md`
+- `ROADMAP.md`
+- `EVIDENCE.md`
+- `DECISIONS.md`
+
+Inspect the actual state transitions and physical cost-model interfaces.
+
+Determine:
+
+- What state BLIS explicitly stores.
+- What BLIS derives.
+- What it approximates using effective costs.
+- What externally supplied information it requires.
+- Which physical dependencies are represented.
+- Which dependencies may be missing.
+- Which variables are already available in real vLLM.
+- Which proposed state dimensions would be difficult to observe or reproduce.
+
+Do not redesign BLIS prematurely.
+
+We first need a clear mapping between real-system state, BLIS state and missing information.
+
+Distinguish source-verified facts from hypotheses.
+
+# 9. Connect Stage 1 to the minimum two-GPU experiment
+
+Stage 1 must lead naturally to an executable research experiment, but do not design the complete experimental implementation yet.
+
+Explain how the proposed state representation could be tested using one real DP2/EP2 MoE group on two compatible GPUs.
+
+For example, consider:
+
+- Low versus increasing offered load.
+- Balanced versus asymmetric DP-rank request ownership.
+- Different context distributions.
+- Different batch compositions.
+- Different prompt content with similar lengths.
+- Different expert-routing patterns.
+
+Do not assume these variations isolate only one physical mechanism.
+
+Determine:
+
+- Which state variables would be observable.
+- Which transition relationships would be testable.
+- Which observations would require GPU profiling.
+- Which distinctions cannot be established with two GPUs.
+- Which mechanisms should remain deferred until P/D or D2 experiments.
+
+**We want the smallest experiment that can produce meaningful evidence about the adequacy of our state-transition representation.**
+
+We do not want to spend weeks building a comprehensive instrumentation framework before learning anything from physical execution.
+
+Use existing observability wherever possible.
+
+# 10. Required Stage 1 proposal
+
+After examining the implementation and research records, prepare a detailed plan with the following sections.
+
+## A. Precise Stage 1 objective
+
+State what Stage 1 must establish and what it cannot establish.
+
+## B. Proposed mathematical representation
+
+Present one or more defensible ways to express system state, inputs, physical parameters, transitions and outcomes.
+
+Explain their assumptions.
+
+## C. Candidate state representation
+
+Provide a structured mapping of proposed variables, their physical roles, availability and expected significance.
+
+Prioritize rather than include everything automatically.
+
+## D. Physical dependency model
+
+Explain how the proposed variables interact during scheduling, allocation, expert computation, communication and completion.
+
+## E. State sufficiency and information loss
+
+Identify potentially omitted information and propose ways to detect when the reduction becomes invalid.
+
+## F. State and trajectory error framework
+
+Propose how real GPU and BLIS states/transitions should be compared.
+
+Include the limitations of the proposed methods.
+
+Do not select arbitrary numeric acceptance thresholds yet.
+
+## G. BLIS representation assessment
+
+Explain what is directly reusable, what requires verification and what is not currently represented.
+
+## H. Minimum two-GPU observation requirements
+
+Identify the smallest practical measurements needed to begin validating the proposed representation.
+
+Separate essential measurements from deeper optional diagnostics.
+
+## I. Detailed execution plan for Stage 1
+
+Break Stage 1 into a small number of concrete tasks.
+
+For each task specify:
+
+- Objective.
+- Source files/components to examine.
+- Reasoning or analysis required.
+- Expected output.
+- Completion criteria.
+- Dependencies.
+- Important uncertainties.
+
+Distinguish tasks that can be completed offline from those requiring real GPU measurements.
+
+## J. Stage 1 acceptance criteria
+
+Explain how we will determine whether the conceptual representation is sufficiently mature to begin the two-GPU experiment.
+
+This is not a requirement to prove the model correct before testing it.
+
+The acceptance criterion should be that the representation is sufficiently precise and falsifiable to be tested.
+
+## K. Critical review
+
+Identify:
+
+- The strongest part of the proposed approach.
+- The strongest scientific objection.
+- The greatest risk of overcomplicating the state representation.
+- The greatest risk of omitting an essential physical dependency.
+- The smallest useful alternative if the initial representation proves too complex.
+
+## L. Proposed next action
+
+Present the first implementation or experimental task we should undertake **only after reviewing and approving Stage 1**.
+
+# 11. Working principles
+
+Please follow these constraints:
+
+- Do not write code.
+- Do not modify any repository.
+- Do not create instrumentation.
+- Do not run GPU experiments.
+- Do not commit or push.
+- Do not replace the existing preregistration or measurement contract.
+- Do not assume BLIS must succeed.
+- Do not force predefined bottleneck scenarios.
+- Do not claim the same mechanics are sufficient at every GPU scale.
+- Do not overfit the conceptual model to the current exposed metrics.
+- Do not make online scaling policy the central objective yet.
+
+Preserve the distinction between:
+
+1. Actual physical implementation.
+2. Reduced mechanical representation.
+3. Observable measurements.
+4. Model calibration.
+5. Independent validation.
+6. Generalization to new system compositions.
+
+Be critical and practical.
+
+We want rigorous science, but not unlimited theoretical preparation.
+
+**A useful Stage 1 proposal is one that enables us to start learning from real two-GPU experiments as soon as suitable hardware is available.**
+
+# Final instruction
+
+Explain our complete research direction briefly, then concentrate on Stage 1.
+
+Do not treat the proposed state variables or mathematical formulation as already accepted.
+
+Challenge them where appropriate.
+
+We will review your Stage 1 design together. If it is convincing, we will authorize its implementation and proceed to the first two-GPU experiment.
+
+**Our immediate goal is a precise, testable representation of MoE serving dynamics—not a finished simulator, autoscaling algorithm or universal theory of GPU scaling.**

@@ -1,0 +1,167 @@
+{
+  "status": "PASS_BOUNDED_ROUTING_DISCOVERY",
+  "archive_sha256": "f8fc0d3577eb589e3bcd6f004bcd5abda8e9b0ef58464da09c280541d631b940",
+  "archive_files": 99,
+  "content_hashes_matched": 98,
+  "preparation_hashes_matched": 29,
+  "experiment_commit": "aaea832329e81a057769ed19298b2e06714e70ea",
+  "source_hashes_matched": 17,
+  "native_hashes_matched": 18,
+  "runtime_versions": {
+    "torch": "2.13.0",
+    "transformers": "5.17.0",
+    "triton": "3.7.1",
+    "vllm": "0.31.0"
+  },
+  "episodes": [
+    {
+      "name": "warmup-discovery",
+      "rank_counts": [
+        2085,
+        2011
+      ],
+      "owner": 0,
+      "KV_blocks_released": 2,
+      "KV_free_after": 2236,
+      "output_tokens": 1,
+      "mean_active_experts": 50.4375,
+      "mean_HHI": 0.036991119384765625,
+      "remote_omission_mismatches": 65509
+    },
+    {
+      "name": "screen-narrative",
+      "rank_counts": [
+        2161,
+        1935
+      ],
+      "owner": 0,
+      "KV_blocks_released": 2,
+      "KV_free_after": 2236,
+      "output_tokens": 1,
+      "mean_active_experts": 49.8125,
+      "mean_HHI": 0.03893280029296875,
+      "remote_omission_mismatches": 65511
+    },
+    {
+      "name": "screen-arithmetic",
+      "rank_counts": [
+        2052,
+        2044
+      ],
+      "owner": 0,
+      "KV_blocks_released": 2,
+      "KV_free_after": 2236,
+      "output_tokens": 1,
+      "mean_active_experts": 46.4375,
+      "mean_HHI": 0.043773651123046875,
+      "remote_omission_mismatches": 65514
+    },
+    {
+      "name": "screen-python_code",
+      "rank_counts": [
+        2127,
+        1969
+      ],
+      "owner": 0,
+      "KV_blocks_released": 2,
+      "KV_free_after": 2236,
+      "output_tokens": 1,
+      "mean_active_experts": 39.75,
+      "mean_HHI": 0.05634880065917969,
+      "remote_omission_mismatches": 65490
+    },
+    {
+      "name": "screen-multilingual",
+      "rank_counts": [
+        2175,
+        1921
+      ],
+      "owner": 0,
+      "KV_blocks_released": 2,
+      "KV_free_after": 2236,
+      "output_tokens": 1,
+      "mean_active_experts": 48.0625,
+      "mean_HHI": 0.04817008972167969,
+      "remote_omission_mismatches": 65505
+    },
+    {
+      "name": "screen-identifiers",
+      "rank_counts": [
+        2114,
+        1982
+      ],
+      "owner": 0,
+      "KV_blocks_released": 2,
+      "KV_free_after": 2236,
+      "output_tokens": 1,
+      "mean_active_experts": 26.75,
+      "mean_HHI": 0.076629638671875,
+      "remote_omission_mismatches": 65502
+    },
+    {
+      "name": "screen-science",
+      "rank_counts": [
+        2015,
+        2081
+      ],
+      "owner": 0,
+      "KV_blocks_released": 2,
+      "KV_free_after": 2236,
+      "output_tokens": 1,
+      "mean_active_experts": 47.75,
+      "mean_HHI": 0.043338775634765625,
+      "remote_omission_mismatches": 65507
+    }
+  ],
+  "selection": {
+    "a": "identifiers",
+    "b": "narrative",
+    "mean_layer_expert_TV": 0.833740234375,
+    "mean_layer_rank_TV": 0.142333984375,
+    "per_layer_expert_TV": [
+      0.6015625,
+      0.67578125,
+      0.765625,
+      0.88671875,
+      0.83203125,
+      0.91796875,
+      0.83984375,
+      0.8515625,
+      0.8828125,
+      0.90234375,
+      0.80859375,
+      0.89453125,
+      0.875,
+      0.828125,
+      0.859375,
+      0.91796875
+    ],
+    "per_layer_rank_TV": [
+      0.06640625,
+      0.078125,
+      0.1953125,
+      0.1171875,
+      0.02734375,
+      0.203125,
+      0.2109375,
+      0.2890625,
+      0.24609375,
+      0.12890625,
+      0.02734375,
+      0.01953125,
+      0.1953125,
+      0.23828125,
+      0.22265625,
+      0.01171875
+    ],
+    "aggregate_rank_TV": 0.011474609375
+  },
+  "freeze_sha256": "38984fde3b849946e2c61f936fa6c50e8d3733f2c4c13e9ed517f77800a04c87",
+  "independent_first_layer_FP16_values_checked": 458752,
+  "FP16_mismatches": 0,
+  "logical_payload_patterns": 1,
+  "physical_wire_bytes": "NOT_OBSERVED",
+  "timing": "Both CUDA-event sanity receipts usable; experiment-level timings not measured in Part A",
+  "warning_sitecustomize_wrapt_count": 7,
+  "next_stage": "Frozen Part B is justified; no GPU action executed by this audit"
+}

@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/nourey/moe-mechanistic-kaggle",
+  "branch": "main",
+  "commit": "64a09a6b92753ef91a657efe233328da914a7819",
+  "annotated_tag": "runtime-v0.2.0",
+  "remote_branch_verified": true,
+  "remote_tag_commit_verified": true,
+  "all_remote_blobs_match_local": true,
+  "matched_blobs": 11,
+  "worktree_clean": true,
+  "local_cpu_tests_passed": 21,
+  "kaggle_runtime_installation": "NOT_EXECUTED",
+  "source_sha256": {
+    ".gitignore": "cb78ccecdd65ae6fae99e605afe29aa48265cc63932011bea742c41e9ca1a5c2",
+    "Kaggle_Environment_Diagnostic.ipynb": "85742036522ec5814f68375b7e90860ea174d7a3333f6dcfa03bd65dadea6233",
+    "Kaggle_Isolated_Runtime.ipynb": "ef6cc41565234c7bd132c86d99018996be630520670f51de207050c6d79dd917",
+    "README.md": "0abbd681a3451d77850bfb9aef1c059303f3de4ec24d33a12730acfed6323037",
+    "diagnose.py": "9e0887d4febf8ec5dac51345256792335c8129cdcd5fe3cff01d86e63d857a5b",
+    "experiment.json": "6f8596ee43734cf24a209701a25e644b459335168771e607099b011c50635125",
+    "prepare_runtime.py": "2acba3dae27b2616cb2005c5978927c092e74ea8de2f71485dd7a916d1c2812d",
+    "requirements.txt": "3d486627581745e1828181f905a03e971607fb2794de3a11c26295dea443a7f2",
+    "runtime-requirements.txt": "130f1c5a1f5663dfcfefa3cfd1d78e76f2c8bf00841e8633cf851a97a026a5bb",
+    "tests/test_diagnose.py": "52e5b2c8f8e5404783dc34aa5c8e56783390e6bb27a7215b6e388b4d916de2aa",
+    "tests/test_prepare_runtime.py": "19a2110cf8f63138f1c3a1e31d68dd40545ab3de57e9f28cf397d04078bd7eb5"
+  }
+}

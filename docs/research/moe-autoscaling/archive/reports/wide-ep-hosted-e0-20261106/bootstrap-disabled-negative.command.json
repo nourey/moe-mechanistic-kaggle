@@ -1,0 +1,30 @@
+{
+  "command": [
+    "/private/tmp/host-gate-recovery-20261104.xUzvU8/downloads/golang.org/toolchain@v0.0.1-go1.27.2.darwin-arm64/bin/go",
+    "test",
+    "-p",
+    "2",
+    "-count=1",
+    "-timeout=90s",
+    "-overlay=/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/wide-ep-hosted-e0-20261106/bootstrap-disabled.overlay.json",
+    "-v",
+    "./sim/llmd",
+    "-run",
+    "^TestHostedE0GatewayRoutingProgressAndReplay/prefill-first/0$"
+  ],
+  "cwd": "/Users/ayberk/dev/inference-sim",
+  "environment": {
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "/private/tmp/wide-ep-static-topology-20261106/go.work",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOFLAGS": "-mod=readonly",
+    "GOENV": "off",
+    "CGO_ENABLED": "0",
+    "GOMAXPROCS": "4",
+    "GOMODCACHE": "/private/tmp/wide-ep-discovery-witness-20261105/modcache",
+    "GOCACHE": "/private/tmp/wide-ep-eligibility-kernel-20261106/buildcache"
+  },
+  "exit_code": 1,
+  "elapsed_seconds": 12.296390056610107
+}

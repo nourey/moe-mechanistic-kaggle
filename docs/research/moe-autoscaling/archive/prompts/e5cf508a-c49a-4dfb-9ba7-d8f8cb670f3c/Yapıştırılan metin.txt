@@ -1,0 +1,380 @@
+# Task: Create a Persistent Implementation Roadmap for GPU-Calibrated BLIS Wide-EP Autoscaling Research
+
+## Context
+
+You have just completed a source-code-grounded feasibility study of extending BLIS for GPU-calibrated Wide-EP autoscaling simulation.
+
+Your conclusion was:
+
+**Verdict 3 — Feasible for small-GPU MoE/EP, but not trustworthy for large Wide-EP without additional modeling and validation.**
+
+You recommended a bounded proof of concept before investing in a complete autoscaling simulator.
+
+We have decided to proceed with structured planning, but **we have not yet approved implementation**.
+
+Your task now is to turn your technical research findings into a **persistent, actionable, evidence-driven engineering roadmap** that we can follow over multiple Codex sessions.
+
+This roadmap will be reviewed externally before implementation begins.
+
+## 1. Primary objective
+
+Create a development plan for eventually building a GPU-calibrated simulation environment that can:
+
+1. Represent realistic MoE/EP inference behavior with prefill/decode disaggregation.
+2. Simulate making an additional complete decode serving group available.
+3. Predict the resulting changes in scheduling, KV pressure, routing, queueing, latency, and goodput.
+4. Validate these predictions against independent GPU experiments.
+5. If fidelity is sufficient, support low-cost comparisons of autoscaling signals, thresholds, and policies.
+6. Eventually validate promising strategies on real, larger Wide-EP deployments.
+
+Our highest priority is **physical and causal fidelity, not feature completeness**.
+
+A simulator that supports scaling but predicts its consequences incorrectly does not meet our objective.
+
+## 2. Use your previous research as the foundation
+
+Use the complete technical report you just produced, particularly:
+
+- Executive decision and compatibility findings.
+- Current BLIS capability matrix.
+- Missing functionality and source-level changes.
+- GPU calibration requirements.
+- Causal-fidelity validation design.
+- Kind integration assessment.
+- Small-to-large transfer limitations.
+- Implementation milestones and effort estimates.
+- Minimum proof of concept and stop conditions.
+
+Do not discard previously identified constraints or restart the research from scratch.
+
+Verify repository references if necessary, and identify any findings that need reconfirmation before implementation.
+
+Do not claim tests or experiments have passed merely because their source code was inspected.
+
+## 3. Create persistent project documentation
+
+Create a dedicated directory in the existing working repository or project workspace, following its documentation conventions.
+
+If there is no established convention, use:
+
+`docs/research/wide-ep-blis/`
+
+Create the following Markdown files.
+
+### ROADMAP.md — Master roadmap
+
+This should be the main document explaining:
+
+- Project motivation and target outcome.
+- Research scope and explicit non-goals.
+- Target simulation architecture.
+- Milestones and dependencies.
+- Required implementation phases.
+- GPU calibration and validation strategy.
+- Technical risks.
+- Decision gates.
+- Conditions under which we should stop, revise, or continue.
+- Criteria for declaring a limited, trustworthy simulation environment.
+
+Keep the distinction between small-topology validation and large Wide-EP validation explicit.
+
+### TASKS.md — Actionable engineering tracker
+
+Break each milestone into reasonably small, independently reviewable engineering tasks.
+
+Each task must have:
+
+- Stable task ID, e.g. `M0-001`, `M1-003`.
+- Clear title and description.
+- Current status.
+- Priority.
+- Dependencies.
+- Target repository/module/files.
+- Expected deliverable.
+- Acceptance criteria.
+- Required tests.
+- Whether GPU access is required.
+- Associated evidence or documentation.
+- Blocking issues, if any.
+
+Use these statuses:
+
+`TODO`, `IN_PROGRESS`, `BLOCKED`, `DONE`, `VALIDATED`.
+
+Define the distinction between DONE and VALIDATED.
+
+**All implementation tasks must initially be TODO.**
+
+Tasks supported by prior source inspection can be marked as researched, but never implemented or validated without evidence.
+
+### DECISIONS.md — Architecture decision log
+
+Maintain a record of important technical decisions, including:
+
+- Decision ID.
+- Date.
+- Question being decided.
+- Alternatives.
+- Available evidence.
+- Proposed choice.
+- Trade-offs.
+- Status: PROPOSED, ACCEPTED, REJECTED, or SUPERSEDED.
+- Conditions that would require reconsideration.
+
+The first proposed decisions should include:
+
+1. BLIS compatibility engine versus new-core engine.
+2. The exact vLLM/backend version to target.
+3. First MoE/EP and P/D GPU topology.
+4. Warm-group activation before dynamic construction.
+5. Embedded EPP versus external EPP.
+6. BLIS standalone versus Kind integration.
+7. BLIS versus a simpler calibrated capacity model.
+
+Do not mark unapproved decisions as ACCEPTED.
+
+### EVIDENCE.md — Experimental and validation evidence register
+
+Create a structured register for:
+
+- Source-level findings.
+- Unit and integration test results.
+- Simulation executions.
+- GPU measurements.
+- Calibration artifacts.
+- Held-out validation results.
+- Performance discrepancies.
+- Unresolved model-fidelity limitations.
+
+Each entry should identify the claim, evidence source, version/commit, environment, result, and whether the evidence actually supports the claim.
+
+The register should initially contain relevant findings from your research report, clearly identified as **source-inspection evidence**, not newly executed tests.
+
+## 4. Required implementation sequence
+
+Use the following as the initial milestone structure, but refine it based on your verified research.
+
+### M0 — Stack and fidelity-domain selection
+
+Determine a concrete supported configuration for:
+
+- BLIS engine backend and version.
+- vLLM version.
+- MoE model.
+- DP/EP configuration.
+- Prefill/decode topology.
+- Hardware assumptions.
+- Routing and KV-transfer behavior.
+
+Resolve the compatibility issues identified between the BLIS 0.29/0.31 compatibility path, the 0.32 core path, and the real llm-d Wide-EP stack.
+
+**Gate:** We have a defensible, technically representable target configuration, with unsupported mechanisms explicitly documented.
+
+### M1 — Static inference fidelity and GPU calibration
+
+Establish a fixed-topology MoE/EP P/D simulation.
+
+Plan the required GPU instrumentation, collection and calibration experiments.
+
+Define scheduler, KV, latency, transfer, rank-synchronization and routing checks.
+
+Include a minimal GPU measurement matrix and separate calibration and held-out datasets.
+
+**Gate:** Fixed-topology inference behavior meets predefined, decision-relevant validation criteria.
+
+### M2a — Warm decode-group activation
+
+Introduce a complete-group identity/readiness/eligibility model.
+
+Initially construct P, D1 and D2 before simulation begins.
+
+Keep D2 loaded but excluded from routing.
+
+At a specified simulated time, enable the entire D2 group atomically.
+
+Preserve existing request bindings and KV ownership.
+
+**Gate:** Deterministic simulation tests demonstrate correct group activation, routing behavior, resource accounting, and state transitions.
+
+### M3 — Early causal-fidelity validation
+
+Before implementing full dynamic provisioning or an autoscaling policy, test whether BLIS can predict the effect of enabling D2.
+
+Use matched GPU control/treatment experiments.
+
+Do not fit the simulator using treatment results before evaluating its predictions.
+
+Test at least:
+
+- One workload where additional decode capacity genuinely helps.
+- One workload where decode scale-out does not help because another bottleneck dominates.
+- Unseen workload conditions.
+
+Compare with a simpler GPU-calibrated capacity model.
+
+**Gate:** BLIS predicts the intervention effects within justified error budgets, including uncertainty, and demonstrates sufficient value over the simpler baseline.
+
+If this gate fails, stop broader simulator development and investigate the discrepancy.
+
+### M4 — Dynamic complete-group lifecycle
+
+Only after the early fidelity gate passes, implement or plan:
+
+- Group-aware autoscaling decisions.
+- Atomic construction of complete groups.
+- Resource placement and rollback.
+- Group initialization and readiness.
+- Routing adoption.
+- Cold-start timing.
+- Group-level scale-in and draining.
+
+**Gate:** Correct lifecycle semantics, resource conservation, and relevant real-system timing validation.
+
+### M5 — Runtime signals and policy evaluation
+
+Introduce or extend:
+
+- Policy-visible runtime metrics.
+- Group/rank metric aggregation.
+- Candidate scaling policies.
+- Threshold and observation-window tuning.
+- Pending-capacity accounting.
+- SLO and GPU-time evaluation.
+- Independent policy validation.
+
+**Gate:** Policies can be compared without leaking calibration/test data or depending on unvalidated simulation behavior.
+
+### M6 — Optional Kind integration
+
+Assess and implement only if justified:
+
+- Prometheus metric exposition.
+- KEDA/HPA decision handling.
+- DSRS/LWS group scaling.
+- Readiness and routing adoption contracts.
+- Clock synchronization between simulation and controllers.
+
+Kind should validate control-plane behavior; it must not be presented as evidence of inference-model fidelity.
+
+### M7 — Expanded and target-scale validation
+
+Evaluate the resulting model against larger Wide-EP deployments and topology-dependent mechanisms:
+
+- DeepEP communication.
+- Larger DP synchronization groups.
+- Cross-node network effects.
+- NIXL contention.
+- Cold-start and placement behavior.
+- Full-group marginal capacity.
+- Policy performance under real workloads.
+
+Only expand simulation claims when relevant validation evidence exists.
+
+## 5. Task decomposition requirements
+
+For every milestone:
+
+1. Identify prerequisite tasks.
+2. Identify source modules that require changes.
+3. Define the smallest implementable increment.
+4. Define unit/integration/regression tests.
+5. Specify the experiment or evidence needed to validate it.
+6. Identify known blockers.
+7. Estimate engineering effort with uncertainty.
+8. Define a reviewable completion gate.
+
+Explicitly distinguish:
+
+- Work we can perform immediately without GPU access.
+- Work requiring a running BLIS configuration.
+- Work requiring small GPUs.
+- Work requiring larger Wide-EP hardware.
+
+Do not make GPU-dependent tasks prerequisites for unrelated source-level preparation unless technically necessary.
+
+Avoid creating an excessively fragmented task list.
+
+## 6. Make progress tracking sustainable
+
+The documentation must support work continuing across independent Codex sessions.
+
+Define a lightweight update protocol:
+
+After each meaningful implementation session, update the tracker with:
+
+- Tasks attempted and completed.
+- Exact files changed.
+- Tests executed and their results.
+- Relevant commits.
+- New findings.
+- Blockers.
+- Decisions made or awaiting approval.
+- Next recommended task.
+
+Include a short "Current State" section in ROADMAP.md with:
+
+- Current milestone.
+- Last verified accomplishment.
+- Open blockers.
+- Next actionable task.
+- Latest validation status.
+
+Avoid marking a task DONE just because code was written. Record which evidence is still necessary for VALIDATED.
+
+This record must make it possible for a new Codex session to resume the project without relying on previous conversation history.
+
+## 7. Prioritize the smallest credible proof of concept
+
+We do not want to spend months implementing infrastructure before learning whether BLIS can predict useful scaling interventions.
+
+Make the roadmap explicitly prioritize:
+
+**M0 → bounded M1 → M2a → early M3 validation.**
+
+Dynamic cold provisioning, scale-in, policy optimization, and Kind integration should remain conditional follow-on work.
+
+For the first four milestones, provide more detailed tasks and acceptance criteria.
+
+Later milestones may be higher-level until their prerequisites are validated.
+
+Also identify the critical path and the earliest point at which the research hypothesis could be falsified.
+
+## 8. Deliverables and review
+
+Produce the four persistent Markdown files.
+
+Then provide a concise summary in the chat containing:
+
+1. Roadmap structure and file locations.
+2. Milestone overview.
+3. Approximate overall scope and critical path.
+4. The first five actionable tasks, in dependency order.
+5. Unresolved architecture decisions.
+6. Tasks requiring GPU access.
+7. The earliest stop/go decision.
+8. Your recommendation for the exact first task.
+
+Finish with a brief Turkish summary.
+
+## 9. Important constraints
+
+**This is a planning and documentation task only.**
+
+You may inspect source files and create/update the requested Markdown documentation.
+
+Do not:
+
+- Implement simulator features.
+- Modify production or simulation source code.
+- Run GPU experiments.
+- Open PRs or GitHub issues.
+- Commit or push changes.
+- Start M0 implementation automatically.
+
+Do not invent evidence, completed work, tested configurations, or accepted design decisions.
+
+Do not turn the research into a promise of production-grade simulation accuracy.
+
+We will review the roadmap first and explicitly approve the first implementation task afterward.
+
+**The goal is to establish a reliable engineering record and an executable path toward a causally validated BLIS autoscaling simulator, with every major investment dependent on evidence from the preceding stage.**

@@ -1,4 +1,22 @@
-# OLMoE Kaggle ortam tanılaması
+# MoE mechanistic autoscaling research
+
+**Aktif araştırma kaydı, 29 Kasım 2026:**
+[Araştırma dizini](docs/research/moe-autoscaling/README.md) ·
+[Güncel durum](docs/research/moe-autoscaling/RESEARCH_PROGRESS.md) ·
+[Kararlar](docs/research/moe-autoscaling/DECISION_LOG.md) ·
+[Fiziksel kanıtlar](docs/research/moe-autoscaling/PRIOR_EXPERIMENTAL_EVIDENCE.md).
+
+Seçilen yeni hedef Qwen3-Next-80B-A3B-Instruct-FP8 ve üç bağımsız P/D1/D2
+DP2/EP2 grup üzerinde altı H100'dür. Bu hedefin fiziksel qualification'ı ve E0
+uygulaması henüz yapılmadı. BLIS aktif araştırma yöntemi değildir; önceki CPU
+mekanikleri ve bütün OLMoE bulguları tarihsel kanıt olarak korunur.
+
+Aşağıdaki OLMoE yönergeleri kendi sürümlerine ait tarihsel kayıtlardır. Eski
+"sıradaki" başlıkları yeni bir çalıştırma onayı değildir. Mevcut executable
+OLMoE harness'i [CAPACITY_EXPERIMENT.md](CAPACITY_EXPERIMENT.md) içinde açıklanır;
+bu dosya yeni Next/DeepEP deployment'ının hazır olduğunu göstermez.
+
+## Tarihsel OLMoE Kaggle ortam tanılaması
 
 ## Fiziksel kapasite deneyi (`capacity-v0.11.0`)
 

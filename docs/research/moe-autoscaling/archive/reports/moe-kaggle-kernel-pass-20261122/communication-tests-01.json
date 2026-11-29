@@ -1,0 +1,15 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-v"
+  ],
+  "exit_code": 0,
+  "utc": "2026-11-21T22:01:13.712918+00:00",
+  "scope": "Local CPU protocol/orchestration tests only; no NCCL/GPU runtime executed locally."
+}

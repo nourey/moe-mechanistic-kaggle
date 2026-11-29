@@ -1,0 +1,159 @@
+{
+  "archive": "/Users/ayberk/Downloads/moe-observation-20261122T164710Z-5ebcfc6e.zip",
+  "preserved": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/moe-kaggle-observation-pass-20261122/moe-observation-20261122T164710Z-5ebcfc6e.zip",
+  "sha256": "9f1256a2a236753b6976051af7c5c95b0bf6400161298689dd0c88ef90694966",
+  "CRC": "PASS",
+  "archive_files": 68,
+  "internal_hashes": 67,
+  "source_hashes": 14,
+  "native_source_hashes": 15,
+  "nested_preparation_hashes": 36,
+  "source_commit": "f1acf515d012b33060ad39261770cad4d2aff311",
+  "runtime_restored": true,
+  "observed_async_scheduling": true,
+  "APC": false,
+  "profiler": false,
+  "episodes": [
+    {
+      "episode": "episode-1-A",
+      "actual_owner": 0,
+      "core_pid": 427,
+      "positive_grants": 8,
+      "scheduled_token_work": 39,
+      "output_tokens": 8,
+      "KV_blocks_released": 3,
+      "fixed_rank_expert_assignments": [
+        2030,
+        2066
+      ],
+      "remote_assignments": 2066,
+      "matched_prompt_layers": 16,
+      "numerical_values": 65536,
+      "exact_FP16_sum_mismatches": 0,
+      "remote_omission_mismatches": 65518,
+      "request_id": "episode-1-A-82a4db50",
+      "worker_forward_counts": {
+        "0": {
+          "real": 8,
+          "dummy": 8,
+          "no_layer_execution": 2
+        },
+        "1": {
+          "real": 0,
+          "dummy": 16,
+          "no_layer_execution": 0
+        }
+      }
+    },
+    {
+      "episode": "episode-2-B",
+      "actual_owner": 1,
+      "core_pid": 428,
+      "positive_grants": 8,
+      "scheduled_token_work": 39,
+      "output_tokens": 8,
+      "KV_blocks_released": 3,
+      "fixed_rank_expert_assignments": [
+        2030,
+        2066
+      ],
+      "remote_assignments": 2030,
+      "matched_prompt_layers": 16,
+      "numerical_values": 65536,
+      "exact_FP16_sum_mismatches": 0,
+      "remote_omission_mismatches": 65514,
+      "request_id": "episode-2-B-8ab71881",
+      "worker_forward_counts": {
+        "0": {
+          "real": 0,
+          "dummy": 16,
+          "no_layer_execution": 0
+        },
+        "1": {
+          "real": 8,
+          "dummy": 8,
+          "no_layer_execution": 2
+        }
+      }
+    },
+    {
+      "episode": "episode-3-B",
+      "actual_owner": 1,
+      "core_pid": 428,
+      "positive_grants": 8,
+      "scheduled_token_work": 39,
+      "output_tokens": 8,
+      "KV_blocks_released": 3,
+      "fixed_rank_expert_assignments": [
+        2030,
+        2066
+      ],
+      "remote_assignments": 2030,
+      "matched_prompt_layers": 16,
+      "numerical_values": 65536,
+      "exact_FP16_sum_mismatches": 0,
+      "remote_omission_mismatches": 65514,
+      "request_id": "episode-3-B-98b72e3e",
+      "worker_forward_counts": {
+        "0": {
+          "real": 0,
+          "dummy": 16,
+          "no_layer_execution": 0
+        },
+        "1": {
+          "real": 8,
+          "dummy": 8,
+          "no_layer_execution": 2
+        }
+      }
+    },
+    {
+      "episode": "episode-4-A",
+      "actual_owner": 0,
+      "core_pid": 427,
+      "positive_grants": 8,
+      "scheduled_token_work": 39,
+      "output_tokens": 8,
+      "KV_blocks_released": 3,
+      "fixed_rank_expert_assignments": [
+        2030,
+        2066
+      ],
+      "remote_assignments": 2066,
+      "matched_prompt_layers": 16,
+      "numerical_values": 65536,
+      "exact_FP16_sum_mismatches": 0,
+      "remote_omission_mismatches": 65518,
+      "request_id": "episode-4-A-b35f1bc4",
+      "worker_forward_counts": {
+        "0": {
+          "real": 8,
+          "dummy": 8,
+          "no_layer_execution": 2
+        },
+        "1": {
+          "real": 0,
+          "dummy": 16,
+          "no_layer_execution": 0
+        }
+      }
+    }
+  ],
+  "real_prompt_routing_identical_in_all_16_layers_across_episodes": true,
+  "first_layer_combined_real_payload_bitwise_identical": true,
+  "fixed_rank_real_partial_payload_bitwise_identical": {
+    "0": true,
+    "1": true
+  },
+  "all_terminal_token_ids_identical": true,
+  "scope": "Four instrumented one-request OLMoE FP16 DP2/EP2 episodes. Full-prompt layerwise routing; numerical sum proof only first layer.",
+  "result": "PASS_BOUNDED_MECHANISTIC_OBSERVATION",
+  "not_established": [
+    "GPU timing/critical path/bottleneck",
+    "Observer-free equivalence or overhead",
+    "General routing prediction",
+    "BLIS accuracy/calibration",
+    "Other workloads/topologies",
+    "Qwen/DeepEP, P/D, D2, Q or G0 acceptance"
+  ]
+}

@@ -1,0 +1,135 @@
+# MoE Mechanistic Research — Can OLMoE Replace Qwen for Our First Experiment?
+
+We need a critical technical assessment before starting the first physical GPU experiment.
+
+Our primary research objective is to develop a reduced mechanistic representation of MoE serving dynamics, not to fit the performance of a single LLM.
+
+Our original target is Qwen3-30B-A3B BF16, DP2/EP2, using DeepEP HT on suitable GPUs.
+
+We currently have a potential alternative: Kaggle T4 ×2, running OLMoE-1B-7B in FP16 with a compatible EP communication backend.
+
+The question is not simply whether OLMoE runs.
+
+**Can experiments on OLMoE provide scientifically valid evidence about the mechanistic representation we eventually want to apply to Qwen?**
+
+Our intuition is similar to studying a smaller engine to understand the mechanical principles governing a larger engine.
+
+However, we must identify exactly which principles are preserved and which are not.
+
+## 1. Compare physical mechanisms
+
+Examine both model architectures and their actual vLLM execution paths.
+
+Compare:
+
+- DP-rank request ownership and scheduler behavior.
+- KV allocation and request progress.
+- Expert routing and expert placement.
+- Expert-parallel dispatch, execution and combine.
+- Rank synchronization, dummy participation and critical-path dependencies.
+- Batch/context-dependent computation.
+- Communication backend behavior.
+
+For each mechanism, classify it as:
+
+A. Structurally reusable across both models.
+
+B. Reusable only after changing explicit model, hardware or backend parameters.
+
+C. Fundamentally different, requiring a separate mechanism or implementation.
+
+D. Currently unknown and requiring experimental verification.
+
+Do not assume the same top-k routing means the same expert execution dynamics.
+
+## 2. Examine the existing BLIS implementation
+
+Inspect our local repositories and Stage 1 artifacts:
+
+- `/Users/ayberk/dev/llm-d`
+- `/Users/ayberk/dev/vllm`
+- `/Users/ayberk/dev/blis-vllm`
+- `/Users/ayberk/dev/inference-sim`
+- `/Users/ayberk/dev/llm-d/docs/research/wide-ep-blis/`
+
+Determine whether BLIS can represent OLMoE and Qwen using the same structural state-transition rules.
+
+Identify every Qwen-specific or DeepEP-specific assumption that would prevent this.
+
+Distinguish structural rules from model-specific cost functions and configuration parameters.
+
+We must not claim portability simply by fitting different coefficients to each model.
+
+## 3. Investigate Kaggle T4 ×2 feasibility
+
+Verify whether the current codebase and a compatible vLLM version can actually execute:
+
+- OLMoE-1B-7B.
+- FP16.
+- DP2/EP2 on two T4 GPUs.
+- Real expert sharding and communication across GPUs.
+- Rank-local scheduler/KV observation.
+- Increasing/decreasing offered workload.
+
+Identify possible limitations from GPU memory, compute capability, communication backend, vLLM kernels and Kaggle runtime restrictions.
+
+Pay special attention to the difference between TP2 and genuine DP2/EP2.
+
+Do not assume compatibility purely from documentation. Distinguish documented support from runtime-verified behavior.
+
+## 4. Scientific validity of model substitution
+
+Answer these questions directly:
+
+1. What exactly could a successful OLMoE experiment establish?
+2. What would it not establish about Qwen3-30B-A3B?
+3. Which physical state-transition relationships should remain invariant?
+4. Which differences require explicit configuration or new physical cost characterization?
+5. Could switching from allgather/reducescatter to DeepEP change the dependencies enough to invalidate our reduced representation?
+6. How would we distinguish a portable mechanical representation from a model-specific performance fit?
+7. Which observations would falsify the claim that OLMoE is a useful experimental substitute?
+
+Our goal is to retain the same structural transition model while allowing justified changes in physical configuration and cost models.
+
+## 5. Define a practical first experiment
+
+If OLMoE is suitable, propose the smallest Kaggle experiment that:
+
+- Verifies actual DP2/EP2 execution.
+- Observes rank-local request/KV state.
+- Demonstrates expert-parallel communication.
+- Varies offered load and rank ownership.
+- Records state transitions before, during and after overload.
+- Produces data we can later compare against BLIS.
+
+Do not require comprehensive instrumentation before the first useful observation.
+
+Clearly distinguish normal overload recovery from adding a second decode group.
+
+## 6. Alternatives
+
+If OLMoE is scientifically or technically unsuitable, provide a concrete alternative.
+
+Consider whether a different small MoE model, configuration or GPU environment would better preserve the mechanisms we want to study.
+
+Avoid recommending expensive GPU infrastructure without explaining what physical dependency actually requires it.
+
+## 7. Final decision
+
+Give a clear assessment:
+
+**GO:** OLMoE on Kaggle is a valid first mechanistic experiment.
+
+**CONDITIONAL GO:** It is useful only if specific technical or scientific conditions are satisfied.
+
+**NO-GO:** The substitution would invalidate the experiment's intended conclusions.
+
+Explain the decision using evidence from the actual source code, model architecture and runtime requirements.
+
+For GO or CONDITIONAL GO, give us the smallest concrete experiment we should execute first.
+
+For NO-GO, identify the minimum viable alternative.
+
+Do not modify code, create files or run GPU experiments yet.
+
+Respond in Turkish. Be critical, practical and concise. We want to start physical experiments rather than spend weeks on theoretical preparation.

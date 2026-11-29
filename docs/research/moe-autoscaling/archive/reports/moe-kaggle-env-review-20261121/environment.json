@@ -1,0 +1,142 @@
+{
+  "run_id": "moe-env-20261121T204307Z-a7ff0841",
+  "utc_started": "2026-11-21T20:43:07.143469+00:00",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "python_executable": "/usr/bin/python3",
+  "glibc": [
+    "glibc",
+    "2.39"
+  ],
+  "kaggle_path_present": true,
+  "selected_environment": {},
+  "disk": {
+    "/kaggle/working": {
+      "total_bytes": 20957446144,
+      "free_bytes": 20940353536
+    },
+    "/dev/shm": {
+      "total_bytes": 15032385536,
+      "free_bytes": 15032385536
+    },
+    "/root/.cache": {
+      "total_bytes": 8758385086464,
+      "free_bytes": 2699972911104
+    }
+  },
+  "imports": {
+    "vllm": {
+      "module": "vllm",
+      "ok": false,
+      "error": "ModuleNotFoundError: No module named 'vllm'"
+    },
+    "triton": {
+      "module": "triton",
+      "ok": true,
+      "version": "3.6.0",
+      "file": "/usr/local/lib/python3.13/dist-packages/triton/__init__.py"
+    }
+  },
+  "gpu_inventory": [
+    {
+      "index": 0,
+      "name": "Tesla T4",
+      "uuid": "GPU-5693fec2-3738-fadb-7bde-304f11b2424e",
+      "total_mib": 15360.0,
+      "free_mib": 14912.0,
+      "driver_version": "580.178.04",
+      "compute_capability": "7.5"
+    },
+    {
+      "index": 1,
+      "name": "Tesla T4",
+      "uuid": "GPU-f1b66980-10e7-c069-1fdb-131023ad2344",
+      "total_mib": 15360.0,
+      "free_mib": 14912.0,
+      "driver_version": "580.178.04",
+      "compute_capability": "7.5"
+    }
+  ],
+  "model_cache_note": "Only configured paths/free space collected; no cache contents, tokens or model files inspected.",
+  "driver_advertised_cuda_max": "13.0",
+  "cuda_version_semantics": "nvidia-smi reports driver capability; torch build_cuda and queried loaded_cudart are separate facts. nvcc is optional.",
+  "packages": {
+    "ok": true,
+    "versions": {
+      "torch": "2.11.0+cu130",
+      "vllm": null,
+      "triton": "3.6.0",
+      "flashinfer-python": null,
+      "transformers": "5.20.2",
+      "huggingface-hub": "1.33.0",
+      "safetensors": "0.8.0",
+      "numpy": "2.1.3",
+      "pip": "26.2.2",
+      "nvidia-nccl-cu12": "2.32.3",
+      "nvidia-cuda-runtime-cu12": "12.9.79",
+      "tokenspeed-triton": null
+    },
+    "model_cache": {
+      "hf_home": "/root/.cache/huggingface",
+      "hf_hub_cache": "/root/.cache/huggingface/hub"
+    }
+  },
+  "torch": {
+    "ok": true,
+    "version": "2.11.0+cu130",
+    "build_cuda": "13.0",
+    "cuda_available": true,
+    "gpu_count": 2,
+    "devices": [
+      {
+        "index": 0,
+        "name": "Tesla T4",
+        "compute_capability": [
+          7,
+          5
+        ],
+        "total_memory_bytes": 15636037632
+      },
+      {
+        "index": 1,
+        "name": "Tesla T4",
+        "compute_capability": [
+          7,
+          5
+        ],
+        "total_memory_bytes": 15636037632
+      }
+    ],
+    "peer_access": [
+      {
+        "from": 0,
+        "to": 1,
+        "driver_reports_access": true
+      },
+      {
+        "from": 1,
+        "to": 0,
+        "driver_reports_access": true
+      }
+    ],
+    "torch_arch_list": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ],
+    "distributed_available": true,
+    "nccl_available": true,
+    "nccl_version": [
+      2,
+      28,
+      9
+    ],
+    "loaded_cudart_version": 13000,
+    "cuda_runtime_query_return": 0,
+    "cudart_soname": "libcudart.so.13"
+  }
+}

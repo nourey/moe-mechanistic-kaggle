@@ -1,0 +1,14 @@
+{
+  "router/cmd/epp/runner/runner.go": {
+    "before_sha256": "613d2ef52b895a75283c24d2cc34d75a4d06072e000e1ee4d29259f2d44ee7e4",
+    "after_sha256": "106d5a09fb302599fcba059fcea5a84ce70fa3183579bc2e8aa971f1a6710892"
+  },
+  "router/cmd/epp/runner/research_control.go": {
+    "before_sha256": null,
+    "after_sha256": "39a14ac7ddc136a19feecd4f0c11c3eff9ba94e00e03001ebe3c6edb7e3c95aa"
+  },
+  "router/cmd/epp/runner/research_control_test.go": {
+    "before_sha256": null,
+    "after_sha256": "54c5992b8a3ccb7ee262a86462464be2f0c0f8f121ae05b9acc6add95ec88290"
+  }
+}

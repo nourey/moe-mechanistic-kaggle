@@ -1,0 +1,22 @@
+{
+  "recommendation": "AMEND",
+  "implementation": "BLOCKED_PENDING_COMPOSITION_CONTRACT",
+  "source_changes": [],
+  "preservation": "PASS",
+  "tests": {
+    "existing-preflight": {
+      "exit_code": 0,
+      "passing_top_level_functions": 18,
+      "failing": 0,
+      "skipped": 0
+    },
+    "existing-preflight-race": {
+      "exit_code": 0,
+      "passing_top_level_functions": 18,
+      "failing": 0,
+      "skipped": 0
+    }
+  },
+  "m1_002": "IN_PROGRESS",
+  "g0": "UNAPPROVED"
+}

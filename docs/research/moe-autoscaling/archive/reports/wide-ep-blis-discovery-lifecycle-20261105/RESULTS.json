@@ -1,0 +1,52 @@
+{
+  "command": {
+    "command": [
+      "/private/tmp/host-gate-recovery-20261104.xUzvU8/downloads/golang.org/toolchain@v0.0.1-go1.27.2.darwin-arm64/bin/go",
+      "test",
+      "-p",
+      "2",
+      "-count=1",
+      "-v",
+      "./pkg/epp/controller",
+      "-run",
+      "^TestPodDiscoveryLifecycle"
+    ],
+    "cwd": "/Users/ayberk/dev/llm-d-router",
+    "environment": {
+      "GOTOOLCHAIN": "local",
+      "GOWORK": "off",
+      "GOPROXY": "off",
+      "GOSUMDB": "off",
+      "GOFLAGS": "-mod=readonly",
+      "GOENV": "off",
+      "CGO_ENABLED": "0",
+      "GOMAXPROCS": "4",
+      "GOMODCACHE": "/private/tmp/wide-ep-discovery-witness-20261105/modcache",
+      "GOCACHE": "/private/tmp/wide-ep-discovery-lifecycle-20261105/buildcache"
+    },
+    "exit_code": 1,
+    "elapsed_seconds": 62.84693670272827
+  },
+  "top_level_passes": [
+    "TestPodDiscoveryLifecycleDelayedKeysUseCurrentPod",
+    "TestPodDiscoveryLifecycleCurrentRemoval",
+    "TestPodDiscoveryLifecycleInPlaceUpdateChangesCachedObject",
+    "TestPodDiscoveryLifecycleMissingUIDStaysUnverified",
+    "TestPodDiscoveryLifecycleQueueSerializesSameKey"
+  ],
+  "top_level_failures": [
+    "TestPodDiscoveryLifecycleCacheDoesNotVerifyCurrentMembership",
+    "TestPodDiscoveryLifecyclePoolResyncOvertakesPodRead"
+  ],
+  "failing_subcases": [
+    "TestPodDiscoveryLifecycleCacheDoesNotVerifyCurrentMembership/unready",
+    "TestPodDiscoveryLifecycleCacheDoesNotVerifyCurrentMembership/recreated-after-observed-deletion",
+    "TestPodDiscoveryLifecyclePoolResyncOvertakesPodRead/old-ready-pod",
+    "TestPodDiscoveryLifecyclePoolResyncOvertakesPodRead/not-found"
+  ],
+  "skips": [],
+  "production_changes": false,
+  "retained_failing_regressions": true,
+  "complete_suite": "NOT EXECUTED; stopped at scope boundary",
+  "repair": "NOT IMPLEMENTED; cache-coherence boundary outside approved source files"
+}

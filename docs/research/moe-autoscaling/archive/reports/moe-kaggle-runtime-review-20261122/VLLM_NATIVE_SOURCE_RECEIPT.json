@@ -1,0 +1,12 @@
+{
+  "head": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
+  "paths": {
+    "CMakeLists.txt": "08d602cd160b444634fe1c555cef410f19976731d00869f7fa55644e236bc0e5",
+    "vllm/platforms/cuda.py": "27bd20e6fe42dd70b72fe58ce12cb615a2385776f0ac705349646c67ca68bb26"
+  },
+  "source_references": [
+    "CMakeLists.txt:367",
+    "vllm/platforms/cuda.py:237"
+  ],
+  "inspected_paths_unchanged_from_HEAD": true
+}

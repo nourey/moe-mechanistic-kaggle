@@ -1,0 +1,21 @@
+OLMoE Experiment 2 Part B — 22 Kasım 2026 yerel kanıt incelemesi
+
+Karar: bounded collection PASS; routing kaynaklı nedensellik, asgari state seçimi ve prospektif tahmin henüz doğrulanmadı.
+
+157/157 içerik, 17 deney kaynağı, 18 native kaynak hash kaydı ve hazırlama ZIP'inin 29 içeriği doğrulandı. Freeze A ile byte-identical. 3 warmup + 18 ana kayıt tam ve sabit sırada. Tüm 21 request DP0'a ait; her biri 32-token grant ve 1 çıktı token'ı, 2 KV bloğu release, free population 2236. İlk katman diagnostic sayısal kontrolü 458752 FP16 değerde yeniden yapıldı, uyuşmazlık 0. Bütün ana timed rank/katman bileşenleri, sınırlı aynı-device/stream denetiminden geçti. Süreler ham CUDA elapsed değerlerinden yeniden üretildi; fiziksel GPU üzerinde yeniden ölçüm yapılmadı.
+
+Held-out expert TV=0.62036; rank TV=0.09766. Gözlenen routing, aynı aile içinde diagnostic/timed tekrarlarında aynı; control routing ölçülmedi. Her ailede terminal token'ı modlar arasında aynı. Mantıksal iletişim payload'ları sabit, wire byte miktarı gözlenmedi.
+
+Client medyanları: identifiers control 598.855 ms / timed 599.223 ms; narrative control 899.943 ms / timed 900.083 ms. Timed-control farkları yaklaşık -0.771 ile +2.296 ms arasında. Bu, yalnız ek GPU gözlem işinin 300 ms farkı açıklamadığına dair destek; ortak ledger/CPU instrumentation etkisi ve tam non-interference doğrulaması yok.
+
+16 expert çağrısının stream aralık toplamı medyanları (GPU0/GPU1): identifiers 550.546/513.771 ms; narrative 827.844/853.990 ms. GPU'lar arası bu toplamlar toplanmaz. Combine aralıkları expert/peer bekleme içerebilir; saf network süresi veya critical path değildir. Yalnız üç tekrar, iki held-out prompt ve tek T4 çifti var. Örtüşmeyen ham aralıklar formal istatistiksel anlamlılık veya genellenebilirlik kanıtı değildir.
+
+Keşifsel yeni örüntü: yerel aktif expert sayısı ile expert stream aralığı birlikte değişiyor. 192 katman/rank örneğinde süre/aktif-expert oranı 2.077–2.137 ms, medyan 2.090 ms. Bu aynı B verisinden sonradan türetildi; fit edilmiş ya da bağımsız doğrulanmış maliyet parametresi değildir. Daha az assignment alan rank daha fazla aktif expert ve daha uzun aralık taşıyabiliyor. Yoğun routing bu küçük batch'te daha hızlı gözlendi; expert imbalance otomatik bottleneck değildir.
+
+Kaynağa dayalı koşullu açıklama: pinned triton_moe.py:308 config seçer; :361 _prepare_expert_assignment çağırır; :425 padded-token metadata'sını GEMM'e geçirir. fused_moe.py:1296 genel FP16 default config ve :1547 assignment hazırlama; moe_align_block_size.py:65 expert başına padding sözleşmesini açıklar. Genel default ile 33 gathered satır M-tile=32 olur; 32 gerçek token ve unique top-k nedeniyle her aktif expert bir M-tile'a sığabilir. Ancak etkin config, gerçek num_tokens_post_padded ve gerçekleşen GEMM tile sayısı bu koşuda alınmadı. Bu eşleme GPU'da doğrudan doğrulanmış mekanizma değildir. Daha büyük batch/donanım/kernel için 2.09 ms sabiti taşınamaz.
+
+Yedi sitecustomize/wrapt hatası korunur. İşlem exit=0, shutdown döndü. FA2 unavailable kayıtları sonrası TRITON_ATTN ve TritonExperts kullanılmış; default T4 MoE config uyarısı performans sınırı olarak tutulur. Sıcaklık/cache/clock/aktivasyon içeriği karıştırıcıları devam ediyor.
+
+En küçük sonraki aday: yeni GPU koşusu veya BLIS fit'i öncesinde mevcut routing ve kernel iş-şekli eşlemesini netleştirmek. Doğrudan metadata gerekirse ayrı onayla yalnız etkin tile config ve padded-token/tile metadata'sı gözlemlenmeli; genel profiler genişlemesi gerekmez. Gelecek routing üretimi ve D2 tahmini ayrı araştırma sorularıdır.
+
+Orijinal ZIP değişmedi; kopya ve raw içerik bu klasörde. İnceleme kaynak kodu, deney deposu, canonical milestones veya G0 durumunu değiştirmedi. İlk audit denemesindeki JSON integer/string rank-key karşılaştırma sorunu audit-initial-failure.log içinde korunur; kaynak/kanıt değişmeden JSON normalizasyonuyla giderildi.

@@ -1,0 +1,174 @@
+[
+  {
+    "test": "TestWideEPStaticQwenSixResidentRankEngines",
+    "log": "verified-selected-normal.stdout",
+    "line": 880,
+    "record": [
+      {
+        "Name": "p",
+        "Group": "P",
+        "IP": "ADDRESS_562ae54e8151",
+        "Incarnation": "qwen-static-p-1",
+        "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+        "ExecutionGroup": "instance_0",
+        "Ranks": [
+          {
+            "Instance": "instance_0",
+            "Port": 8000,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-0"
+            ],
+            "KVBlocks": 4096
+          },
+          {
+            "Instance": "instance_1",
+            "Port": 8001,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-1"
+            ],
+            "KVBlocks": 4096
+          }
+        ]
+      },
+      {
+        "Name": "d1",
+        "Group": "D1",
+        "IP": "ADDRESS_cbb122b02f23",
+        "Incarnation": "qwen-static-d1-1",
+        "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+        "ExecutionGroup": "instance_2",
+        "Ranks": [
+          {
+            "Instance": "instance_2",
+            "Port": 8000,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-2"
+            ],
+            "KVBlocks": 2048
+          },
+          {
+            "Instance": "instance_3",
+            "Port": 8001,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-3"
+            ],
+            "KVBlocks": 2048
+          }
+        ]
+      },
+      {
+        "Name": "d2",
+        "Group": "D2",
+        "IP": "ADDRESS_4e50f98a756e",
+        "Incarnation": "qwen-static-d2-1",
+        "Provenance": "synthetic Qwen .31 CPU residency fixture; unmeasured KV/transfer inputs",
+        "ExecutionGroup": "instance_4",
+        "Ranks": [
+          {
+            "Instance": "instance_4",
+            "Port": 8000,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-4"
+            ],
+            "KVBlocks": 2048
+          },
+          {
+            "Instance": "instance_5",
+            "Port": 8001,
+            "GPUs": [
+              "synthetic-six-gpu-node-0-gpu-5"
+            ],
+            "KVBlocks": 2048
+          }
+        ]
+      }
+    ],
+    "key": "qwen_resident_six_rank_receipt="
+  },
+  {
+    "test": "TestStaticRankGatewayExactPortsAndIdentity",
+    "log": "verified-selected-normal.stdout",
+    "line": 1052,
+    "record": [
+      {
+        "Name": "p",
+        "Group": "P",
+        "IP": "ADDRESS_562ae54e8151",
+        "Incarnation": "static-fixture-p",
+        "Provenance": "synthetic logical address fixture; no inference readiness",
+        "ExecutionGroup": "instance_0",
+        "Ranks": [
+          {
+            "Instance": "instance_0",
+            "Port": 8000,
+            "GPUs": [
+              "synthetic-0-gpu-0"
+            ],
+            "KVBlocks": 10000
+          },
+          {
+            "Instance": "instance_1",
+            "Port": 8001,
+            "GPUs": [
+              "synthetic-0-gpu-1"
+            ],
+            "KVBlocks": 10000
+          }
+        ]
+      },
+      {
+        "Name": "d1",
+        "Group": "D1",
+        "IP": "ADDRESS_cbb122b02f23",
+        "Incarnation": "static-fixture-d1",
+        "Provenance": "synthetic logical address fixture; no inference readiness",
+        "ExecutionGroup": "instance_2",
+        "Ranks": [
+          {
+            "Instance": "instance_2",
+            "Port": 8000,
+            "GPUs": [
+              "synthetic-0-gpu-2"
+            ],
+            "KVBlocks": 10000
+          },
+          {
+            "Instance": "instance_3",
+            "Port": 8001,
+            "GPUs": [
+              "synthetic-0-gpu-3"
+            ],
+            "KVBlocks": 10000
+          }
+        ]
+      },
+      {
+        "Name": "d2",
+        "Group": "D2",
+        "IP": "ADDRESS_4e50f98a756e",
+        "Incarnation": "static-fixture-d2",
+        "Provenance": "synthetic logical address fixture; no inference readiness",
+        "ExecutionGroup": "instance_4",
+        "Ranks": [
+          {
+            "Instance": "instance_4",
+            "Port": 8000,
+            "GPUs": [
+              "synthetic-0-gpu-4"
+            ],
+            "KVBlocks": 10000
+          },
+          {
+            "Instance": "instance_5",
+            "Port": 8001,
+            "GPUs": [
+              "synthetic-0-gpu-5"
+            ],
+            "KVBlocks": 10000
+          }
+        ]
+      }
+    ],
+    "key": "resident_static_topology="
+  }
+]

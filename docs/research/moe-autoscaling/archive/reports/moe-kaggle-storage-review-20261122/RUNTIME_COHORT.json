@@ -1,0 +1,8 @@
+{
+  "source_archive_sha256": "d58dd1416e8fbc20105f82e2b6dd8d418fcb2c3ec7c615ed8445a9ca207e2772",
+  "packages": 199,
+  "runtime_lock_sha256": "3713cff8f0c02e5e5c77d5b0ec5271c9c4cf565aea50583d08f86387f6f2e558",
+  "pip_metadata_url": "https://pypi.org/pypi/pip/26.2.2/json",
+  "pip_wheel": "pip-26.2.2-py3-none-any.whl",
+  "pip_sha256": "fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70"
+}

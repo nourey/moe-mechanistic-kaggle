@@ -1,0 +1,350 @@
+# Research task: Define the causal problem behind Wide-EP MoE decode scaling — llm-d #1525
+
+We are continuing our llm-d #1525 research on autoscaling Wide-EP Mixture-of-Experts serving systems.
+
+**This is a conceptual and technical research investigation, NOT an implementation task.**
+
+Do not write experiment code, create benchmark configurations, modify existing source files, or launch GPU experiments.
+
+Our immediate objective is to arrive at a **precise, mechanistically grounded problem definition** before designing experiments.
+
+We are willing to iterate through multiple rounds of discussion. Do not force a premature conclusion or present an arbitrary list of metrics as a finished solution.
+
+## 1. Research context and motivation
+
+Our eventual goal is to understand whether we can predict the marginal SLO-compliant goodput benefit of admitting another complete expert-parallel decode group, D2, in a Wide-EP MoE serving topology.
+
+Our existing system consists conceptually of:
+
+- Prefill group P.
+- Decode group D1.
+- An additional decode group D2 that may become eligible to receive new requests.
+- Each group using real MoE expert-parallel execution, with DP/EP rank behavior and disaggregated KV transfer.
+
+In the intended controlled intervention, D2 is already resident in both E0 and E1:
+
+- E0: D2 exists but does not receive new decode requests.
+- E1: D2 is eligible for new decode requests.
+
+The causal outcome of interest is the change in SLO-compliant goodput between these conditions, not merely a reduction in queue length or KV usage.
+
+We have already completed substantial technical groundwork, including CPU mechanics tests, an isolated Kaggle NIXL KV READ diagnostic, and offline qualification of a four-GPU Qwen3-30B-A3B P+D1 configuration.
+
+That work demonstrates preparation and bounded functionality, not the physical mechanisms we now want to understand.
+
+**We are deliberately stopping before GPU experiments to define the problem correctly.**
+
+## 2. The core question
+
+We want to understand:
+
+**What physical and operational mechanisms cause a Wide-EP MoE decode serving group to lose effective serving capacity, how can those mechanisms be observed, and which of them can actually be relieved by admitting another complete decode group?**
+
+Do not start from assumptions such as:
+
+- High KV usage always reduces throughput.
+- Expert imbalance always creates a bottleneck.
+- A longer queue necessarily means additional decode capacity will improve SLO goodput.
+- Adding D2 always improves performance proportionally.
+- BLIS must outperform simpler scaling signals.
+
+These are hypotheses or conditional relationships, not universal facts.
+
+We need to identify the conditions under which they become true, the mechanism responsible, and the observations that can distinguish them from alternative explanations.
+
+## 3. First distinguish the different kinds of rank and parallelism
+
+This is a critical requirement.
+
+Investigate the precise relationship between:
+
+- DP ranks and their request scheduling responsibilities.
+- Expert-parallel ranks and expert placement.
+- Expert routing and token distribution.
+- Expert dispatch/combine operations.
+- Collective synchronization and cross-rank waiting.
+- Per-rank KV-cache ownership and allocation.
+- The boundaries of an independently scalable decode group.
+
+Use the actual pinned vLLM/DeepEP implementation wherever possible.
+
+Do not assume that every DP rank corresponds to a completely independent expert-compute worker.
+
+Do not assume that DP rank imbalance and expert load imbalance are equivalent.
+
+Do not transfer assumptions from conventional dense-model serving to MoE execution without checking whether they remain valid.
+
+For each claim, identify the implementation mechanism and its evidence.
+
+## 4. Build a causal bottleneck model, not a metric catalog
+
+Investigate the main potential capacity-limiting mechanisms, including but not limited to:
+
+A. Request admission, scheduling, queueing, batching and token-service capacity.
+
+B. KV-cache allocation, occupancy, fragmentation or allocation pressure, preemption and memory-related stalls.
+
+C. MoE expert routing distribution, expert hot spots and imbalance across the physical execution ranks.
+
+D. Expert dispatch/combine communication, collective synchronization, stragglers and rank waiting.
+
+E. Decode iteration efficiency, active batch size, GPU execution time, memory bandwidth and compute utilization.
+
+F. P/D transfer overhead, shared transport contention and relevant topology/layout effects.
+
+G. Coupling between these mechanisms, including cases where one apparent bottleneck is actually a downstream symptom of another.
+
+You may identify additional mechanisms or remove irrelevant ones based on the actual implementation.
+
+For every mechanism, derive the following causal chain:
+
+**Workload or system condition → internal physical behavior → observable signals → effect on decode service capability → effect on TTFT/TPOT/SLO-goodput → expected response to D2 admission.**
+
+Explicitly identify:
+
+1. The primary cause.
+2. Intermediate states.
+3. Observable symptoms.
+4. The actual performance-limiting resource or critical path.
+5. What D2 changes directly.
+6. What D2 may change only indirectly.
+7. What D2 cannot fix.
+8. Conditions where the expected effect reverses or disappears.
+9. Competing explanations that could generate the same metric pattern.
+
+Use causal diagrams, equations or conditional relationships when they clarify the mechanism, but do not present speculative mathematical relationships as established laws.
+
+A conceptual model is acceptable; unjustified precision is not.
+
+## 5. Distinguish pressure, bottleneck, capacity and scaling benefit
+
+This distinction should drive the investigation.
+
+For example:
+
+- KV-cache occupancy is a state variable.
+- KV allocation pressure may constrain admission.
+- Waiting requests may be a symptom of insufficient service capacity.
+- Increased decode step time may result from expert execution or communication overhead.
+- SLO violations are outcomes.
+- Marginal benefit from D2 admission is a counterfactual effect.
+
+Explain how these concepts differ and how they can be connected.
+
+Specifically examine why:
+
+**Observing system pressure does not automatically establish that adding another decode group will provide useful capacity.**
+
+Likewise, explain why an observed decrease in pressure after D2 admission does not necessarily prove improved SLO-goodput.
+
+Keep this distinction central throughout the report.
+
+## 6. Identify observables that can distinguish mechanisms
+
+Only after establishing the causal model, identify the observables required to test it.
+
+For every candidate observable, determine:
+
+- What physical quantity or internal state it represents.
+- Whether it directly measures a mechanism or is merely a correlated proxy.
+- Its unit, scope and aggregation level.
+- Whether it exists per request, per DP rank, per expert, per EP group or per deployment.
+- Its expected direction under increasing pressure, including non-monotonic cases.
+- What other mechanisms could produce the same observation.
+- Whether averaging, summing or taking a maximum across ranks destroys important information.
+- Whether the signal is available before D2 admission.
+- Its observation latency and practical collection overhead.
+- Whether it can be obtained from existing vLLM, DeepEP, NIXL, EPP/router, Prometheus or GPU profiling interfaces.
+- Whether additional instrumentation is truly necessary.
+
+Separate three observability classes:
+
+**Class 1 — Online decision signals:** Cheap, available before intervention and suitable for a future scaling decision.
+
+**Class 2 — Calibration observables:** Detailed measurements required to learn or validate physical behavior, even if too expensive for continuous monitoring.
+
+**Class 3 — Outcome and intervention measurements:** Information used to establish whether D2 actually improved serving performance.
+
+Do not confuse metrics observed after intervention with valid pre-intervention predictors.
+
+Do not rely on a future request's true output length or other unavailable oracle information.
+
+Where a metric name, API or exported trace is claimed to exist, verify it against actual source code or current documentation. If not verified, label it as a proposed instrumentation requirement.
+
+## 7. Investigate MoE-specific failure modes and counterexamples
+
+Focus particularly on scenarios where an aggregate work-rate or utilization signal could hide a materially different serving state.
+
+Examples to investigate:
+
+- Same aggregate offered work but different DP-rank request distributions.
+- Similar DP queue sizes but different expert-routing distributions.
+- Hot experts affecting critical-path collective completion.
+- High KV occupancy without active memory-related stalls.
+- Low KV occupancy with poor decode performance.
+- Balanced expert token counts but communication bottlenecks.
+- Rank imbalance without meaningful throughput degradation.
+- Changes in batch size that improve or worsen per-GPU efficiency.
+- Shared P/D networking or GPU placement causing D2 to introduce contention.
+- D2 receiving additional traffic without improving the limiting resource.
+
+For each scenario, state whether it is:
+
+- Mechanistically expected under the selected architecture.
+- Supported by existing empirical evidence.
+- Plausible but unverified.
+- Incompatible with the actual implementation.
+
+We are not looking for confirmation bias. Counterexamples and simpler explanations are particularly valuable.
+
+## 8. Connect the causal model to BLIS
+
+Inspect our actual local BLIS implementation, not an idealized simulator.
+
+Relevant local workspaces include:
+
+- `/Users/ayberk/dev/blis-vllm`
+- `/Users/ayberk/dev/llm-d`
+- `/Users/ayberk/dev/llm-d-router`
+- `/Users/ayberk/dev/vllm`
+- `/Users/ayberk/dev/llm-d-benchmark`
+
+Canonical research records:
+
+`/Users/ayberk/dev/llm-d/docs/research/wide-ep-blis/`
+
+For each physically relevant mechanism, determine whether BLIS:
+
+1. Models it explicitly.
+2. Approximates it through a parameter or simplified rule.
+3. Can reproduce its effects only when supplied with oracle inputs.
+4. Does not represent it.
+5. Could represent it, but currently lacks calibration evidence.
+
+Pay special attention to expert imbalance, scheduling, per-rank behavior, batch efficiency, KV constraints, communication and P/D coupling.
+
+Distinguish:
+
+**Mechanistic correctness:** Does BLIS represent the physical dependency?
+
+**Calibration correctness:** Can its parameters be estimated using real GPU observations?
+
+**Predictive correctness:** Does it generalize to independent workloads?
+
+**Decision usefulness:** Does it improve prediction of the marginal benefit of D2 over simpler approaches?
+
+These are four separate claims.
+
+Do not propose implementing missing BLIS features yet. First establish whether the missing mechanism is essential to the research question.
+
+## 9. Revisit the scientific hypothesis and its alternatives
+
+Our eventual prediction target is:
+
+ΔG = G(E1) − G(E0)
+
+where E0 and E1 differ in D2 eligibility while D2 remains resident in both.
+
+Investigate what must be understood about the D1-only system to predict ΔG.
+
+In particular:
+
+- Which D1 observations reveal a bottleneck that D2 can relieve?
+- Which observations reveal a bottleneck that D2 cannot relieve?
+- What additional knowledge about D2 capacity, placement or workload is needed?
+- Can marginal benefit be inferred from pre-intervention state and calibrated physical parameters alone?
+- Where is prediction fundamentally ambiguous without additional assumptions?
+- Which simple rate-based, service-rate or rank-aware models may be sufficient without BLIS?
+
+Use Lionel's work-rate-based KEDA PR as a strong baseline, not a straw man:
+
+https://github.com/llm-d/llm-d-autoscaling/pull/1610
+
+And use #1525 as the project scope:
+
+https://github.com/llm-d/llm-d-autoscaling/issues/1525
+
+Incorporate the maintainer feedback on expert/rank imbalance, per-rank aggregation, saturation knee measurements, independent validation, fresh standups and staircase load.
+
+However, do not turn this stage into a benchmark protocol. We first need the physical problem definition.
+
+## 10. Formulate a research problem that can be falsified
+
+Based on the causal analysis, propose:
+
+- A precise problem statement.
+- The minimal physical assumptions.
+- The most important candidate bottleneck mechanisms.
+- What would constitute evidence for each mechanism.
+- What observations would disprove the proposed causal explanation.
+- Under what conditions D2 admission should improve performance.
+- Under what conditions it should not.
+- What part of the problem requires MoE-specific reasoning.
+- What a simpler rate-based approach already explains.
+- Where, if anywhere, a BLIS-like model could add information.
+
+Make explicit which conclusions are already established and which remain hypotheses.
+
+Do not invent a scientific novelty claim merely because we use BLIS or MoE terminology.
+
+If the investigation concludes that the original idea is unnecessary or incorrectly formulated, say so clearly.
+
+## 11. Required deliverable — Turkish
+
+Produce a research-oriented analysis structured as follows:
+
+### A. Refined problem statement
+One clear central problem, its scope and exclusions.
+
+### B. Architecture and execution semantics
+An implementation-grounded explanation of DP/EP ranks, KV ownership, expert routing and synchronization.
+
+### C. Causal bottleneck map
+For each mechanism, a clear cause → internal effect → observable → SLO consequence → D2 response chain.
+
+### D. Observable and instrumentation assessment
+A prioritized mapping from physical mechanisms to observable metrics, distinguishing online signals, calibration data and outcome measurements.
+
+### E. BLIS mechanism gap analysis
+Which mechanisms are already represented, approximated, missing or dependent on unobservable/oracle information.
+
+### F. Counterexamples and failure conditions
+Cases where pressure metrics are misleading, imbalance has no meaningful cost or D2 does not improve goodput.
+
+### G. Proposed scientific problem definition
+A concise, falsifiable formulation of what we should investigate, without prematurely choosing a complex predictive model.
+
+### H. Unresolved conceptual decisions
+The smallest set of questions we should discuss together before writing a GPU experiment contract.
+
+For important technical claims, include exact source paths, source revisions, relevant functions or metric names and supporting documentation. Separate directly verified implementation facts from inferences and hypotheses.
+
+## 12. Interaction and scope constraints
+
+This is explicitly an iterative research discussion.
+
+Do not try to manufacture complete certainty in one pass.
+
+If evidence is missing, identify the missing evidence and explain why it matters.
+
+If multiple causal explanations remain possible, preserve them as competing hypotheses.
+
+Prioritize the few mechanisms that are most likely to determine D2's marginal benefit rather than generating an encyclopedic metric inventory.
+
+Challenge our assumptions, including mine.
+
+**Do not:**
+
+- Write experiment code.
+- Create or modify benchmark configurations.
+- Launch GPU tests.
+- Modify canonical documents.
+- Open GitHub issues or PRs.
+- Propose arbitrary scaling thresholds.
+- Assert that BLIS is required before demonstrating its added value.
+
+**The goal of this round is not to decide how to run the experiment. It is to understand exactly what problem the experiment must resolve.**
+
+Once the problem definition and cause-effect model are sufficiently clear, we will separately design the measurements, calibration procedure, validation tests and GPU execution contract.
+
+Conclude with the most important unresolved questions for our next back-and-forth discussion, not with an automatic implementation plan.

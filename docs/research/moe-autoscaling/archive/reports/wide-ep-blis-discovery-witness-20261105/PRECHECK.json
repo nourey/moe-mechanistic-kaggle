@@ -1,0 +1,13 @@
+{
+  "head": "3ee50d490cd99a5c7c1046b2171f4602e4c133b2",
+  "branch": "codex/wide-ep-d2-eligibility",
+  "status": "",
+  "sha256": {
+    "pkg/epp/framework/interface/datalayer/endpoint_metadata.go": "b94bec4f058f58beac54cf7fff9ad029667679897c87fc01595d2fd758483acd",
+    "pkg/epp/framework/interface/datalayer/endpoint_metadata_test.go": "d43588d4a8b0f2f91c04cb930d30ed2d3fdf85800f9dc284f373ea3a9765e9a1",
+    "pkg/epp/datastore/datastore.go": "a956f759f6e0cccddf8d23dee0190292211d342484804a0f88a0d9d625d5d834",
+    "pkg/epp/datastore/datastore_test.go": "be3fba1bb8ed5da97824415aed9420145f4e08230313a03b41be32037ce6c8a9",
+    "go.mod": "4db09005bdfef1952d67944871dd16d029f2a2e13c01f02b7c7024fd7a934be7",
+    "go.sum": "d002d17264785ce6951b19ae9b20d0ea61565d88faaff961a504ba976d335d6a"
+  }
+}

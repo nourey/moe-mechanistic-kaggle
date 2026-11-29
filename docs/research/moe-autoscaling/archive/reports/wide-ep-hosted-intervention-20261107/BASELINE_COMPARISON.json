@@ -1,0 +1,855 @@
+{
+  "prior": "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/wide-ep-deterministic-picker-20261107",
+  "legacy_receipts": {
+    "hosted_gateway_e0_decision": {
+      "baseline_count": 48,
+      "current_count": 48,
+      "ordered_records_match": true
+    },
+    "hosted_rank_decision": {
+      "baseline_count": 48,
+      "current_count": 48,
+      "ordered_records_match": true
+    },
+    "real_rank_selection": {
+      "baseline_count": 24,
+      "current_count": 24,
+      "ordered_records_match": true
+    }
+  },
+  "host_inflight_warning_lines": {
+    "wide-ep-deterministic-picker-20261107": {
+      "regression-normal": {
+        "count": 15,
+        "entries": [
+          {
+            "line": 1509,
+            "last_test_start": "TestPDInFlightAccounting_BoundedFrontendPipeline",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1519,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1522,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 9, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1526,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1548,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1554,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1559,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1576,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1588,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1591,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1594,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1599,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1602,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1612,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1616,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:52+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          }
+        ]
+      },
+      "regression-race": {
+        "count": 15,
+        "entries": [
+          {
+            "line": 1509,
+            "last_test_start": "TestPDInFlightAccounting_BoundedFrontendPipeline",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1523,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1533,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1542,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1551,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1560,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 4, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1569,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1573,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1578,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1582,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1591,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1596,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 3, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1602,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1605,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1608,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:47:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          }
+        ]
+      },
+      "broad-core": {
+        "count": 47,
+        "entries": [
+          {
+            "line": 1411,
+            "last_test_start": "TestArrivalHook_BeyondHorizonFollowUpsExcluded",
+            "message": "time=\"2026-11-07T08:45:43+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1613,
+            "last_test_start": "TestClusterSimulator_HorizonEnforcement",
+            "message": "time=\"2026-11-07T08:45:44+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_1] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 2346,
+            "last_test_start": "TestMeasuredAccountingClosesOverClusterRuns",
+            "message": "time=\"2026-11-07T08:45:46+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_1] = 4, expected 3 (StillQueued=0 + StillRunning=3) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 2552,
+            "last_test_start": "TestMeasuredAccountingClosesOverDisaggregatedRuns",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_1] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 2622,
+            "last_test_start": "TestMeasuredAccountingClosesOverDisaggregatedRuns",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_1] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3041,
+            "last_test_start": "TestPDInFlightAccounting_BoundedFrontendPipeline",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3060,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3066,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3070,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 3, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3074,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3078,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3081,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3086,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3094,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3097,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3105,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 5, expected 4 (StillQueued=4 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3112,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3134,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3139,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3144,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3150,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3154,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3159,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T08:45:47+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3219,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3221,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3223,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3225,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3227,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3233,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3236,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3241,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 3, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3243,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 3, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3246,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3250,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3252,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3257,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3259,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3263,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3268,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 1 (StillQueued=1 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3270,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 3, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3275,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3293,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3297,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3304,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 6, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3306,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3309,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T08:45:48+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3653,
+            "last_test_start": "TestClusterSimulator_ProgressHook_FinalSnapshotOnHorizon",
+            "message": "time=\"2026-11-07T08:45:50+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          }
+        ]
+      }
+    },
+    "wide-ep-hosted-intervention-20261107": {
+      "regression-normal": {
+        "count": 20,
+        "entries": [
+          {
+            "line": 1573,
+            "last_test_start": "TestPDInFlightAccounting_BoundedFrontendPipeline",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1591,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1595,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1598,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1601,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1616,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1622,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1632,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 3, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1642,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1646,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1649,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1654,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1658,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1665,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1670,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1673,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1676,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1681,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1688,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1696,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:23+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 3, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          }
+        ]
+      },
+      "regression-race": {
+        "count": 22,
+        "entries": [
+          {
+            "line": 1573,
+            "last_test_start": "TestPDInFlightAccounting_BoundedFrontendPipeline",
+            "message": "time=\"2026-11-07T10:23:29+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1583,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:29+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1588,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:29+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1593,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:29+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1597,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:29+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1601,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:29+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1610,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1616,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1627,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1631,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1635,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1643,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1653,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1659,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1664,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1670,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1673,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1676,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1679,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1683,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1690,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1697,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:23:30+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          }
+        ]
+      },
+      "broad-core": {
+        "count": 40,
+        "entries": [
+          {
+            "line": 1420,
+            "last_test_start": "TestArrivalHook_BeyondHorizonFollowUpsExcluded",
+            "message": "time=\"2026-11-07T10:22:12+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 1622,
+            "last_test_start": "TestClusterSimulator_HorizonEnforcement",
+            "message": "time=\"2026-11-07T10:22:13+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_1] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3062,
+            "last_test_start": "TestPDInFlightAccounting_BoundedFrontendPipeline",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3073,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3077,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3083,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3089,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3092,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3095,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3105,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3109,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3119,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3127,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3130,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3145,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3154,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3160,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3163,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3166,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3170,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3177,
+            "last_test_start": "TestPDInFlightAccounting_GeneratedCutVersusFull",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3240,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3242,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3248,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3253,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3257,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3262,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3265,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3267,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3277,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3280,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3286,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3288,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3294,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3297,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3299,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 2, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3311,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3314,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3319,
+            "last_test_start": "TestPrefillKVHold_NeverLeaksAndNeverExceedsCapacity",
+            "message": "time=\"2026-11-07T10:22:16+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 3, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          },
+          {
+            "line": 3704,
+            "last_test_start": "TestClusterSimulator_ProgressHook_FinalSnapshotOnHorizon",
+            "message": "time=\"2026-11-07T10:22:18+03:00\" level=warning msg=\"post-simulation: inFlightRequests[instance_0] = 1, expected 0 (StillQueued=0 + StillRunning=0) \u2014 may indicate bookkeeping bug or requests in event pipeline at horizon\""
+          }
+        ]
+      },
+      "first-focused": {
+        "count": 0,
+        "entries": []
+      }
+    }
+  }
+}

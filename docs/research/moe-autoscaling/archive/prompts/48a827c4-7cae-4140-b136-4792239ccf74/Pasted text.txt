@@ -1,0 +1,420 @@
+# llm-d #1525 — Research Round 2: Causal Bottleneck Identification and Scenario Structure in Wide-EP MoE Serving
+
+We are continuing our conceptual investigation of Wide-EP MoE decode serving behavior.
+
+**This is the second round of our research discussion, not an implementation task.**
+
+Our previous investigation identified several potential capacity-limiting mechanisms:
+
+1. Rank-local admission, scheduling and service constraints.
+2. KV allocation pressure, reservation and preemption.
+3. Context length, batching and decode execution efficiency.
+4. Expert-routing imbalance and expert execution critical paths.
+5. DeepEP dispatch/combine, synchronization, padding and cross-rank waiting.
+6. P/D transfer, remote KV landing and shared-resource contention.
+
+We also established that DP ranks are not independent serving machines: request scheduling and KV ownership may be rank-local, while expert execution and collective synchronization couple the ranks within an EP group.
+
+These findings are a starting point, not a completed problem definition.
+
+## 1. Our immediate objective
+
+**Determine how to distinguish the actual causes of Wide-EP MoE serving bottlenecks from their symptoms, downstream effects and competing explanations.**
+
+We need a sufficiently reliable causal understanding before defining GPU experiments, selecting metrics for BLIS calibration or designing scaling signals.
+
+The central concern is that incorrect causal attribution leads to an incorrect problem definition, and therefore potentially an incorrect solution.
+
+For example:
+
+- High KV usage may cause scheduling pressure.
+- Alternatively, slow expert execution may keep requests alive longer, producing high KV usage as a downstream symptom.
+- Alternatively, both effects may reinforce each other.
+- Similar queue and KV observations may therefore correspond to different physical bottlenecks.
+
+We must not conclude that KV is the bottleneck simply because KV usage correlates with poor SLO behavior.
+
+The same reasoning applies to expert imbalance, collective waiting, batch size, scheduler queues and GPU utilization.
+
+**Our goal is not merely to identify correlations. It is to understand the mechanisms and determine which causal explanations the available evidence can or cannot support.**
+
+## 2. Start from the actual architecture
+
+Revisit the pinned vLLM, DeepEP, router and BLIS implementations in our existing local repositories.
+
+Use the previous research report as context, but independently challenge its conclusions where necessary.
+
+Relevant workspaces:
+
+- `/Users/ayberk/dev/vllm`
+- `/Users/ayberk/dev/blis-vllm`
+- `/Users/ayberk/dev/inference-sim`
+- `/Users/ayberk/dev/llm-d`
+- `/Users/ayberk/dev/llm-d-router`
+- `/Users/ayberk/dev/llm-d-benchmark`
+
+Canonical research documents:
+
+`/Users/ayberk/dev/llm-d/docs/research/wide-ep-blis/`
+
+Keep the intended Qwen3-30B-A3B DP2/EP2 P+D1+D2 architecture in mind.
+
+Distinguish implementation-confirmed behavior from expectations based on general MoE literature.
+
+Do not assume that mechanisms are independent, that effects are linear or that every observed pressure variable has a single cause.
+
+## 3. Build a causal discrimination framework
+
+For every important candidate bottleneck, investigate:
+
+**A. Origin**
+
+What workload or system condition initiates the mechanism?
+
+**B. Physical mechanism**
+
+Which scheduler decision, memory constraint, GPU operation, expert execution dependency, collective or transfer operation actually limits progress?
+
+**C. Propagation**
+
+How does that limitation affect other system components?
+
+For example, can slow expert execution increase KV residency, which then increases allocation pressure and waiting?
+
+**D. Observable consequences**
+
+Which quantities change, at what scope and in what temporal order?
+
+**E. Competing explanations**
+
+Which other mechanisms could produce the same observations?
+
+**F. Discriminating evidence**
+
+What additional observation or controlled comparison would allow us to distinguish the explanations?
+
+**G. Falsification**
+
+What result would contradict our proposed explanation?
+
+**H. Identifiability limit**
+
+Can the cause actually be identified from the available observations, or do multiple explanations remain observationally equivalent?
+
+If the cause cannot be distinguished without additional evidence, say so explicitly.
+
+Do not invent certainty.
+
+## 4. Analyze interactions rather than isolated metrics
+
+We are particularly interested in the interactions among:
+
+- Rank-local scheduler activity and EP-group execution.
+- KV residency and decode iteration time.
+- Batch composition and expert-routing distribution.
+- Expert token imbalance and actual execution-time imbalance.
+- Expert execution time and collective synchronization.
+- Active batch size and GPU efficiency.
+- P/D transfer completion and destination KV reservations.
+- Rank imbalance, padding and dummy execution.
+- Shared GPU/network resources and effective decode capacity.
+
+For each significant interaction, determine whether the relationship is:
+
+1. A directly established implementation dependency.
+2. An empirically supported performance relationship.
+3. A physically plausible but unverified hypothesis.
+4. A consequence that holds only under particular conditions.
+
+Do not treat these levels of evidence as equivalent.
+
+Consider feedback loops where an initial bottleneck generates secondary symptoms, which subsequently become additional bottlenecks.
+
+Where possible, distinguish the initiating cause from a later reinforcing constraint.
+
+Avoid claiming that a single variable is always the root cause.
+
+## 5. Investigate minimal diagnostic combinations
+
+Rather than creating a long list of metrics, identify the **smallest combinations of observations that can distinguish important competing explanations**.
+
+For example, consider the case:
+
+- Queue length increases.
+- KV usage increases.
+- Decode throughput falls.
+- TPOT deteriorates.
+
+Possible explanations include:
+
+- KV allocation constraints.
+- Scheduler token-budget limits.
+- Increased attention/context cost.
+- Expert execution delays.
+- Collective synchronization overhead.
+- Remote KV transfer delays.
+
+For each explanation, determine:
+
+- Which additional observations are essential.
+- Which observations support it but do not establish causality.
+- Which observations would weaken or exclude it.
+- Which temporal relationships matter.
+- Whether a controlled variation or intervention is required.
+- Whether the proposed measurement is feasible in our implementation.
+
+Do not assume that one metric identifies one bottleneck.
+
+A diagnostic combination should be justified by its ability to distinguish mechanisms, not merely by its correlation with performance.
+
+If certain mechanisms cannot be separated using existing metrics, identify the observability gap and the physical reason for it.
+
+At this stage, do not implement instrumentation or specify a complete GPU benchmark.
+
+## 6. Consider scenario-based reasoning as an optional organizing perspective
+
+We suspect that Wide-EP MoE systems may exhibit distinct recurring operating conditions arising from interactions among multiple mechanisms.
+
+For example, multiple individual metric anomalies might be manifestations of one underlying bottleneck regime.
+
+This may eventually allow us to group observations into meaningful scenario classes and reason about a smaller number of general problems rather than treating every metric separately.
+
+However:
+
+**Do not assume that scenario classification is necessary, useful or even possible.**
+
+Investigate whether the causal analysis naturally reveals repeatable patterns such as:
+
+- Rank-local resource-constrained operation.
+- EP-group critical-path-constrained operation.
+- Communication/synchronization-constrained operation.
+- Batch-efficiency-limited operation.
+- Mixed or transitioning bottleneck conditions.
+- Apparently saturated but not actually capacity-limited operation.
+
+These are only illustrative possibilities, not predefined categories.
+
+You may reject, merge, split or replace them.
+
+Assess whether a scenario-oriented representation provides actual explanatory value.
+
+In particular:
+
+1. Can several different metric patterns be explained by one common mechanism?
+2. Can the same metric pattern arise from different mechanisms?
+3. Do scenario boundaries depend on workload, model or layout?
+4. Can different bottlenecks coexist or become dominant at different times?
+5. Would scenario classification make the problem definition simpler or introduce artificial categories?
+6. Are there recognizable transition patterns between operating regimes?
+7. Could a scenario-based representation explain differences in the response to D2 admission?
+
+If grouping does not provide a defensible simplification, explicitly recommend not using it.
+
+Do not create arbitrary thresholds or a forced taxonomy.
+
+## 7. Analyze what D2 actually changes
+
+The intended intervention is the admission of new decode requests to an additional, already resident EP2 group.
+
+D2 does not automatically:
+
+- Move existing D1 requests.
+- Transfer existing D1 KV state.
+- Redistribute D1's existing expert shards.
+- Eliminate expert-routing skew.
+- Remove shared network or prefill bottlenecks.
+
+We want to understand the causal consequences of making D2 eligible for new requests.
+
+For each significant bottleneck mechanism or scenario, analyze:
+
+**Before intervention:**
+What constrains the effective serving capacity of D1?
+
+**Direct change:**
+Which workload distribution, admission or resource-availability variable changes immediately when D2 becomes eligible?
+
+**Indirect changes:**
+How might queues, KV residency, batch shapes, expert workloads and collective costs evolve?
+
+**Expected relief:**
+Under what physical conditions should the bottleneck become less severe?
+
+**Failure of relief:**
+Under what conditions would the bottleneck persist, move elsewhere or worsen?
+
+**Observed outcome:**
+What evidence would establish that the mechanism was actually relieved?
+
+**SLO consequence:**
+Why should this relief improve SLO-compliant goodput, and when might it fail to do so?
+
+Separate:
+
+- Reduced pressure.
+- Improved service capability.
+- Improved latency.
+- Increased SLO-compliant goodput.
+
+These are related but non-equivalent outcomes.
+
+Where mechanisms are coupled, evaluate whether D2 is relieving the initiating constraint or only changing its symptoms.
+
+## 8. Preserve uncertainty and counterexamples
+
+We want the strongest possible criticism of our own explanations.
+
+For every proposed causal relationship, investigate counterexamples.
+
+Examples:
+
+- Expert imbalance exists but does not affect the critical path.
+- KV usage is high but allocation never blocks progress.
+- Queue length is low but collective execution is slow.
+- Two workloads have identical offered work and similar queues but different expert execution costs.
+- D2 lowers average queue length but does not increase goodput.
+- D2 improves latency but reduces batching efficiency.
+- D2 increases shared resource contention.
+- The apparent rank imbalance is caused by routing/binding policy rather than insufficient physical capacity.
+
+Some cases may not be possible under the exact pinned implementation. Identify those explicitly.
+
+Do not merely list hypothetical counterexamples; explain the underlying physical reasoning and how one could distinguish them.
+
+## 9. Relationship to BLIS
+
+Do not begin fitting or modifying BLIS.
+
+Instead, use the causal analysis to assess:
+
+- Which mechanisms BLIS can currently represent.
+- Which causal dependencies are only approximated.
+- Which dependencies may be missing.
+- Which input assumptions could make a correct historical explanation look like an accurate prospective prediction.
+- Which missing mechanisms would materially change the response to D2 admission.
+- Which mechanisms might be adequately represented by a simpler model.
+
+The goal is to determine which physical relationships are essential for our research question.
+
+BLIS is a candidate tool, not the problem itself.
+
+If the causal structure can be adequately explained without a detailed simulator, say so.
+
+## 10. Do not optimize prematurely for online prediction
+
+This is an important change of emphasis from our earlier discussion.
+
+Our current research phase is concerned with **understanding how the system works**.
+
+Questions such as:
+
+- What observation window should an online scaling decision use?
+- What can be predicted from only the last few seconds?
+- Which signal can be cheaply computed every few seconds?
+- Which model should ultimately drive KEDA?
+
+may become important later.
+
+But they are not the primary criteria for evaluating the causal model now.
+
+Do not reject an important physical observation merely because it is too expensive or too detailed for online autoscaling.
+
+Use profiling and detailed instrumentation conceptually where they are needed to understand the physical mechanism.
+
+Also avoid prematurely restricting the investigation to what can be known before a scaling decision.
+
+For now, distinguish explanatory measurements from potential decision inputs without making that distinction the main research objective.
+
+**First establish the physical explanation. Then we can decide which parts can support prediction and control.**
+
+## 11. Expected deliverable — Turkish
+
+Produce an analytical report with the following sections.
+
+### A. What exactly is the physical problem?
+
+Refine our problem definition in terms of effective Wide-EP decode capacity and interacting constraints.
+
+### B. Causal dependency map
+
+Describe the important cause-and-effect relationships among scheduler, KV, batch, expert computation, communication, synchronization and transfer.
+
+Use diagrams or structured chains where helpful.
+
+### C. Bottleneck discrimination matrix
+
+For each plausible bottleneck, provide:
+
+- Root or initiating mechanism.
+- Expected observable consequences.
+- Confounding or competing explanations.
+- Minimum discriminating observations.
+- Supporting evidence.
+- Falsifying observations.
+- Remaining identifiability limits.
+
+### D. Coupled bottlenecks and transitions
+
+Explain how multiple constraints interact, reinforce each other or shift in dominance over time.
+
+### E. Scenario perspective — only if justified
+
+Evaluate whether meaningful scenario families emerge naturally from the causal analysis.
+
+Explain their diagnostic value and limitations.
+
+Do not force a classification.
+
+### F. D2 intervention reasoning
+
+For each important mechanism or defensible scenario family, explain what admitting another resident EP2 decode group would directly and indirectly change.
+
+Distinguish expected, ambiguous and potentially negative outcomes.
+
+### G. BLIS implications
+
+Identify which causal dependencies are most important for BLIS to represent accurately and where simple models may suffice.
+
+Do not propose implementation changes yet.
+
+### H. Refined scientific problem definition
+
+Present a concise, defensible formulation of the problem we should eventually test on GPUs.
+
+Clearly state what is established, what is hypothesized and what remains unknowable without further measurement.
+
+### I. Next discussion questions
+
+Identify at most five unresolved conceptual questions that would materially change our problem definition.
+
+Prioritize questions about causal mechanisms and their distinguishability.
+
+Do not focus the conclusion on scaling thresholds, observation windows or implementation tasks.
+
+## 12. Research standards and constraints
+
+Use exact source references for implementation-specific claims.
+
+Distinguish:
+
+- Source-verified implementation behavior.
+- Established empirical evidence.
+- Physical inference.
+- Hypothesis.
+- Unknown or unidentifiable relationships.
+
+Critically review the previous report rather than merely repeating it.
+
+Avoid excessively broad metric catalogs, speculative equations or unsupported claims of causation.
+
+Do not write code, modify files, create benchmarks, run experiments, open GitHub issues/PRs or change canonical records.
+
+**Do not force a final answer if the causal structure remains unresolved.**
+
+An excellent result may be identifying two competing mechanisms that current observations cannot distinguish, explaining precisely why and determining what evidence would resolve that ambiguity.
+
+We are prepared for multiple rounds of discussion.
+
+The purpose of this round is to arrive at a clearer physical problem definition and a defensible causal explanation of Wide-EP MoE serving behavior.
+
+Only after we are satisfied with that explanation will we define concrete GPU measurements, experimental controls, BLIS calibration procedures and validation contracts.

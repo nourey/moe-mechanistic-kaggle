@@ -1,0 +1,147 @@
+{
+  "template_schema_version": 2,
+  "protocol_id": "wide-ep-fd001-prereg-v0.2.0",
+  "status": "TEMPLATE_NOT_FROZEN",
+  "no_execution_or_approval_implied": true,
+  "run_id": null,
+  "pair_id": null,
+  "hardware_time_block_id": null,
+  "partition_id": null,
+  "family_id": null,
+  "cell_id": null,
+  "replicate_index": null,
+  "arm": "C_OR_T_OR_SINGLE",
+  "pair_order": null,
+  "pins": {
+    "g0_input_manifest_sha256": null,
+    "reviewed_derived_sources_and_images": null,
+    "model_tokenizer_template_digest": null,
+    "hardware_devices_and_placement": null,
+    "server_router_sidecar_effective_config_hashes": null,
+    "client_collector_schema_hashes": null,
+    "qualified_M1_007_manifest_sha256": null
+  },
+  "exogenous_inputs": {
+    "arrival_file_sha256": null,
+    "request_content_and_length_recipe_sha256": null,
+    "fixed_N": null,
+    "lambda_req_per_second": null,
+    "all_component_seeds": null,
+    "reset_cache_and_warmup_recipe_hash": null
+  },
+  "time": {
+    "reference_clock_domain": null,
+    "timestamp_error_bounds": null,
+    "tau_intent_seconds": 0,
+    "prehistory_seconds": null,
+    "cohort_seconds": null,
+    "run_cutoff_seconds": null,
+    "analysis_bins_seconds": null,
+    "request_SLO_deadline_contract_hash": null,
+    "administrative_followup_seconds": null,
+    "terminal_and_observation_graces_seconds": null,
+    "planned_followup_sufficiency_check": null,
+    "actual_ascertainment_completeness": null
+  },
+  "activation": {
+    "authority_incarnation": null,
+    "command_id": null,
+    "requested_epoch": null,
+    "requested_member_digest": null,
+    "committed_epoch": null,
+    "commit_and_ack_times": null,
+    "candidate_visibility_time": null,
+    "first_eligible_binding_by_D2_rank": null,
+    "first_dispatch_and_completion_by_D2_rank": null,
+    "old_binding_preservation_evidence": null
+  },
+  "pair_checks": {
+    "same_immutable_resources_and_resident_D2": null,
+    "same_exogenous_files_and_preparation": null,
+    "no_sender_response_pacing_or_offer_replacement": null,
+    "no_picker_reset_on_commit": null,
+    "qualification_current": null
+  },
+  "data_artifacts": {
+    "client_offer_deadline_and_later_outcome_ledger_uri_hash": null,
+    "rank_scheduler_KV_transfer_and_routes_uri_hash": null,
+    "raw_and_published_observation_times_uri_hash": null,
+    "exposure_and_accounting_report_uri_hash": null
+  },
+  "request_ledger_required_fields": [
+    "pair_request_key",
+    "request_index",
+    "parent_id",
+    "stage_ids",
+    "attempt_ids",
+    "transfer_ids",
+    "scheduled_offer",
+    "actual_send",
+    "first_visible_output",
+    "last_visible_output",
+    "token_count",
+    "deadline",
+    "deadline_outcome",
+    "joint_SLO_definite_possible_flags",
+    "later_terminal_time_and_outcome",
+    "group_rank_endpoint_epoch",
+    "HTTP_and_SSE_errors",
+    "cancel_initiator",
+    "unsent_reason",
+    "sender_enqueue_first_write_write_complete",
+    "server_acceptance_if_observed",
+    "delivery_state_and_reason",
+    "logical_first_last_token_and_terminal_deadlines",
+    "submission_terminal_observability_separate_states",
+    "ascertainment_state_known_or_censored",
+    "A_lower_A_upper",
+    "cleanup_vs_spontaneous_cancel",
+    "transport_vs_sender_vs_serving_cause"
+  ],
+  "conformance": {
+    "status": "NOT_EVALUATED",
+    "objective_protocol_deviations": [],
+    "request_failure_counts": null,
+    "accounting_complete": null,
+    "all_raw_outcomes_retained": true,
+    "permitted_analysis_disposition": null,
+    "separate_stack_measurement_activation_verdicts": null,
+    "activation_failure_is_not_discardable_exogenous_fault": true
+  },
+  "prediction_freeze_id": null,
+  "access_state": "OUTCOMES_NOT_COLLECTED",
+  "cell_kind": "INFERENCE_PERFORMANCE_OR_CONTROL_PLANE_ZERO_INFERENCE_OR_FUNCTIONAL",
+  "estimands_applicable": [],
+  "C_CTRL_guard": {
+    "offered_inference_count_must_equal": 0,
+    "allowed_fit_targets": [
+      "idle_commit_ack_component"
+    ],
+    "forbidden_targets": [
+      "inference_capacity",
+      "loaded_adoption_delay",
+      "first_arrival_wait"
+    ]
+  },
+  "supersedes_unaccepted_template_version": 1,
+  "delivery_validity": {
+    "status": "NOT_EVALUATED",
+    "submission_boundary_and_delivery_cutoff": null,
+    "missing_duplicate_early_late_counts": null,
+    "delay_distribution_and_maximum": null,
+    "cumulative_and_bin_count_deviations": null,
+    "prehistory_and_main_verdicts": null,
+    "client_queue_backpressure_and_resource_checks": null,
+    "transport_cause_and_ambiguity": null,
+    "paired_delivery_symmetry_check": null,
+    "invalid_pair_or_replacement_disposition": null
+  },
+  "resource_accounting": {
+    "allocation_interval_ledger_uri_hash": null,
+    "unique_GPU_hours": null,
+    "six_GPU_wall_hours": null,
+    "startup_reset_warmup_idle_failed_attempt_costs": null,
+    "remaining_phase_and_total_ceiling": null,
+    "full_followup_reserved_before_start": null
+  }
+}

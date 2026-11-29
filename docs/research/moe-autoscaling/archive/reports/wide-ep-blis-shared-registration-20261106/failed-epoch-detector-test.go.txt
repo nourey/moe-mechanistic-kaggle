@@ -1,0 +1,439 @@
+// Copyright 2026 The llm-d Authors.
+// Licensed under the Apache License, Version 2.0.
+
+package runner
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"reflect"
+	"strings"
+	"sync"
+	"testing"
+	"time"
+
+	"github.com/stretchr/testify/require"
+	corev1 "k8s.io/api/core/v1"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/labels"
+	"k8s.io/apimachinery/pkg/types"
+
+	configapi "github.com/llm-d/llm-d-router/apix/config/v1"
+	"github.com/llm-d/llm-d-router/pkg/epp/datalayer"
+	"github.com/llm-d/llm-d-router/pkg/epp/datastore"
+	fwkdl "github.com/llm-d/llm-d-router/pkg/epp/framework/interface/datalayer"
+	fwkfc "github.com/llm-d/llm-d-router/pkg/epp/framework/interface/flowcontrol"
+	"github.com/llm-d/llm-d-router/pkg/epp/framework/interface/plugin"
+	fwkrh "github.com/llm-d/llm-d-router/pkg/epp/framework/interface/requesthandling"
+	fwksched "github.com/llm-d/llm-d-router/pkg/epp/framework/interface/scheduling"
+	"github.com/llm-d/llm-d-router/pkg/epp/framework/plugins/requestcontrol/screener/groupeligibility"
+	"github.com/llm-d/llm-d-router/pkg/epp/framework/plugins/scheduling/filter/bylabel"
+	"github.com/llm-d/llm-d-router/pkg/epp/framework/plugins/scheduling/picker/random"
+	"github.com/llm-d/llm-d-router/pkg/epp/framework/plugins/scheduling/scorer/queuedepth"
+	"github.com/llm-d/llm-d-router/pkg/epp/handlers"
+	"github.com/llm-d/llm-d-router/pkg/epp/requestcontrol"
+	"github.com/llm-d/llm-d-router/pkg/epp/scheduling"
+	runserver "github.com/llm-d/llm-d-router/pkg/epp/server"
+)
+
+func researchYAML(order string) string {
+	decider := ""
+	if order == "decode-first" {
+		decider = "    deciders:\n      prefill: always\n"
+	}
+	return `apiVersion: llm-d.ai/v1
+kind: EndpointPickerConfig
+plugins:
+- name: eligibility
+  type: group-eligibility
+  parameters:
+    prefillProfile: prefill
+    decodeProfile: decode
+- name: pd
+  type: disagg-profile-handler
+  parameters:
+    stageOrder: ` + order + `
+    profiles:
+      prefill: prefill
+      decode: decode
+` + decider + `- name: always
+  type: always-disagg-pd-decider
+- name: picker
+  type: max-score-picker
+schedulingProfiles:
+- name: prefill
+  plugins:
+  - pluginRef: picker
+- name: decode
+  plugins:
+  - pluginRef: picker
+`
+}
+
+func researchBootstrap(t *testing.T, store datastore.Datastore) *groupeligibility.Bootstrap {
+	t.Helper()
+	for i, name := range []string{"p", "d1", "d2"} {
+		role := bylabel.RoleDecode
+		if name == "p" {
+			role = bylabel.RolePrefill
+		}
+		pod := &corev1.Pod{ObjectMeta: metav1.ObjectMeta{Namespace: "research", Name: name, UID: types.UID("synthetic-" + name),
+			Labels: map[string]string{"model": "qwen-fixture", "research.group": name, bylabel.RoleLabel: role}},
+			Status: corev1.PodStatus{PodIP: fmt.Sprintf("198.51.100.%d", 10+i), Conditions: []corev1.PodCondition{{Type: corev1.PodReady, Status: corev1.ConditionTrue}}}}
+		require.NoError(t, store.PodUpdateOrAddIfNotExist(t.Context(), pod))
+	}
+	cfg := groupeligibility.Config{AuthorityIncarnation: "configured-cpu-authority", ProviderIdentity: "configured-cpu-store",
+		Scope: groupeligibility.CPUMetadata, Provenance: "research_eligibility_test: synthetic Pod UID fixtures; no live readiness",
+		Namespace: "research", Selector: "model=qwen-fixture", GroupLabel: "research.group", TargetPorts: []int{8000, 8001}, TP: 1, PP: 1, DP: 2, EP: 2}
+	for _, meta := range store.DiscoverySnapshot().Endpoints {
+		cfg.Members = append(cfg.Members, groupeligibility.Member{Group: groupeligibility.Group(strings.ToUpper(meta.Labels[cfg.GroupLabel])), Metadata: *meta.Clone()})
+	}
+	return &groupeligibility.Bootstrap{Source: store, Config: cfg, Readiness: func(_ context.Context, s groupeligibility.Snapshot) (groupeligibility.ReadinessEvidence, error) {
+		e := groupeligibility.ReadinessEvidence{AuthorityIncarnation: cfg.AuthorityIncarnation, ProviderIdentity: cfg.ProviderIdentity,
+			Scope: groupeligibility.SyntheticReadinessScope, Provenance: "labelled synthetic CPU readiness only", Generation: s.Generation(), Epoch: s.Epoch(), MembershipDigest: s.EffectiveDigest()}
+		for _, member := range s.Members() {
+			if member.Group == groupeligibility.DecodeTwo {
+				e.Ranks = append(e.Ranks, groupeligibility.RankReadiness{Member: member, Ready: true})
+			}
+		}
+		return e, nil
+	}}
+}
+
+func researchSetup(t *testing.T, text string) (*Runner, *runserver.Options, *configapi.EndpointPickerConfig, datastore.Datastore) {
+	t.Helper()
+	r := NewRunner()
+	opts := runserver.NewOptions()
+	opts.ConfigText, opts.PoolName, opts.AllowExperimentalPlugins, opts.DisableEndpointSubsetFilter = text, "research", true, true
+	raw, err := r.parseConfigurationPhaseOne(t.Context(), opts)
+	require.NoError(t, err)
+	r.setupMetricsCollection(opts)
+	store := datastore.NewDatastore(t.Context(), &datalayer.FakeEndpointFactory{}).
+		WithEndpointPool(&datalayer.EndpointPool{Namespace: "research", Selector: labels.SelectorFromSet(labels.Set{"model": "qwen-fixture"}), TargetPorts: []int{8000, 8001}})
+	r.ResearchBootstrap = researchBootstrap(t, store)
+	return r, opts, raw, store
+}
+
+func researchRun(t *testing.T, d *requestcontrol.Director, id string) *handlers.RequestContext {
+	t.Helper()
+	r := &handlers.RequestContext{Request: &handlers.Request{ID: id, Headers: map[string]string{}, Metadata: map[string]any{}}, TargetModelName: "qwen-fixture"}
+	out, err := d.HandleRequest(t.Context(), r, &fwkrh.InferenceRequestBody{Model: "qwen-fixture"})
+	require.NoError(t, err)
+	return out
+}
+
+func researchReceipt(t *testing.T, b *groupeligibility.Registration, request *fwksched.InferenceRequest, d2 int) {
+	t.Helper()
+	p, err := b.Path().RoleReceipt(request, groupeligibility.Prefill)
+	require.NoError(t, err)
+	d, err := b.Path().RoleReceipt(request, groupeligibility.DecodeOne)
+	require.NoError(t, err)
+	require.Equal(t, p.Request.Snapshot.Generation(), d.Request.Snapshot.Generation())
+	require.Equal(t, p.Request.Snapshot.Epoch(), d.Request.Snapshot.Epoch())
+	require.Len(t, p.Members, 2)
+	counts := map[groupeligibility.Group]int{}
+	for _, m := range d.Members {
+		counts[m.Group]++
+	}
+	require.Equal(t, 2, counts[groupeligibility.DecodeOne])
+	require.Equal(t, d2, counts[groupeligibility.DecodeTwo])
+	data, err := json.Marshal(struct{ P, D groupeligibility.RoleReceipt }{p, d})
+	require.NoError(t, err)
+	t.Logf("configured_binding_receipt=%s", data)
+}
+
+func researchEnable(t *testing.T, b *groupeligibility.Registration) {
+	t.Helper()
+	s, err := b.Authority().Capture()
+	require.NoError(t, err)
+	receipt := b.Authority().Commit(groupeligibility.Command{ID: "treatment", Intent: groupeligibility.EnableD2,
+		ExpectedGeneration: s.Generation(), ExpectedEpoch: s.Epoch(), ExpectedDigest: b.Authority().ExpectedDigest()})
+	require.True(t, receipt.Accepted, receipt.Detail)
+}
+
+func TestResearchConfiguredBothStageOrders(t *testing.T) {
+	for _, order := range []string{"decode-first", "prefill-first"} {
+		t.Run(order, func(t *testing.T) {
+			r, opts, raw, store := researchSetup(t, researchYAML(order))
+			cfg, err := r.parseConfigurationPhaseTwo(t.Context(), raw, store, opts.RefreshMetricsInterval)
+			require.NoError(t, err)
+			binding := r.PluginHandle.(*groupeligibility.Handle).ResearchBinding()
+			require.Same(t, binding, r.PluginHandle.Plugin("eligibility"))
+			require.Same(t, binding.Scheduler(), cfg.SchedulerConfig)
+			require.Same(t, cfg.SchedulerConfig, r.schedulerConfig)
+			// Inspect actual hook identity without adding public accessors to Config.
+			for _, field := range []string{"requestHeaderPlugins", "screeners", "admissionPlugins"} {
+				hooks := reflect.ValueOf(r.requestControlConfig).Elem().FieldByName(field)
+				require.Equal(t, 1, hooks.Len(), field)
+				require.Equal(t, reflect.ValueOf(binding).Pointer(), hooks.Index(0).Elem().Pointer(), field)
+			}
+			loaded := reflect.ValueOf(cfg.SchedulerConfig).Elem().FieldByName("profiles")
+			require.Equal(t, 2, loaded.Len())
+			for name, profile := range binding.Path().Profiles() {
+				require.Equal(t, reflect.ValueOf(profile).Pointer(), loaded.MapIndex(reflect.ValueOf(name)).Elem().Pointer())
+				require.Equal(t, reflect.ValueOf(binding.Path()).Pointer(), reflect.ValueOf(profile).Elem().FieldByName("path").Pointer())
+				_, mutable := profile.(interface{ AddPlugins(...plugin.Plugin) error })
+				require.False(t, mutable)
+			}
+			require.Equal(t, reflect.ValueOf(binding.Authority()).Pointer(), reflect.ValueOf(binding.Path()).Elem().FieldByName("authority").Pointer())
+			director, _, _, err := r.assembleDirector(t.Context(), opts, cfg, store)
+			require.NoError(t, err)
+			before := researchRun(t, director, "before")
+			researchReceipt(t, binding, before.SchedulingRequest, 0)
+			old := before.SchedulingRequest.SchedulingResult
+			researchEnable(t, binding)
+			after := researchRun(t, director, "after")
+			researchReceipt(t, binding, after.SchedulingRequest, 2)
+			require.NoError(t, binding.RequestHeader(t.Context(), before.SchedulingRequest))
+			for name, profile := range binding.Path().Profiles() {
+				result, err := profile.Run(t.Context(), before.SchedulingRequest, nil)
+				require.NoError(t, err)
+				require.Same(t, old.ProfileResults[name], result)
+			}
+			require.Same(t, old, before.SchedulingRequest.SchedulingResult)
+			researchReceipt(t, binding, before.SchedulingRequest, 0)
+		})
+	}
+}
+
+func TestResearchConfiguredCompositionRefusals(t *testing.T) {
+	for _, failure := range []string{"duplicate-authority", "missing-provider", "missing-provenance", "missing-incarnation", "additional-profile", "handler-bypass", "profile-bypass", "after-guard", "prefill-decider", "decode-no-decider", "request-override", "scheduler-override", "other-provider", "extra-hook", "unsafe-scorer", "alternative-picker", "multiple-endpoints"} {
+		t.Run(failure, func(t *testing.T) {
+			text := researchYAML("decode-first")
+			if failure == "prefill-decider" {
+				text = strings.Replace(text, "stageOrder: decode-first", "stageOrder: prefill-first", 1)
+			}
+			r, opts, raw, store := researchSetup(t, text)
+			switch failure {
+			case "duplicate-authority":
+				spec := raw.Plugins[0]
+				spec.Name = "second"
+				raw.Plugins = append(raw.Plugins, spec)
+			case "missing-provider":
+				r.ResearchBootstrap = nil
+			case "missing-provenance":
+				r.ResearchBootstrap.Config.Provenance = ""
+			case "missing-incarnation":
+				r.ResearchBootstrap.Config.AuthorityIncarnation = ""
+			case "additional-profile":
+				raw.SchedulingProfiles = append(raw.SchedulingProfiles, configapi.SchedulingProfile{Name: "bypass", Plugins: raw.SchedulingProfiles[0].Plugins})
+			case "handler-bypass":
+				raw.Plugins[1].Parameters = json.RawMessage(`{"profiles":{"decode":"bypass","prefill":"prefill"},"deciders":{"prefill":"always"}}`)
+			case "profile-bypass":
+				raw.SchedulingProfiles[1].Plugins = append(raw.SchedulingProfiles[1].Plugins, configapi.SchedulingPlugin{PluginRef: "eligibility"})
+			case "after-guard":
+				raw.Plugins[0].Parameters = json.RawMessage(`{"prefillProfile":"prefill","decodeProfile":"decode","afterGuard":["picker"]}`)
+			case "decode-no-decider":
+				raw.Plugins[1].Parameters = json.RawMessage(`{"profiles":{"decode":"decode","prefill":"prefill"}}`)
+			case "request-override":
+				r.WithRequestControlConfig(requestcontrol.NewConfig())
+			case "scheduler-override":
+				r.WithSchedulerConfig(&scheduling.SchedulerConfig{})
+			case "other-provider":
+				r.ResearchBootstrap.Source = datastore.NewDatastore(t.Context(), &datalayer.FakeEndpointFactory{})
+			case "extra-hook":
+				plugin.Register("research-test-extra-hook", plugin.StabilityAlpha, func(string, *json.Decoder, plugin.Handle) (plugin.Plugin, error) { return researchExtraScreener{}, nil })
+				raw.Plugins = append(raw.Plugins, configapi.PluginSpec{Name: "extra", Type: "research-test-extra-hook"})
+			case "unsafe-scorer":
+				raw.Plugins = append(raw.Plugins, configapi.PluginSpec{Name: "score", Type: queuedepth.QueueScorerType})
+				raw.SchedulingProfiles[1].Plugins = append(raw.SchedulingProfiles[1].Plugins, configapi.SchedulingPlugin{PluginRef: "score"})
+			case "alternative-picker":
+				raw.Plugins[3].Type = random.RandomPickerType
+			case "multiple-endpoints":
+				raw.Plugins[3].Parameters = json.RawMessage(`{"maxNumOfEndpoints":2}`)
+			}
+			_, err := r.parseConfigurationPhaseTwo(t.Context(), raw, store, opts.RefreshMetricsInterval)
+			require.Error(t, err)
+			if failure == "unsafe-scorer" || failure == "alternative-picker" {
+				require.ErrorContains(t, err, "unaudited research scheduling plugin")
+			}
+			if failure == "multiple-endpoints" {
+				require.ErrorContains(t, err, "single-endpoint")
+			}
+			t.Logf("refusal=%s: %v", failure, err)
+		})
+	}
+}
+
+type researchCutRank struct{}
+
+type researchExtraScreener struct{ researchCutRank }
+
+func (s researchExtraScreener) Screen(ctx context.Context, request *fwksched.InferenceRequest, endpoints []fwksched.Endpoint) []fwksched.Endpoint {
+	return s.Filter(ctx, request, endpoints)
+}
+
+func (researchCutRank) TypedName() plugin.TypedName {
+	return plugin.TypedName{Type: "research-test-cut-rank", Name: "cut"}
+}
+
+func (researchCutRank) Filter(_ context.Context, _ *fwksched.InferenceRequest, endpoints []fwksched.Endpoint) []fwksched.Endpoint {
+	var result []fwksched.Endpoint
+	for _, endpoint := range endpoints {
+		meta := endpoint.GetMetadata()
+		if meta.Name != "d2" || meta.RankIndex != 1 {
+			result = append(result, endpoint)
+		}
+	}
+	return result
+}
+
+func TestResearchStartupWithoutDiscoveryDoesNotWait(t *testing.T) {
+	r, opts, raw, store := researchSetup(t, researchYAML("decode-first"))
+	// Metadata bootstrap was obtained earlier; the current provider has no ranks.
+	for _, meta := range store.DiscoverySnapshot().Endpoints {
+		store.EndpointDelete(meta.ID)
+	}
+	r.ResearchBootstrap = nil
+	finished := make(chan error, 1)
+	go func() {
+		_, err := r.parseConfigurationPhaseTwo(t.Context(), raw, store, opts.RefreshMetricsInterval)
+		finished <- err
+	}()
+	select {
+	case err := <-finished:
+		require.ErrorContains(t, err, "provider/bootstrap")
+	case <-time.After(time.Second):
+		t.Fatal("startup waited for discovery")
+	}
+}
+
+func TestResearchConfiguredMissingReadinessAndStaleMembership(t *testing.T) {
+	for _, failure := range []string{"missing-readiness", "invalid-readiness", "partial-discovery", "stale-uid", "earlier-filter"} {
+		t.Run(failure, func(t *testing.T) {
+			r, opts, raw, store := researchSetup(t, researchYAML("decode-first"))
+			if failure == "missing-readiness" {
+				r.ResearchBootstrap.Readiness = nil
+			}
+			if failure == "invalid-readiness" {
+				readiness := r.ResearchBootstrap.Readiness
+				r.ResearchBootstrap.Readiness = func(ctx context.Context, s groupeligibility.Snapshot) (groupeligibility.ReadinessEvidence, error) {
+					evidence, err := readiness(ctx, s)
+					evidence.Scope = "unverified-Pod-readiness"
+					return evidence, err
+				}
+			}
+			if failure == "earlier-filter" {
+				// A synthetic endpoint label lets the existing Selector remove
+				// exactly one D2 rank before the private final completeness guard.
+				for _, meta := range store.DiscoverySnapshot().Endpoints {
+					if meta.Name == "d2" && meta.RankIndex == 1 {
+						meta = meta.Clone()
+						meta.Labels["synthetic.exclude"] = "yes"
+						store.EndpointUpsert(t.Context(), meta)
+					}
+				}
+				r.ResearchBootstrap.Config.Members = nil
+				for _, meta := range store.DiscoverySnapshot().Endpoints {
+					r.ResearchBootstrap.Config.Members = append(r.ResearchBootstrap.Config.Members, groupeligibility.Member{Group: groupeligibility.Group(strings.ToUpper(meta.Labels["research.group"])), Metadata: *meta.Clone()})
+				}
+				raw.Plugins = append(raw.Plugins, configapi.PluginSpec{Name: "cut", Type: bylabel.LabelSelectorFilterType,
+					Parameters: json.RawMessage(`{"matchExpressions":[{"key":"synthetic.exclude","operator":"NotIn","values":["yes"]}]}`)})
+				raw.SchedulingProfiles[1].Plugins = append(raw.SchedulingProfiles[1].Plugins, configapi.SchedulingPlugin{PluginRef: "cut"})
+			}
+			cfg, err := r.parseConfigurationPhaseTwo(t.Context(), raw, store, opts.RefreshMetricsInterval)
+			require.NoError(t, err)
+			binding := r.PluginHandle.(*groupeligibility.Handle).ResearchBinding()
+			researchEnable(t, binding)
+			if failure == "partial-discovery" {
+				store.EndpointDelete(types.NamespacedName{Namespace: "research", Name: "d2-rank-1"})
+			}
+			if failure == "stale-uid" {
+				for _, meta := range store.DiscoverySnapshot().Endpoints {
+					if meta.Name == "d2" && meta.RankIndex == 1 {
+						meta = meta.Clone()
+						meta.PodUID = "synthetic-replacement"
+						store.EndpointUpsert(t.Context(), meta)
+					}
+				}
+			}
+			director, _, _, err := r.assembleDirector(t.Context(), opts, cfg, store)
+			require.NoError(t, err)
+			request := researchRun(t, director, failure)
+			researchReceipt(t, binding, request.SchedulingRequest, 0)
+			require.Equal(t, "d1", request.SchedulingRequest.SchedulingResult.ProfileResults["decode"].FirstEndpoint().GetMetadata().Name)
+		})
+	}
+}
+
+func TestResearchConfiguredConcurrentCommitAndRequests(t *testing.T) {
+	r, opts, raw, store := researchSetup(t, researchYAML("decode-first"))
+	cfg, err := r.parseConfigurationPhaseTwo(t.Context(), raw, store, opts.RefreshMetricsInterval)
+	require.NoError(t, err)
+	binding := r.PluginHandle.(*groupeligibility.Handle).ResearchBinding()
+	director, _, _, err := r.assembleDirector(t.Context(), opts, cfg, store)
+	require.NoError(t, err)
+	start := make(chan struct{})
+	results := make(chan *handlers.RequestContext, 20)
+	errors := make(chan error, 20)
+	var wg sync.WaitGroup
+	for i := range 20 {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			<-start
+			req := &handlers.RequestContext{Request: &handlers.Request{ID: fmt.Sprintf("concurrent-%d", i), Headers: map[string]string{}, Metadata: map[string]any{}}, TargetModelName: "qwen-fixture"}
+			out, err := director.HandleRequest(t.Context(), req, &fwkrh.InferenceRequestBody{Model: "qwen-fixture"})
+			if err != nil {
+				errors <- err
+				return
+			}
+			results <- out
+		}()
+	}
+	close(start)
+	researchEnable(t, binding)
+	wg.Wait()
+	close(errors)
+	close(results)
+	for err := range errors {
+		require.NoError(t, err)
+	}
+	count := 0
+	for out := range results {
+		receipt, err := binding.Path().Receipt(out.SchedulingRequest)
+		require.NoError(t, err)
+		researchReceipt(t, binding, out.SchedulingRequest, int(receipt.Snapshot.Epoch())*2)
+		count++
+	}
+	require.Equal(t, 20, count)
+}
+
+type researchCommitDetector struct {
+	fwkfc.SaturationDetector
+	once   sync.Once
+	commit func()
+}
+
+func (d *researchCommitDetector) Saturation(ctx context.Context, endpoints []fwkdl.Endpoint) float64 {
+	d.once.Do(d.commit)
+	return d.SaturationDetector.Saturation(ctx, endpoints)
+}
+
+func TestResearchConfiguredCommitAfterCapture(t *testing.T) {
+	for _, order := range []string{"decode-first", "prefill-first"} {
+		t.Run(order, func(t *testing.T) {
+			r, opts, raw, store := researchSetup(t, researchYAML(order))
+			cfg, err := r.parseConfigurationPhaseTwo(t.Context(), raw, store, opts.RefreshMetricsInterval)
+			require.NoError(t, err)
+			binding := r.PluginHandle.(*groupeligibility.Handle).ResearchBinding()
+			// Test-local instrumentation preserves the configured detector's
+			// result. Legacy admission runs after header capture and before
+			// screening/selection, so the commit crosses an exact epoch boundary.
+			cfg.SaturationDetector = &researchCommitDetector{SaturationDetector: cfg.SaturationDetector, commit: func() { researchEnable(t, binding) }}
+			director, _, _, err := r.assembleDirector(t.Context(), opts, cfg, store)
+			require.NoError(t, err)
+			old := researchRun(t, director, "captured-before-commit")
+			researchReceipt(t, binding, old.SchedulingRequest, 0)
+			oldReceipt, err := binding.Path().Receipt(old.SchedulingRequest)
+			require.NoError(t, err)
+			require.Zero(t, oldReceipt.Snapshot.Epoch())
+			current, err := binding.Authority().Capture()
+			require.NoError(t, err)
+			require.Equal(t, uint64(1), current.Epoch())
+			newer := researchRun(t, director, "captured-after-commit")
+			researchReceipt(t, binding, newer.SchedulingRequest, 2)
+		})
+	}
+}

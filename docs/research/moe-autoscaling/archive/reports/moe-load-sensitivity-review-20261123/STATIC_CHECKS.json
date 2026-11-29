@@ -1,0 +1,35 @@
+{
+  "commit": "18b255594a6a1037c9c3d3e6f183ee5c4090348d",
+  "tag": "load-sensitivity-v0.10.1",
+  "changed_files": [
+    "README.md",
+    "load_experiment.py",
+    "load_replay_trace.json",
+    "load_sensitivity.json",
+    "load_sensitivity.py",
+    "load_sensitivity_run.py",
+    "observation_scheduler.py",
+    "tests/test_load_sensitivity.py"
+  ],
+  "unit_tests": {
+    "passed": 125,
+    "failed": 0,
+    "scope": "CPU fixtures, not physical GPU execution"
+  },
+  "compilation": "PASS",
+  "diff_check": "PASS",
+  "preserved": [
+    "model-qualification.json",
+    "model-pin.json",
+    "runtime-lock.txt",
+    "load_protocol.json",
+    "observation_contract.py",
+    "observation_worker.py"
+  ],
+  "changes": "Original observer methods preserved; additive acceptance-only Scheduler subclasses provide actual-owner evidence in references.",
+  "independent_review": "Static review found and closed reference clock-provenance defect before v0.10.1; no remaining blocker in reviewed scope",
+  "gpu_execution": "NOT_RUN",
+  "canonical_docs": "NOT_MODIFIED",
+  "original_observer_methods": "BYTE_IDENTICAL",
+  "clean_checkout_tests": "125 PASS"
+}

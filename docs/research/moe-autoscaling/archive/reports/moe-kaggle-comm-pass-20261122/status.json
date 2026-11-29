@@ -1,0 +1,103 @@
+{
+  "C_TWO_GPU_COMMUNICATION": "PASS",
+  "dependency_installation_attempted": false,
+  "later_stages": "D/E/M NOT_EXECUTED",
+  "scope": "One fixed-size AllGather and one ReduceScatter SUM; constructor also performs its upstream one-element warmup AllReduce. No AgRsAll2AllManager, ragged/idle token metadata, model loading or serving.",
+  "git_head": "a93b944db9c2c9825079f0028e6294f5a9f229a3",
+  "prerequisite_archive_sha256": "0dfecc0f95b55864714f26a2044cbfd0833e4a1ee919e41c9165e9e7bcf7ea47",
+  "isolated_python": "/kaggle/working/moe-runtime-20261121T210750Z-1d519346-venv/bin/python",
+  "coordinator": {
+    "C_TWO_GPU_COMMUNICATION": "PASS",
+    "all_spawned_processes_joined": true,
+    "scope": "One fixed-size AllGather and one ReduceScatter SUM; constructor also performs its upstream one-element warmup AllReduce. No AgRsAll2AllManager, ragged/idle token metadata, model loading or serving.",
+    "native_abort_completion": "Wrapper returns after a bounded thread join; completion is not independently observed",
+    "ranks": [
+      {
+        "rank": 0,
+        "status": "PASS",
+        "rank_namespace": "Temporary two-member PyNccl test communicator",
+        "phase": "cleanup",
+        "native_abort_completion_verified": false,
+        "package_versions": {
+          "torch": "2.13.0",
+          "vllm": "0.31.0",
+          "triton": "3.7.1",
+          "transformers": "5.17.0",
+          "numpy": "2.4.6"
+        },
+        "installed_api_sha256": {
+          "pynccl.py": "4c51becc2ebfd41910526b93d7bd8e9e36312df444fdfb55fa2fbc92b0f8f88e",
+          "pynccl_wrapper.py": "ce63c8da57bb88d4cf89956bd70bb63f0f44bfad468ddb37b765611551f6d99f"
+        },
+        "gpu_uuid": "5693fec2-3738-fadb-7bde-304f11b2424e",
+        "gpu_name": "Tesla T4",
+        "device": "cuda:0",
+        "nccl_raw_version": 22907,
+        "nccl_version": "2.29.7",
+        "nccl_library_name": "libnccl.so.2",
+        "bootstrap_backend": "gloo/FileStore",
+        "payload_backend": "vllm.PyNcclCommunicator/NCCL",
+        "all_gather_exact": true,
+        "reduce_scatter_exact": true,
+        "cuda_kernel_events": {
+          "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 1,
+          "ncclDevKernel_ReduceScatter_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 1
+        },
+        "nccl_cuda_event_count": 2,
+        "application_buffer_bytes": {
+          "all_gather_input": 8192,
+          "all_gather_output": 16384,
+          "reduce_scatter_input": 16384,
+          "reduce_scatter_output": 8192
+        },
+        "physical_transport": "Not inferred from backend name; inspect raw NCCL logs. No bandwidth claim.",
+        "native_destroy_returned": true,
+        "gloo_destroy_returned": true,
+        "native_stdio_flush_return": 0
+      },
+      {
+        "rank": 1,
+        "status": "PASS",
+        "rank_namespace": "Temporary two-member PyNccl test communicator",
+        "phase": "cleanup",
+        "native_abort_completion_verified": false,
+        "package_versions": {
+          "torch": "2.13.0",
+          "vllm": "0.31.0",
+          "triton": "3.7.1",
+          "transformers": "5.17.0",
+          "numpy": "2.4.6"
+        },
+        "installed_api_sha256": {
+          "pynccl.py": "4c51becc2ebfd41910526b93d7bd8e9e36312df444fdfb55fa2fbc92b0f8f88e",
+          "pynccl_wrapper.py": "ce63c8da57bb88d4cf89956bd70bb63f0f44bfad468ddb37b765611551f6d99f"
+        },
+        "gpu_uuid": "f1b66980-10e7-c069-1fdb-131023ad2344",
+        "gpu_name": "Tesla T4",
+        "device": "cuda:1",
+        "nccl_raw_version": 22907,
+        "nccl_version": "2.29.7",
+        "nccl_library_name": "libnccl.so.2",
+        "bootstrap_backend": "gloo/FileStore",
+        "payload_backend": "vllm.PyNcclCommunicator/NCCL",
+        "all_gather_exact": true,
+        "reduce_scatter_exact": true,
+        "cuda_kernel_events": {
+          "ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 1,
+          "ncclDevKernel_ReduceScatter_Sum_f16_RING_LL(ncclDevKernelArgsStorage<4096ul>)": 1
+        },
+        "nccl_cuda_event_count": 2,
+        "application_buffer_bytes": {
+          "all_gather_input": 8192,
+          "all_gather_output": 16384,
+          "reduce_scatter_input": 16384,
+          "reduce_scatter_output": 8192
+        },
+        "physical_transport": "Not inferred from backend name; inspect raw NCCL logs. No bandwidth claim.",
+        "native_destroy_returned": true,
+        "gloo_destroy_returned": true,
+        "native_stdio_flush_return": 0
+      }
+    ]
+  }
+}
