@@ -78,3 +78,15 @@ Original owner prompts and reports: [archive index](archive/README.md), especial
 the [model reconsideration](archive/conversation/2026-11-29-01a22757-fef9-7170-a996-7c2163469139.md)
 and [full-regime design](archive/conversation/2026-11-29-01a22773-54e6-7cc0-b2c5-e9f459b81372.md).
 Future changes append a dated entry with authority, reason, evidence and affected scope.
+
+## 2026-11-30 — bounded native observation implementation
+
+R15 — OWNER_AUTHORIZED_IMPLEMENTATION / CPU-CHECKED, NOT PHYSICALLY_QUALIFIED.
+Following acceptance of `eb1952f` as CPU/static preparation, implement the standalone
+V1 routing tape, exact submission/row/ubatch and effective placement witnesses,
+native EPLB/FP8/shared/dependency/hybrid hooks and immutable image context. The
+11-file pinned vLLM delta is an isolated, reversible image patch; the accepted
+local EngineCore producer and unrelated dirty adapters are unchanged. Public
+return-routed-experts guards and native optimization choices remain intact.
+See [scope and exact H200 acceptance](NATIVE_OBSERVATION_QUALIFICATION.md).
+No physical result, SLO, G0, D2 readiness, GPU allocation or execution approval follows.

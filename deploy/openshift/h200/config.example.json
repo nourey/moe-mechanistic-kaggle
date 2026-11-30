@@ -54,7 +54,14 @@
   "observer": {
     "mode": "diagnostic",
     "max_events": 200000,
-    "sample_every_steps": 32
+    "sample_every_steps": 32,
+    "native_capture": {
+      "enabled": true,
+      "sample_rows": 32,
+      "max_frames": 8,
+      "start_forward": 1,
+      "max_buffer_bytes": 536870912
+    }
   },
   "safety": {
     "max_inflight": 128,
@@ -92,6 +99,7 @@
   },
   "build": {
     "ucx_build_id": null,
-    "image_build_receipt_sha256": null
+    "image_build_receipt_sha256": null,
+    "native_patch_sha256": null
   }
 }

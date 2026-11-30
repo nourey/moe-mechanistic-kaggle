@@ -89,3 +89,16 @@ Primary measurement limits: [DCGM](https://docs.nvidia.com/datacenter/dcgm/lates
 [CUPTI](https://docs.nvidia.com/cupti/main/main.html),
 [Nsight Systems](https://docs.nvidia.com/nsight-systems/UserGuide/index.html),
 [Nsight Compute](https://docs.nvidia.com/nsight-compute/ProfilingGuide/).
+
+## 2026-11-30 implementation supplement
+
+The nine-link [native producer/qualification matrix](NATIVE_OBSERVATION_QUALIFICATION.md)
+supersedes implementation availability only. Standalone routing capture, two DBO
+buffers, same-forward placement, device freshness, native FP8 layout/masks, shared
+branch and typed FA/GDN/NIXL lifecycle are implemented with CPU negative controls.
+They do not convert the physical UNKNOWNs above into observations. In particular,
+LL capacity is not executed tiles; callback return is not GPU completion; per-worker
+frame sequence is not a cross-rank event; graph capture is not request replay;
+effective mapping is not proof of an expert GEMM or remote numerical contribution.
+Some fused state/shared branches remain unseparated. Qualified diagnostic windows
+must resolve actual execution/dependency coverage before E0 mechanistic inference.

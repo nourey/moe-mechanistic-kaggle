@@ -97,3 +97,21 @@ preserved and excluded from this commit.
 
 M1-002 IN_PROGRESS; M1-007 target physical Q unexecuted; G0 NOT_ACCEPTED.
 No FD-001, protocol, SLO, allocation spending or GPU execution is silently approved.
+
+## 2026-11-30 supplement — native observation producer implemented offline
+
+The source-opportunity assessment above describes `eb1952f`; it is retained rather
+than rewritten. The new [native qualification contract](NATIVE_OBSERVATION_QUALIFICATION.md)
+records the implemented V1/DBO tape, execution-time logical/physical maps, native
+EPLB boundaries, DeepGEMM work-layout witnesses, shared branch, NIXL handle lifecycle
+and FA/GDN attribution. Fixed graph buffers, generation stamps and query-gated
+pinned-host snapshots avoid treating old routing or host return as completed work.
+The patch manifest pins 11 original/patched source files; image assembly verifies
+them without modifying the local vLLM checkout or installing alternate backends.
+
+This is CPU/source-contract evidence only. Native compilation, graph/DBO behavior,
+real execution/dependencies, correct hybrid continuation and observation overhead
+remain H200 gates. Full E0 discovery remains gated; a separately authorized bounded
+`qualify-observation` path allows physical observation qualification first.
+New receipts are in `native-observation-validation/`; historical `h200-validation/`
+and its original counts/failures remain unchanged.

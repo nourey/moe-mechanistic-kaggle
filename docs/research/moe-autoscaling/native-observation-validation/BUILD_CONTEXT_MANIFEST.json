@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "Dockerfile": "e1e54228c124a3f6e22a5f0d59fdbe3d4bbd55593ff691957225be4da94a9ecd",
+    "deploy/openshift/h200/image/pyproject.toml": "5b82782c8c24db8c4a66a22a63f2dc0cce9b7e6c99b3d3fd5a36b141cf8e4b5e",
+    "h200_research/__init__.py": "c3d5d565153ac009252ece03e0bb9ef5d7c5df55870a07d239b7fb7a30ddfe5b",
+    "h200_research/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "h200_research/analysis.py": "4a357f686b3c9d7d43c5b6a45cc3f89902bab19182ca7a4112d39453f1dcbf00",
+    "h200_research/benchmark.py": "f25c58f88ffffd1cfbcb04db1bdc6697def33de5856f5dbb98b4d7d58682ba6a",
+    "h200_research/capture_contract.py": "5f152cc3f8884277bd77a523d446b52bf88ed6482d4acf507db52259fd4d2f13",
+    "h200_research/cli.py": "8b3f8cc8d2834e50452e01f8f12f568f29ad95ee9a0d5576c45a6f2d128d945a",
+    "h200_research/contract.py": "cc9e4f2ab92ad86d942a8d8c1177add23c76847f857edecfe9a4771696cfb038",
+    "h200_research/deployment.py": "0db133cdb1cdf86de8c3c6f12938e29af1dfd8185abede90b1282ca61d7c3306",
+    "h200_research/endpoint.py": "9618a360072a18f948ebd67283f19009599e57bfafb8c59a5e5f2e3f71c477ef",
+    "h200_research/metrics.py": "5eb2d44ab3bac4c3a7ab457b0f2ede304c3f8bcbfa01e237598907605152dbca",
+    "h200_research/model.py": "bf72f0293062d3837f8d4d73cc7eeea4e2a06972b805ceb402802ab542cb9f8a",
+    "h200_research/native.py": "3a4e8231188b8aaf5f749d9e5721e160750ac4b4df3ba629f03e87a5dcfa7890",
+    "h200_research/native_capture.py": "6d3f2ce2bef263b124cf03b01217622b17a289215c3bcee8e65d8bb1afeed81a",
+    "h200_research/native_lifecycle.py": "0ce94a48630d09a15251f2145e7d3527c1b62a51988d907f821dc2f56fb745ef",
+    "h200_research/native_mixins.py": "a56b182042561ac77f980414d8f73540d61892b1a1b7d0298d1b5dc0632072f7",
+    "h200_research/native_qualification.py": "8effb296ea04822e0af5aa2f20654959a0509c13b47032e464f6e91d6967d9a5",
+    "h200_research/observations.py": "7e4c39defb9b563dfc053de3f5aa9139f6d8151567f7380c0dd9bf88f9371267",
+    "h200_research/operations.py": "9fba7173886327a321a870b19cdc56e817fcbf51744a6673a2f995889c47aa81",
+    "h200_research/producer_provenance.py": "3672f876cd4ccfb78f175986ec9298fcf8d25b07e4adeb264a85ea21e5986f97",
+    "h200_research/replay.py": "bb183257afbdcb98cf27285eb33bb48554a592c70add4654a29aaf2c71b89505",
+    "h200_research/runtime.py": "785f65a6b356e24b9d0ff4a39ed5fd0e0bc5f18dc916cc4bc241db5a250939ee",
+    "h200_research/workload.py": "97300d6187eb05be176be25f1f6a365d7689aaa7aab1b557cb9926f3b9bb5509",
+    "image/apply_native_patch.py": "7ae490f42806f3f2e06bca6fe090733c49a8c85581c339ea20bed08b4a024c55",
+    "patches/manifest.json": "42b3aa08b14c5d565cdd561c4374b774d267fd4230d76e88cda9cbf7b2ece75b",
+    "patches/native-observation.patch": "2a50dbf7e7fd4a252b3b9c82fd815405f101e80774cb5ae6ebf9394f26710979",
+    "runtime.lock.json": "3ef3859e6e82b1a28d305d2953c2f6c348a568a921c1718e2d0203ca7d100333"
+  },
+  "schema": "h200-build-context-v1",
+  "tool": {
+    "kernel_release": "25.6.0",
+    "path": "deploy/openshift/h200/image/build_context.py",
+    "python_version": "3.14.10 (main, Nov 24 2026, 16:50:58) [Clang 23.1.3 ]",
+    "sha256": "30d31284402de2462f70f8313074dcc4914ddc4353e8ced262288295798fd09b"
+  }
+}

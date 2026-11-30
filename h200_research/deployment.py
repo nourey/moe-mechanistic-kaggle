@@ -45,6 +45,10 @@ def render(config, *, candidate=False):
                 {"name": "VLLM_NIXL_SIDE_CHANNEL_HOST", "valueFrom": {"fieldRef": {"fieldPath": "status.podIP"}}},
                 {"name": "MOE_RESEARCH_CONTROL_TOKEN", "valueFrom": {"secretKeyRef": {
                     "name": config["site"].get("observation_secret") or "required-observation-secret", "key": "token"}}}]
+        env.append({"name": "MOE_RESEARCH_NATIVE_CAPTURE", "value": json.dumps(
+            config["observer"].get("native_capture", {"enabled": False}), sort_keys=True)})
+        if config["build"].get("native_patch_sha256"):
+            env.append({"name": "MOE_RESEARCH_NATIVE_PATCH_SHA256", "value": config["build"]["native_patch_sha256"]})
         mounts = [{"name": "model", "mountPath": "/models", "readOnly": True},
                   {"name": "scratch", "mountPath": "/scratch"},
                   {"name": "evidence", "mountPath": "/evidence"},

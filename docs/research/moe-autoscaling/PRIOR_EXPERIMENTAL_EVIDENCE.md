@@ -102,3 +102,15 @@ and its corrected receipt; both are preserved. See
 Earlier profiler thread failure remains unresolved; later event-based measurements
 do not establish its repair. None of the OLMoE results proves Next, FP8, DeepEP,
 disaggregated NIXL, six-GPU D2 benefit, SLO superiority or BLIS accuracy.
+
+## E-H200-002 — 2026-11-30 native observation CPU/source checkpoint
+
+New bounded evidence: standalone V1 capturer construction contract, exact native
+source patch application/compilation, request/row/ubatch and placement negative
+controls, graph freshness receipts, query-gated pinned-copy ordering, NIXL partial
+handle/release semantics, pre-reset GDN copy-plan boundary and sealed image context.
+See [validation logs/hashes](native-observation-validation/README.md) and
+[physical acceptance](NATIVE_OBSERVATION_QUALIFICATION.md). Synthetic CPU tensors,
+AST-executed native methods and source hashes are not native GPU execution.
+No H200 inference, image build, EP2 collective, physical FP8 work, hybrid continuation,
+observer non-interference, SLO or D2 benefit has passed. Failed attempts are retained.

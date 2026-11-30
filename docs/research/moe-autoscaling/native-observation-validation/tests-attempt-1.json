@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/private/tmp/moe-h200-render314/bin/python",
+    "-m",
+    "unittest",
+    "-v",
+    "tests.test_native_lifecycle",
+    "tests.test_native_capture_contract",
+    "tests.test_h200_native",
+    "tests.test_h200_build"
+  ],
+  "exit_code": 1
+}

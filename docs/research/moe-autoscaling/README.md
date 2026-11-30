@@ -38,6 +38,7 @@ E0 release blocked. Previous H100/six-group proposals remain historical.
 | [DEPLOYMENT_CONFIGURATION](DEPLOYMENT_CONFIGURATION.md) | Proposed natural runtime and compatibility constraints |
 | [BOTTLENECK_GENERATION](BOTTLENECK_GENERATION.md) | Controlled pressure and realistic workload design |
 | [PHYSICAL_OBSERVATION_MAP](PHYSICAL_OBSERVATION_MAP.md) | Source points, identities, clocks and coverage |
+| [NATIVE_OBSERVATION_QUALIFICATION](NATIVE_OBSERVATION_QUALIFICATION.md) | Implemented Next-native producers, explicit gaps and bounded H200 qualification commands |
 | [MECHANISM_INTERACTIONS](MECHANISM_INTERACTIONS.md) | Coupled mechanisms and alternative explanations |
 | [EXPERIMENT_PROTOCOL](EXPERIMENT_PROTOCOL.md) | Proposed E0-A/E0-B and later resident-D2 intervention |
 | [SIGNAL_DISCOVERY_AND_VALIDATION](SIGNAL_DISCOVERY_AND_VALIDATION.md) | Prospective information, freezes and fair baselines |

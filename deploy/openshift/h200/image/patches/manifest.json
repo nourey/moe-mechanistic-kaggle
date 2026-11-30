@@ -1,0 +1,63 @@
+{
+  "schema": "h200-native-observation-patch-v1",
+  "vllm_revision": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
+  "patch_sha256": "2a50dbf7e7fd4a252b3b9c82fd815405f101e80774cb5ae6ebf9394f26710979",
+  "files": [
+    {
+      "path": "vllm/compilation/cuda_graph.py",
+      "original_sha256": "e09f694f4f50cda891b2db09d48993a9248f5a1318795b3798cd5478c268ca84",
+      "patched_sha256": "c079f79452a3a47d7082a1c63370ad41bc3ef73f1d8f751f82b986846f1fa88d"
+    },
+    {
+      "path": "vllm/distributed/eplb/async_worker.py",
+      "original_sha256": "b458e8252f3147982aa71670deae8264587f3ab01e552030641c2f9d8b6dbc43",
+      "patched_sha256": "c8a46197b3ad7d842104f7a3195d4e98ed684114016acedaf3e8d04838bdd548"
+    },
+    {
+      "path": "vllm/distributed/eplb/eplb_state.py",
+      "original_sha256": "eaac132acd438074343e5ee56c52e1df46f37a9bf7a303bd3b9373c69b513f17",
+      "patched_sha256": "91c6aa3e3add8baf664a5a4723443e4ec12d142ee5be8d055a5bdfb89dfe82d8"
+    },
+    {
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py",
+      "original_sha256": "348be8df3f089e774ecbc7289c40662b5b6930c8a39399a2c81d238e34acab30",
+      "patched_sha256": "2d81ef2d0802cb3da35b406d2586a6db904a696cba903c6e2903312cde7be30c"
+    },
+    {
+      "path": "vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_worker.py",
+      "original_sha256": "276d3643a4ed6df1ede83c48281caf580720140173f5193930f8bd004ad24725",
+      "patched_sha256": "2ea0e139d899b0505caebf7eef7c0d409f8f598284c0899699e6e2d798ee2ecf"
+    },
+    {
+      "path": "vllm/model_executor/layers/fused_moe/experts/batched_deep_gemm_moe.py",
+      "original_sha256": "01b7b43628e518608120295b55774f0a1c732bd1232126bfb50cec59d7ef770f",
+      "patched_sha256": "e0edc52fba0a110332d76355d48b6f2a314e39532cb90d6de32e9630a0000e24"
+    },
+    {
+      "path": "vllm/model_executor/layers/fused_moe/experts/deep_gemm_moe.py",
+      "original_sha256": "ed644eff0de4ec7e15815d6046ba3cfe101e3dfc4f90d429d79f6b87add76946",
+      "patched_sha256": "d709440fd61ae21a2765f17ac55974e78b9e84a80d97c8a9cbc150db3d4e19ff"
+    },
+    {
+      "path": "vllm/v1/core/sched/output.py",
+      "original_sha256": "972e0bc8e7af1f4262ac73f660f6b8f798ba780f86c031a9c8a7f10cbfaad3a8",
+      "patched_sha256": "d23453d9b978b2bfe017a12f1bc99baa4e9c6efc4659ea6e6cbea531758645bb"
+    },
+    {
+      "path": "vllm/v1/worker/gpu_model_runner.py",
+      "original_sha256": "bb903dffcb5a6e5b8a477daf0854b3812e135349d61fc20c6133f91cd3c9752a",
+      "patched_sha256": "ae16f24b4953abc934456d3837867525a3ea6fa8446664013e4cd3fdb7d1141e"
+    },
+    {
+      "path": "vllm/v1/worker/gpu_ubatch_wrapper.py",
+      "original_sha256": "4920b0a8687a2b04a9e26e98920bc5d8123c0d0d8eae94d9d06fecf0b70fe3f6",
+      "patched_sha256": "18ae97412c6319e3e070f062e36948440cfff1ce7961048a6d36a9844bbd0290"
+    },
+    {
+      "path": "vllm/v1/worker/mamba_utils.py",
+      "original_sha256": "28c8a9bb07a56e3612e245ccc48cd7f29d85181dbe5e4cf8940c6bcd086df856",
+      "patched_sha256": "c6668c2cc1692fba232c1113be1fe40086feb41fb70da979b45659f543b48d08"
+    }
+  ],
+  "scope": "opt-in observation only; no AuxOutputConfig guard, backend, scheduler decision or native event ordering changed"
+}

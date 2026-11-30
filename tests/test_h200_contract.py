@@ -57,6 +57,7 @@ def complete_config(stage=1):
     config["build"].update({
         "ucx_build_id": "ucx-build-receipt",
         "image_build_receipt_sha256": "c" * 64,
+        "native_patch_sha256": "d" * 64,
     })
     return config
 
@@ -76,6 +77,12 @@ def vllm_container(statefulset):
 
 
 class H200ConfigurationContractTests(unittest.TestCase):
+    def test_native_patch_pin_must_be_an_exact_digest(self):
+        config = complete_config()
+        config["build"]["native_patch_sha256"] = "reviewed-later"
+        with self.assertRaisesRegex(ValueError, "invalid native patch hash"):
+            validate_config(config, deployable=True)
+
     def test_stage1_reserves_four_full_gpus_on_one_explicit_node(self):
         config = complete_config(stage=1)
         objects, check = render(config)

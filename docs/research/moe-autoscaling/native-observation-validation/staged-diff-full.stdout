@@ -1,0 +1,36 @@
+deploy/openshift/h200/image/patches/native-observation.patch:4: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:6: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:27: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:43: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:50: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:65: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:66: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:105: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:119: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:129: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:178: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:194: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:202: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:243: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:263: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:275: trailing whitespace.
++ 
+deploy/openshift/h200/image/patches/native-observation.patch:303: trailing whitespace.
++ 
+docs/research/moe-autoscaling/native-observation-validation/benchmark.stderr:3: new blank line at EOF.
+tests/test_native_source_patch.py:170: new blank line at EOF.

@@ -1,0 +1,1078 @@
+apiVersion: v1
+data:
+  config.json: |-
+    {
+      "schema": "moe-h200-v1",
+      "run_id": "moe-h200-review",
+      "namespace": "required-research-namespace",
+      "stage": 2,
+      "model": {
+        "repo": "Qwen/Qwen3-Next-80B-A3B-Instruct-FP8",
+        "revision": "c5f5f263bdd5cc134092897864e8905d8fe7b928",
+        "precision": "fp8",
+        "path": "/models/next-fp8"
+      },
+      "sources": {
+        "vllm": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
+        "llm_d": "4722fa3984dd4ec5cdb264adc16afbd6194d549b",
+        "benchmark": "dce3622d3af357ce528eebd5ae575c999cb8146b",
+        "deep_ep": "d4f41e4e93602a15e95f55f6ee8df8f1aaa0e4bb",
+        "deep_gemm": "e1f418c2a4f20818221f6b0e578b4c2f634d4c3f",
+        "nixl": "778edd1d1a50936b12c264879e12ef465e629002",
+        "router": "3ee50d490cd99a5c7c1046b2171f4602e4c133b2"
+      },
+      "images": {
+        "research": null,
+        "sidecar": null,
+        "epp": null,
+        "benchmark": null
+      },
+      "nodes": {
+        "primary": null,
+        "secondary": null
+      },
+      "gpu": {
+        "resource": "nvidia.com/gpu",
+        "mig": false,
+        "sku": "H200",
+        "node_granular_allocation": null
+      },
+      "runtime": {
+        "tp": 1,
+        "pp": 1,
+        "dp": 2,
+        "prefix_caching": true,
+        "chunked_prefill": true,
+        "async_scheduling": true,
+        "eplb": true,
+        "dbo_decode": true,
+        "redundant_experts": 0,
+        "moe_backend": "deep_gemm",
+        "speculative": null,
+        "gpu_memory_utilization": 0.8,
+        "max_model_len": 16384,
+        "max_num_seqs": null,
+        "max_num_batched_tokens": null
+      },
+      "observer": {
+        "mode": "diagnostic",
+        "max_events": 200000,
+        "sample_every_steps": 32,
+        "native_capture": {
+          "enabled": true,
+          "sample_rows": 32,
+          "max_frames": 8,
+          "start_forward": 1,
+          "max_buffer_bytes": 536870912
+        }
+      },
+      "safety": {
+        "max_inflight": 128,
+        "max_requests": 10000,
+        "request_timeout_seconds": 120,
+        "followup_seconds": 120
+      },
+      "network": {
+        "host_network": false,
+        "host_ipc": false,
+        "network_attachments": [],
+        "rdma_resource": null,
+        "ucx_tls": null
+      },
+      "storage": {
+        "model_claim": null,
+        "access_mode": null,
+        "model_manifest_sha256": null,
+        "model_mount_read_only": true
+      },
+      "resources": {
+        "cpu": null,
+        "memory": null,
+        "shm": null,
+        "ephemeral_storage": null
+      },
+      "site": {
+        "service_account": null,
+        "scc_name": null,
+        "gateway_class": null,
+        "gateway_endpoint": null,
+        "profiling_policy": null,
+        "transport_qualification": null,
+        "observation_secret": null
+      },
+      "build": {
+        "ucx_build_id": null,
+        "image_build_receipt_sha256": null,
+        "native_patch_sha256": null
+      }
+    }
+  render-status.json: '{"status": "NON_DEPLOYABLE", "missing": ["namespace", "images.research",
+    "images.sidecar", "images.epp", "images.benchmark", "nodes.primary", "nodes.secondary",
+    "storage.model_claim", "storage.model_manifest_sha256", "storage.access_mode=ReadWriteMany
+    (or separately reviewed per-node storage)", "site.service_account", "site.scc_name",
+    "site.gateway_class", "site.gateway_endpoint", "site.profiling_policy", "site.transport_qualification",
+    "site.observation_secret", "resources.cpu", "resources.memory", "resources.shm",
+    "resources.ephemeral_storage", "build.ucx_build_id", "build.image_build_receipt_sha256",
+    "build.native_patch_sha256"], "config_sha256": "3e80dabd6c376a9b1c2243bc048cbd935495772c6b6df6b7b512877b706c8755",
+    "groups": ["p", "d1", "d2"], "requested_gpus": 6, "nodes_required": 2, "node_granular_reservation_gpus":
+    8, "physical_qualification": "NOT_EXECUTED"}'
+kind: ConfigMap
+metadata:
+  labels:
+    research.llm-d.ai/run: moe-h200-review
+  name: moe-h200-review-contract
+  namespace: required-research-namespace
+---
+apiVersion: v1
+data:
+  endpoint-picker.json: |-
+    {
+      "apiVersion": "llm-d.ai/v1",
+      "kind": "EndpointPickerConfig",
+      "plugins": [
+        {
+          "type": "disagg-headers-handler",
+          "name": "disagg-headers-handler"
+        },
+        {
+          "type": "always-disagg-pd-decider",
+          "name": "always-disagg-pd-decider"
+        },
+        {
+          "type": "disagg-profile-handler",
+          "parameters": {
+            "stageOrder": "decode-first",
+            "profiles": {
+              "prefill": "prefill",
+              "decode": "decode"
+            },
+            "deciders": {
+              "prefill": "always-disagg-pd-decider"
+            }
+          },
+          "name": "disagg-profile-handler"
+        },
+        {
+          "type": "prefill-filter",
+          "name": "prefill-filter"
+        },
+        {
+          "type": "decode-filter",
+          "name": "decode-filter"
+        },
+        {
+          "type": "queue-scorer",
+          "name": "queue-scorer"
+        },
+        {
+          "type": "max-score-picker",
+          "name": "max-score-picker"
+        }
+      ],
+      "schedulingProfiles": [
+        {
+          "name": "prefill",
+          "plugins": [
+            {
+              "pluginRef": "prefill-filter"
+            },
+            {
+              "pluginRef": "queue-scorer",
+              "weight": 1
+            },
+            {
+              "pluginRef": "max-score-picker"
+            }
+          ]
+        },
+        {
+          "name": "decode",
+          "plugins": [
+            {
+              "pluginRef": "decode-filter"
+            },
+            {
+              "pluginRef": "queue-scorer",
+              "weight": 1
+            },
+            {
+              "pluginRef": "max-score-picker"
+            }
+          ]
+        }
+      ]
+    }
+kind: ConfigMap
+metadata:
+  labels:
+    research.llm-d.ai/run: moe-h200-review
+  name: moe-h200-review-epp-config
+  namespace: required-research-namespace
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    llm-d.ai/role: decode
+    research.llm-d.ai/e0-discovery: "true"
+    research.llm-d.ai/group: d1
+    research.llm-d.ai/run: moe-h200-review
+  name: moe-h200-review-d1
+  namespace: required-research-namespace
+spec:
+  clusterIP: None
+  ports:
+  - name: rank0
+    port: 8000
+    targetPort: 8000
+  - name: rank1
+    port: 8001
+    targetPort: 8001
+  selector:
+    research.llm-d.ai/group: d1
+    research.llm-d.ai/run: moe-h200-review
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    llm-d.ai/role: decode
+    research.llm-d.ai/e0-discovery: "false"
+    research.llm-d.ai/group: d2
+    research.llm-d.ai/run: moe-h200-review
+  name: moe-h200-review-d2
+  namespace: required-research-namespace
+spec:
+  clusterIP: None
+  ports:
+  - name: rank0
+    port: 8000
+    targetPort: 8000
+  - name: rank1
+    port: 8001
+    targetPort: 8001
+  selector:
+    research.llm-d.ai/group: d2
+    research.llm-d.ai/run: moe-h200-review
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    research.llm-d.ai/run: moe-h200-review
+  name: moe-h200-review-epp
+  namespace: required-research-namespace
+spec:
+  ports:
+  - appProtocol: kubernetes.io/h2c
+    name: ext-proc
+    port: 9002
+    targetPort: 9002
+  selector:
+    research.llm-d.ai/component: epp
+    research.llm-d.ai/run: moe-h200-review
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    llm-d.ai/role: prefill
+    research.llm-d.ai/e0-discovery: "true"
+    research.llm-d.ai/group: p
+    research.llm-d.ai/run: moe-h200-review
+  name: moe-h200-review-p
+  namespace: required-research-namespace
+spec:
+  clusterIP: None
+  ports:
+  - name: rank0
+    port: 8000
+    targetPort: 8000
+  - name: rank1
+    port: 8001
+    targetPort: 8001
+  selector:
+    research.llm-d.ai/group: p
+    research.llm-d.ai/run: moe-h200-review
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    research.llm-d.ai/component: epp
+    research.llm-d.ai/run: moe-h200-review
+  name: moe-h200-review-epp
+  namespace: required-research-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      research.llm-d.ai/component: epp
+      research.llm-d.ai/run: moe-h200-review
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        research.llm-d.ai/component: epp
+        research.llm-d.ai/run: moe-h200-review
+    spec:
+      containers:
+      - args:
+        - --pool-name=moe-h200-review
+        - --pool-namespace=required-research-namespace
+        - --pool-group=inference.networking.k8s.io
+        - --config-file=/etc/epp/endpoint-picker.json
+        image: REQUIRED_EPP_IMAGE_DIGEST
+        name: epp
+        ports:
+        - containerPort: 9002
+          name: ext-proc
+        resources:
+          limits:
+            cpu: "2"
+            memory: 2Gi
+          requests:
+            cpu: "1"
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - mountPath: /etc/epp
+          name: config
+          readOnly: true
+      schedulingGates:
+      - name: research.llm-d.ai/unresolved-inputs
+      serviceAccountName: required-service-account
+      volumes:
+      - configMap:
+          name: moe-h200-review-epp-config
+        name: config
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    llm-d.ai/role: decode
+    research.llm-d.ai/e0-discovery: "true"
+    research.llm-d.ai/group: d1
+    research.llm-d.ai/run: moe-h200-review
+  name: moe-h200-review-d1
+  namespace: required-research-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      research.llm-d.ai/group: d1
+      research.llm-d.ai/run: moe-h200-review
+  serviceName: moe-h200-review-d1
+  template:
+    metadata:
+      annotations:
+        research.llm-d.ai/config-sha256: 3e80dabd6c376a9b1c2243bc048cbd935495772c6b6df6b7b512877b706c8755
+        research.llm-d.ai/qualification: NOT_EXECUTED
+      labels:
+        llm-d.ai/role: decode
+        research.llm-d.ai/e0-discovery: "true"
+        research.llm-d.ai/group: d1
+        research.llm-d.ai/run: moe-h200-review
+    spec:
+      containers:
+      - args:
+        - serve
+        - /models/next-fp8
+        - --served-model-name
+        - Qwen/Qwen3-Next-80B-A3B-Instruct-FP8
+        - --port
+        - "8200"
+        - --data-parallel-multi-port-external-lb
+        - --data-parallel-supervisor-port
+        - "8208"
+        - --tensor-parallel-size
+        - "1"
+        - --pipeline-parallel-size
+        - "1"
+        - --data-parallel-size
+        - "2"
+        - --data-parallel-size-local
+        - "2"
+        - --data-parallel-address
+        - 127.0.0.1
+        - --data-parallel-rpc-port
+        - "5555"
+        - --enable-expert-parallel
+        - --moe-backend
+        - deep_gemm
+        - --all2all-backend
+        - deepep_low_latency
+        - --dtype
+        - bfloat16
+        - --max-model-len
+        - "16384"
+        - --gpu-memory-utilization
+        - "0.8"
+        - --enable-prefix-caching
+        - --enable-chunked-prefill
+        - --async-scheduling
+        - --enable-eplb
+        - --scheduler-cls
+        - h200_research.native.ObserverAsyncScheduler
+        - --worker-cls
+        - h200_research.native.ObserverWorker
+        - --kv-transfer-config
+        - '{"kv_connector": "NixlConnector", "kv_role": "kv_consumer", "kv_load_failure_policy":
+          "fail"}'
+        - --enable-dbo
+        command:
+        - vllm
+        env:
+        - name: HOME
+          value: /scratch/home
+        - name: HF_HOME
+          value: /scratch/hf
+        - name: HF_HUB_OFFLINE
+          value: "1"
+        - name: TRITON_CACHE_DIR
+          value: /scratch/triton
+        - name: TORCHINDUCTOR_CACHE_DIR
+          value: /scratch/inductor
+        - name: CUDA_CACHE_PATH
+          value: /scratch/cuda
+        - name: VLLM_SSM_CONV_STATE_LAYOUT
+          value: DS
+        - name: VLLM_USE_DEEP_GEMM
+          value: "1"
+        - name: MOE_RESEARCH_GROUP
+          value: d1
+        - name: MOE_RESEARCH_RUN
+          value: moe-h200-review
+        - name: MOE_RESEARCH_CONFIG_SHA256
+          value: 3e80dabd6c376a9b1c2243bc048cbd935495772c6b6df6b7b512877b706c8755
+        - name: MOE_RESEARCH_OUTPUT
+          value: /evidence
+        - name: MOE_RESEARCH_MODE
+          value: diagnostic
+        - name: MOE_RESEARCH_MAX_EVENTS
+          value: "200000"
+        - name: MOE_RESEARCH_SAMPLE_EVERY
+          value: "32"
+        - name: VLLM_PLUGINS
+          value: h200_observation
+        - name: VLLM_USE_V2_MODEL_RUNNER
+          value: "0"
+        - name: MOE_RESEARCH_POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        - name: MOE_RESEARCH_POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: VLLM_NIXL_SIDE_CHANNEL_HOST
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: MOE_RESEARCH_CONTROL_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: token
+              name: required-observation-secret
+        - name: MOE_RESEARCH_NATIVE_CAPTURE
+          value: '{"enabled": true, "max_buffer_bytes": 536870912, "max_frames": 8,
+            "sample_rows": 32, "start_forward": 1}'
+        image: REQUIRED_RESEARCH_IMAGE_DIGEST
+        name: vllm
+        ports:
+        - containerPort: 8200
+          name: engine0
+        - containerPort: 8201
+          name: engine1
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8200
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: "1"
+            ephemeral-storage: 1Gi
+            memory: 1Gi
+            nvidia.com/gpu: 2
+          requests:
+            cpu: "1"
+            ephemeral-storage: 1Gi
+            memory: 1Gi
+            nvidia.com/gpu: 2
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - IPC_LOCK
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe:
+          failureThreshold: 180
+          httpGet:
+            path: /health
+            port: 8200
+          periodSeconds: 10
+        volumeMounts:
+        - mountPath: /models
+          name: model
+          readOnly: true
+        - mountPath: /scratch
+          name: scratch
+        - mountPath: /evidence
+          name: evidence
+        - mountPath: /dev/shm
+          name: shm
+      - args:
+        - --port=8000
+        - --model-server-port=8200
+        - --data-parallel-size=2
+        - --kv-connector=nixlv2
+        - --prefill-max-retries=0
+        image: REQUIRED_SIDECAR_IMAGE_DIGEST
+        name: routing-proxy
+        ports:
+        - containerPort: 8000
+          name: rank0
+        - containerPort: 8001
+          name: rank1
+        resources:
+          limits:
+            cpu: "1"
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+      hostIPC: false
+      hostNetwork: false
+      hostPID: false
+      nodeSelector:
+        kubernetes.io/hostname: REQUIRED_H200_NODE
+      schedulingGates:
+      - name: research.llm-d.ai/unresolved-inputs
+      serviceAccountName: required-service-account
+      terminationGracePeriodSeconds: 120
+      volumes:
+      - name: model
+        persistentVolumeClaim:
+          claimName: required-model-claim
+      - emptyDir: {}
+        name: scratch
+      - emptyDir: {}
+        name: evidence
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 1Gi
+        name: shm
+  updateStrategy:
+    type: OnDelete
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    llm-d.ai/role: decode
+    research.llm-d.ai/e0-discovery: "false"
+    research.llm-d.ai/group: d2
+    research.llm-d.ai/run: moe-h200-review
+  name: moe-h200-review-d2
+  namespace: required-research-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      research.llm-d.ai/group: d2
+      research.llm-d.ai/run: moe-h200-review
+  serviceName: moe-h200-review-d2
+  template:
+    metadata:
+      annotations:
+        research.llm-d.ai/config-sha256: 3e80dabd6c376a9b1c2243bc048cbd935495772c6b6df6b7b512877b706c8755
+        research.llm-d.ai/qualification: NOT_EXECUTED
+      labels:
+        llm-d.ai/role: decode
+        research.llm-d.ai/e0-discovery: "false"
+        research.llm-d.ai/group: d2
+        research.llm-d.ai/run: moe-h200-review
+    spec:
+      containers:
+      - args:
+        - serve
+        - /models/next-fp8
+        - --served-model-name
+        - Qwen/Qwen3-Next-80B-A3B-Instruct-FP8
+        - --port
+        - "8200"
+        - --data-parallel-multi-port-external-lb
+        - --data-parallel-supervisor-port
+        - "8208"
+        - --tensor-parallel-size
+        - "1"
+        - --pipeline-parallel-size
+        - "1"
+        - --data-parallel-size
+        - "2"
+        - --data-parallel-size-local
+        - "2"
+        - --data-parallel-address
+        - 127.0.0.1
+        - --data-parallel-rpc-port
+        - "5555"
+        - --enable-expert-parallel
+        - --moe-backend
+        - deep_gemm
+        - --all2all-backend
+        - deepep_low_latency
+        - --dtype
+        - bfloat16
+        - --max-model-len
+        - "16384"
+        - --gpu-memory-utilization
+        - "0.8"
+        - --enable-prefix-caching
+        - --enable-chunked-prefill
+        - --async-scheduling
+        - --enable-eplb
+        - --scheduler-cls
+        - h200_research.native.ObserverAsyncScheduler
+        - --worker-cls
+        - h200_research.native.ObserverWorker
+        - --kv-transfer-config
+        - '{"kv_connector": "NixlConnector", "kv_role": "kv_consumer", "kv_load_failure_policy":
+          "fail"}'
+        - --enable-dbo
+        command:
+        - vllm
+        env:
+        - name: HOME
+          value: /scratch/home
+        - name: HF_HOME
+          value: /scratch/hf
+        - name: HF_HUB_OFFLINE
+          value: "1"
+        - name: TRITON_CACHE_DIR
+          value: /scratch/triton
+        - name: TORCHINDUCTOR_CACHE_DIR
+          value: /scratch/inductor
+        - name: CUDA_CACHE_PATH
+          value: /scratch/cuda
+        - name: VLLM_SSM_CONV_STATE_LAYOUT
+          value: DS
+        - name: VLLM_USE_DEEP_GEMM
+          value: "1"
+        - name: MOE_RESEARCH_GROUP
+          value: d2
+        - name: MOE_RESEARCH_RUN
+          value: moe-h200-review
+        - name: MOE_RESEARCH_CONFIG_SHA256
+          value: 3e80dabd6c376a9b1c2243bc048cbd935495772c6b6df6b7b512877b706c8755
+        - name: MOE_RESEARCH_OUTPUT
+          value: /evidence
+        - name: MOE_RESEARCH_MODE
+          value: diagnostic
+        - name: MOE_RESEARCH_MAX_EVENTS
+          value: "200000"
+        - name: MOE_RESEARCH_SAMPLE_EVERY
+          value: "32"
+        - name: VLLM_PLUGINS
+          value: h200_observation
+        - name: VLLM_USE_V2_MODEL_RUNNER
+          value: "0"
+        - name: MOE_RESEARCH_POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        - name: MOE_RESEARCH_POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: VLLM_NIXL_SIDE_CHANNEL_HOST
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: MOE_RESEARCH_CONTROL_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: token
+              name: required-observation-secret
+        - name: MOE_RESEARCH_NATIVE_CAPTURE
+          value: '{"enabled": true, "max_buffer_bytes": 536870912, "max_frames": 8,
+            "sample_rows": 32, "start_forward": 1}'
+        image: REQUIRED_RESEARCH_IMAGE_DIGEST
+        name: vllm
+        ports:
+        - containerPort: 8200
+          name: engine0
+        - containerPort: 8201
+          name: engine1
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8200
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: "1"
+            ephemeral-storage: 1Gi
+            memory: 1Gi
+            nvidia.com/gpu: 2
+          requests:
+            cpu: "1"
+            ephemeral-storage: 1Gi
+            memory: 1Gi
+            nvidia.com/gpu: 2
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - IPC_LOCK
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe:
+          failureThreshold: 180
+          httpGet:
+            path: /health
+            port: 8200
+          periodSeconds: 10
+        volumeMounts:
+        - mountPath: /models
+          name: model
+          readOnly: true
+        - mountPath: /scratch
+          name: scratch
+        - mountPath: /evidence
+          name: evidence
+        - mountPath: /dev/shm
+          name: shm
+      - args:
+        - --port=8000
+        - --model-server-port=8200
+        - --data-parallel-size=2
+        - --kv-connector=nixlv2
+        - --prefill-max-retries=0
+        image: REQUIRED_SIDECAR_IMAGE_DIGEST
+        name: routing-proxy
+        ports:
+        - containerPort: 8000
+          name: rank0
+        - containerPort: 8001
+          name: rank1
+        resources:
+          limits:
+            cpu: "1"
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+      hostIPC: false
+      hostNetwork: false
+      hostPID: false
+      nodeSelector:
+        kubernetes.io/hostname: REQUIRED_H200_NODE
+      schedulingGates:
+      - name: research.llm-d.ai/unresolved-inputs
+      serviceAccountName: required-service-account
+      terminationGracePeriodSeconds: 120
+      volumes:
+      - name: model
+        persistentVolumeClaim:
+          claimName: required-model-claim
+      - emptyDir: {}
+        name: scratch
+      - emptyDir: {}
+        name: evidence
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 1Gi
+        name: shm
+  updateStrategy:
+    type: OnDelete
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    llm-d.ai/role: prefill
+    research.llm-d.ai/e0-discovery: "true"
+    research.llm-d.ai/group: p
+    research.llm-d.ai/run: moe-h200-review
+  name: moe-h200-review-p
+  namespace: required-research-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      research.llm-d.ai/group: p
+      research.llm-d.ai/run: moe-h200-review
+  serviceName: moe-h200-review-p
+  template:
+    metadata:
+      annotations:
+        research.llm-d.ai/config-sha256: 3e80dabd6c376a9b1c2243bc048cbd935495772c6b6df6b7b512877b706c8755
+        research.llm-d.ai/qualification: NOT_EXECUTED
+      labels:
+        llm-d.ai/role: prefill
+        research.llm-d.ai/e0-discovery: "true"
+        research.llm-d.ai/group: p
+        research.llm-d.ai/run: moe-h200-review
+    spec:
+      containers:
+      - args:
+        - serve
+        - /models/next-fp8
+        - --served-model-name
+        - Qwen/Qwen3-Next-80B-A3B-Instruct-FP8
+        - --port
+        - "8000"
+        - --data-parallel-multi-port-external-lb
+        - --data-parallel-supervisor-port
+        - "8008"
+        - --tensor-parallel-size
+        - "1"
+        - --pipeline-parallel-size
+        - "1"
+        - --data-parallel-size
+        - "2"
+        - --data-parallel-size-local
+        - "2"
+        - --data-parallel-address
+        - 127.0.0.1
+        - --data-parallel-rpc-port
+        - "5555"
+        - --enable-expert-parallel
+        - --moe-backend
+        - deep_gemm
+        - --all2all-backend
+        - deepep_high_throughput
+        - --dtype
+        - bfloat16
+        - --max-model-len
+        - "16384"
+        - --gpu-memory-utilization
+        - "0.8"
+        - --enable-prefix-caching
+        - --enable-chunked-prefill
+        - --async-scheduling
+        - --enable-eplb
+        - --scheduler-cls
+        - h200_research.native.ObserverAsyncScheduler
+        - --worker-cls
+        - h200_research.native.ObserverWorker
+        - --kv-transfer-config
+        - '{"kv_connector": "NixlConnector", "kv_role": "kv_producer", "kv_load_failure_policy":
+          "fail"}'
+        command:
+        - vllm
+        env:
+        - name: HOME
+          value: /scratch/home
+        - name: HF_HOME
+          value: /scratch/hf
+        - name: HF_HUB_OFFLINE
+          value: "1"
+        - name: TRITON_CACHE_DIR
+          value: /scratch/triton
+        - name: TORCHINDUCTOR_CACHE_DIR
+          value: /scratch/inductor
+        - name: CUDA_CACHE_PATH
+          value: /scratch/cuda
+        - name: VLLM_SSM_CONV_STATE_LAYOUT
+          value: DS
+        - name: VLLM_USE_DEEP_GEMM
+          value: "1"
+        - name: MOE_RESEARCH_GROUP
+          value: p
+        - name: MOE_RESEARCH_RUN
+          value: moe-h200-review
+        - name: MOE_RESEARCH_CONFIG_SHA256
+          value: 3e80dabd6c376a9b1c2243bc048cbd935495772c6b6df6b7b512877b706c8755
+        - name: MOE_RESEARCH_OUTPUT
+          value: /evidence
+        - name: MOE_RESEARCH_MODE
+          value: diagnostic
+        - name: MOE_RESEARCH_MAX_EVENTS
+          value: "200000"
+        - name: MOE_RESEARCH_SAMPLE_EVERY
+          value: "32"
+        - name: VLLM_PLUGINS
+          value: h200_observation
+        - name: MOE_RESEARCH_POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        - name: MOE_RESEARCH_POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: VLLM_NIXL_SIDE_CHANNEL_HOST
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: MOE_RESEARCH_CONTROL_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: token
+              name: required-observation-secret
+        - name: MOE_RESEARCH_NATIVE_CAPTURE
+          value: '{"enabled": true, "max_buffer_bytes": 536870912, "max_frames": 8,
+            "sample_rows": 32, "start_forward": 1}'
+        image: REQUIRED_RESEARCH_IMAGE_DIGEST
+        name: vllm
+        ports:
+        - containerPort: 8000
+          name: engine0
+        - containerPort: 8001
+          name: engine1
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: "1"
+            ephemeral-storage: 1Gi
+            memory: 1Gi
+            nvidia.com/gpu: 2
+          requests:
+            cpu: "1"
+            ephemeral-storage: 1Gi
+            memory: 1Gi
+            nvidia.com/gpu: 2
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add:
+            - IPC_LOCK
+            drop:
+            - ALL
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe:
+          failureThreshold: 180
+          httpGet:
+            path: /health
+            port: 8000
+          periodSeconds: 10
+        volumeMounts:
+        - mountPath: /models
+          name: model
+          readOnly: true
+        - mountPath: /scratch
+          name: scratch
+        - mountPath: /evidence
+          name: evidence
+        - mountPath: /dev/shm
+          name: shm
+      hostIPC: false
+      hostNetwork: false
+      hostPID: false
+      nodeSelector:
+        kubernetes.io/hostname: REQUIRED_H200_NODE
+      schedulingGates:
+      - name: research.llm-d.ai/unresolved-inputs
+      serviceAccountName: required-service-account
+      terminationGracePeriodSeconds: 120
+      volumes:
+      - name: model
+        persistentVolumeClaim:
+          claimName: required-model-claim
+      - emptyDir: {}
+        name: scratch
+      - emptyDir: {}
+        name: evidence
+      - emptyDir:
+          medium: Memory
+          sizeLimit: 1Gi
+        name: shm
+  updateStrategy:
+    type: OnDelete
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  labels:
+    research.llm-d.ai/run: moe-h200-review
+  name: moe-h200-review
+  namespace: required-research-namespace
+spec:
+  gatewayClassName: required-gateway-class
+  listeners:
+  - name: http
+    port: 80
+    protocol: HTTP
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  labels:
+    research.llm-d.ai/run: moe-h200-review
+  name: moe-h200-review
+  namespace: required-research-namespace
+spec:
+  parentRefs:
+  - name: moe-h200-review
+    sectionName: http
+  rules:
+  - backendRefs:
+    - group: inference.networking.k8s.io
+      kind: InferencePool
+      name: moe-h200-review
+    matches:
+    - path:
+        type: PathPrefix
+        value: /v1
+---
+apiVersion: inference.networking.k8s.io/v1
+kind: InferencePool
+metadata:
+  labels:
+    research.llm-d.ai/run: moe-h200-review
+  name: moe-h200-review
+  namespace: required-research-namespace
+spec:
+  endpointPickerRef:
+    failureMode: FailClose
+    kind: Service
+    name: moe-h200-review-epp
+    port:
+      number: 9002
+  selector:
+    matchLabels:
+      research.llm-d.ai/e0-discovery: "true"
+      research.llm-d.ai/run: moe-h200-review
+  targetPorts:
+  - number: 8000
+  - number: 8001

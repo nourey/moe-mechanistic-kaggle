@@ -1,0 +1,44 @@
+{
+  "scope": "CPU/source/static only; no container build, GPU or cluster execution",
+  "base_research_commit": "eb1952f2c6932cd8aebf5d290627e2a37b627e82",
+  "vllm_revision": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
+  "native_source_fixture_env": {
+    "VLLM_SOURCE_DIR": "/Users/ayberk/dev/vllm"
+  },
+  "native_apply_check": {
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "/Users/ayberk/dev/moe-mechanistic-kaggle/deploy/openshift/h200/image/patches/native-observation.patch"
+    ],
+    "cwd": "/Users/ayberk/dev/vllm",
+    "exit_code": 0
+  },
+  "image_context": {
+    "argv": [
+      "/private/tmp/moe-h200-render314/bin/python",
+      "deploy/openshift/h200/image/build_context.py",
+      "--runtime-lock",
+      "deploy/openshift/h200/runtime.lock.json",
+      "--native-patch",
+      "deploy/openshift/h200/image/patches/native-observation.patch",
+      "--native-manifest",
+      "deploy/openshift/h200/image/patches/manifest.json",
+      "--output",
+      "/Users/ayberk/.codex/visualizations/2026/10/29/01a1889a-6f18-73c1-b09b-01f7a2241cbf/h200-native-observation-20261129/image-context"
+    ],
+    "exit_code": 0,
+    "input_count": 28,
+    "all_hashes_verified": true,
+    "manifest_sha256": "1e78c5186af46b7d449f2e5fd02701a8c44a6a0f12397e751f5360ca3bcd2269"
+  },
+  "legacy_files_preserved": 13,
+  "native_core_producer_files_preserved": 7,
+  "python_tests": {
+    "passed": 235,
+    "failed": 0,
+    "skipped": 0
+  },
+  "new_tests_vs_eb1952f": 59
+}

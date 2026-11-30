@@ -33,6 +33,8 @@ def main(argv=None):
     p = sub.add_parser("qualify-pairs"); p.add_argument("--config", required=True); p.add_argument("--authorization", required=True); p.add_argument("--endpoints", required=True); p.add_argument("--corpus", required=True); p.add_argument("--output", required=True)
     p = sub.add_parser("analyze"); p.add_argument("--run", required=True); p.add_argument("--slo", required=True); p.add_argument("--native", nargs="*", default=[])
     p = sub.add_parser("qualification-report"); p.add_argument("--config", required=True); p.add_argument("--pairs", required=True); p.add_argument("--native", nargs="+", required=True); p.add_argument("--runtime", nargs="+", required=True); p.add_argument("--output", required=True)
+    p = sub.add_parser("check-native-capture"); p.add_argument("--frames", nargs="+", required=True); p.add_argument("--native", nargs="+", required=True); p.add_argument("--output", required=True)
+    p = sub.add_parser("qualify-observation"); p.add_argument("--config", required=True); p.add_argument("--trace", required=True); p.add_argument("--authorization", required=True); p.add_argument("--output", required=True)
     p = sub.add_parser("pack"); p.add_argument("--root", required=True)
     p = sub.add_parser("cleanup-plan"); p.add_argument("--config", required=True); p.add_argument("--objects", required=True); p.add_argument("--output", required=True)
     args = parser.parse_args(argv)
@@ -107,6 +109,21 @@ def main(argv=None):
         from .analysis import read_jsonl, qualification
         result = qualification(config, read(args.pairs), [r for p in args.native for r in read_jsonl(p)], [read(p) for p in args.runtime])
         write(args.output, result)
+    elif args.command == "check-native-capture":
+        from .native_qualification import analyze_bundle
+        from .analysis import read_jsonl
+        result = analyze_bundle([read(p) for p in args.frames], [r for p in args.native for r in read_jsonl(p)])
+        write(args.output, result)
+    elif args.command == "qualify-observation":
+        from .replay import replay
+        from .workload import validate
+        validate_config(config, deployable=True)
+        authorization(args.authorization, config, "native-observation-qualification")
+        trace = validate(read(args.trace))
+        require(len(trace["arrivals"]) <= 128 and trace["duration_ns"] <= 120 * 10**9,
+                "qualification-only request/time bound exceeded; not an E0 discovery bypass")
+        result = {"scope": "BOUNDED_OBSERVER_QUALIFICATION_NOT_E0_DISCOVERY",
+                  "client_events": len(asyncio.run(replay(config, trace, args.output)))}
     elif args.command == "collect":
         from .operations import collect
         result = collect(config, args.output)

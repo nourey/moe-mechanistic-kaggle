@@ -38,6 +38,8 @@ def main():
     tracked = subprocess.check_output(["git", "ls-files", "tests"], cwd=root, text=True).splitlines()
     modules = [p[:-3].replace("/", ".") for p in tracked if Path(p).name.startswith("test_") and p.endswith(".py")]
     modules += ["tests.test_h200_contract", "tests.test_h200_workload", "tests.test_h200_native"]
+    modules += ["tests.test_h200_build", "tests.test_native_capture_contract", "tests.test_native_lifecycle",
+                "tests.test_native_qualification", "tests.test_native_snapshot", "tests.test_native_source_patch"]
     modules = list(dict.fromkeys(modules))
     run("tests", [sys.executable, "-m", "unittest", "-v", *modules])
     run("compile", [sys.executable, "-m", "compileall", "-q", "h200_research", "deploy/openshift/h200/validate_offline.py"])

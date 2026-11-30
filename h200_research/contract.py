@@ -80,6 +80,12 @@ def validate_config(config, *, deployable=False):
     require(r["max_model_len"] > 0, "explicit bounded context required")
     require(config["observer"]["mode"] in ("reference", "diagnostic"), "invalid observer mode")
     require(config["observer"]["max_events"] > 0, "bounded observation required")
+    capture = config["observer"].get("native_capture", {"enabled": False})
+    require(isinstance(capture, dict) and isinstance(capture.get("enabled"), bool), "explicit native capture opt-in required")
+    if capture["enabled"]:
+        for name in ("sample_rows", "max_frames", "max_buffer_bytes", "start_forward"):
+            require(isinstance(capture.get(name), int) and not isinstance(capture[name], bool) and capture[name] > 0,
+                    "invalid bounded native capture " + name)
     require(config["safety"]["max_inflight"] > 0 and config["safety"]["max_requests"] > 0,
             "bounded client population required")
     require(config["safety"]["request_timeout_seconds"] > 0, "request timeout required")
@@ -119,6 +125,11 @@ def validate_config(config, *, deployable=False):
     for key in ("ucx_build_id", "image_build_receipt_sha256"):
         if not config["build"].get(key):
             missing.append("build." + key)
+    if capture["enabled"] and not config["build"].get("native_patch_sha256"):
+        missing.append("build.native_patch_sha256")
+    if config["build"].get("native_patch_sha256"):
+        require(re.fullmatch(r"[0-9a-f]{64}", config["build"]["native_patch_sha256"]),
+                "invalid native patch hash")
     require(config["network"]["ucx_tls"] is None,
             "UCX_TLS is not guessed; qualify backend selection before overriding")
     if config["network"].get("rdma_resource"):

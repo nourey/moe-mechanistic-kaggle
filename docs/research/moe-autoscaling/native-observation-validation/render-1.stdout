@@ -1,0 +1,36 @@
+{
+  "status": "NON_DEPLOYABLE",
+  "missing": [
+    "namespace",
+    "images.research",
+    "images.sidecar",
+    "images.epp",
+    "images.benchmark",
+    "nodes.primary",
+    "storage.model_claim",
+    "storage.model_manifest_sha256",
+    "site.service_account",
+    "site.scc_name",
+    "site.gateway_class",
+    "site.gateway_endpoint",
+    "site.profiling_policy",
+    "site.transport_qualification",
+    "site.observation_secret",
+    "resources.cpu",
+    "resources.memory",
+    "resources.shm",
+    "resources.ephemeral_storage",
+    "build.ucx_build_id",
+    "build.image_build_receipt_sha256",
+    "build.native_patch_sha256"
+  ],
+  "config_sha256": "18d7b79558a434568c16187fe6a506f23a5887d95732b456d6851643c5e53e0a",
+  "groups": [
+    "p",
+    "d1"
+  ],
+  "requested_gpus": 4,
+  "nodes_required": 1,
+  "node_granular_reservation_gpus": 4,
+  "physical_qualification": "NOT_EXECUTED"
+}

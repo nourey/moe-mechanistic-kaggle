@@ -29,11 +29,15 @@ class SchedulerBoundaryTests(unittest.TestCase):
                         blocks.pop(request.request_id)
                         return "native-result"
                     self.kv_cache_manager = types.SimpleNamespace(allocate_slots=allocate, free=free,
-                        get_block_ids=lambda rid: blocks.get(rid, ([],)))
+                        get_block_ids=lambda rid: blocks.get(rid, ([],)),
+                        kv_cache_config=types.SimpleNamespace(kv_cache_groups=[types.SimpleNamespace(
+                            layer_names=["model.layers.1"], kv_cache_spec=types.SimpleNamespace(
+                                block_size=16, shapes=((2, 3),), dtypes=("float32",)),
+                            enable_kv_transfer=True, host_resident=False)]))
             class Observed(SchedulerObservationMixin, Base):
                 pass
             scheduler = Observed()
-            self.assertIs(scheduler.kv_cache_manager.allocate_slots(req, 2), allocation)
+            self.assertIs(scheduler.kv_cache_manager.allocate_slots(req, 2, num_external_computed_tokens=32), allocation)
             self.assertIsNone(scheduler.kv_cache_manager.allocate_slots(req, 20))
             self.assertEqual(scheduler.kv_cache_manager.free(req), "native-result")
             self.assertIs(calls[0][0], req)
@@ -41,6 +45,12 @@ class SchedulerBoundaryTests(unittest.TestCase):
             events = [json.loads(x) for x in Path(receipt["file"]).read_text().splitlines()]
             self.assertEqual([e["accepted"] for e in events if e["event"] == "allocation_return"], [True, False])
             self.assertEqual(next(e for e in events if e["event"] == "request_release")["after_blocks"], [[]])
+            layout = next(e for e in events if e["event"] == "native_cache_group_layout")["cache_groups"][0]
+            self.assertEqual(layout["cache_group_index"], 0)
+            self.assertEqual(layout["state_shapes"], [[2, 3]])
+            inputs = next(e for e in events if e["event"] == "allocation_return")["allocation_inputs"]
+            self.assertEqual(inputs["num_external_computed_tokens"], 32)
+            self.assertIsNone(inputs["num_lookahead_tokens"])
 
     def test_actual_input_batch_order_overrides_grant_dict_order(self):
         seen = []

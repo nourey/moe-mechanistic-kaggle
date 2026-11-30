@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "exit_code": 2,
+  "scope": "full strict check includes verbatim patch and logs; intentional unified-diff context blank lines are reported as trailing spaces; raw benchmark stderr EOF is preserved; test EOF is corrected separately"
+}

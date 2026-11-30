@@ -1,0 +1,98 @@
+/private/tmp/moe-h200-render314/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_single_callback_preserves_exact_return_without_early_invocation (tests.test_native_lifecycle.CallbackTransparencyTests.test_single_callback_preserves_exact_return_without_early_invocation) ... ERROR
+test_tuple_callbacks_keep_original_owner_and_late_executing_ubatch (tests.test_native_lifecycle.CallbackTransparencyTests.test_tuple_callbacks_keep_original_owner_and_late_executing_ubatch) ... ERROR
+test_pending_map_is_query_only_and_never_copied_before_event_completion (tests.test_native_lifecycle.EPLBDrainTests.test_pending_map_is_query_only_and_never_copied_before_event_completion) ... ok
+test_installed_completion_preserves_failed_receipts_outside_success_candidates (tests.test_native_lifecycle.NixlLifecycleTests.test_installed_completion_preserves_failed_receipts_outside_success_candidates) ... ok
+test_telemetry_source_ids_and_handle_generation_replay_deduplication (tests.test_native_lifecycle.NixlLifecycleTests.test_telemetry_source_ids_and_handle_generation_replay_deduplication) ... ok
+test_publication_and_consumption_are_distinct_with_before_after_and_failed_context (tests.test_native_lifecycle.SchedulerTransferTests.test_publication_and_consumption_are_distinct_with_before_after_and_failed_context) ... ok
+test_inactive_replica_is_rejected_as_stale_placement (tests.test_native_capture_contract.PlacementContracts.test_inactive_replica_is_rejected_as_stale_placement) ... ok
+test_local_rank_rows_are_dense_but_independent_of_logical_expert_ids (tests.test_native_capture_contract.PlacementContracts.test_local_rank_rows_are_dense_but_independent_of_logical_expert_ids) ... ok
+test_slot_outside_this_rank_ownership_table_is_rejected (tests.test_native_capture_contract.PlacementContracts.test_slot_outside_this_rank_ownership_table_is_rejected) ... ok
+test_top_k_shape_mismatch_is_rejected (tests.test_native_capture_contract.PlacementContracts.test_top_k_shape_mismatch_is_rejected) ... ok
+test_valid_active_replicas_count_only_slots_owned_by_this_rank (tests.test_native_capture_contract.PlacementContracts.test_valid_active_replicas_count_only_slots_owned_by_this_rank) ... ok
+test_capacity_is_bounded_and_completed_slot_is_not_reused (tests.test_native_capture_contract.ReadySlotContracts.test_capacity_is_bounded_and_completed_slot_is_not_reused) ... ok
+test_invalid_slot_bound_is_rejected (tests.test_native_capture_contract.ReadySlotContracts.test_invalid_slot_bound_is_rejected) ... ok
+test_readiness_uses_query_only_and_skips_published_frames (tests.test_native_capture_contract.ReadySlotContracts.test_readiness_uses_query_only_and_skips_published_frames) ... ok
+test_failed_only_and_duplicate_receipts_never_create_success (tests.test_native_capture_contract.ReceiveOutcomeContracts.test_failed_only_and_duplicate_receipts_never_create_success) ... ok
+test_failed_receipt_remains_evidence_but_is_not_a_success_candidate (tests.test_native_capture_contract.ReceiveOutcomeContracts.test_failed_receipt_remains_evidence_but_is_not_a_success_candidate) ... ok
+test_duplicate_request_owner_is_rejected_before_rows_are_made (tests.test_native_capture_contract.TokenRowContracts.test_duplicate_request_owner_is_rejected_before_rows_are_made) ... ok
+test_negative_native_row_inputs_are_rejected (tests.test_native_capture_contract.TokenRowContracts.test_negative_native_row_inputs_are_rejected) ... ok
+test_parallel_native_vectors_must_have_equal_lengths (tests.test_native_capture_contract.TokenRowContracts.test_parallel_native_vectors_must_have_equal_lengths) ... ok
+test_rows_keep_request_identity_frontier_and_phase_across_requests (tests.test_native_capture_contract.TokenRowContracts.test_rows_keep_request_identity_frontier_and_phase_across_requests) ... ok
+test_descriptor_carries_only_declared_frame_identity_and_stable_digest (tests.test_native_capture_contract.UBatchContracts.test_descriptor_carries_only_declared_frame_identity_and_stable_digest) ... ok
+test_descriptor_rejects_missing_transported_submission_identity (tests.test_native_capture_contract.UBatchContracts.test_descriptor_rejects_missing_transported_submission_identity) ... ok
+test_invalid_slice_and_unsupported_sampling_bound_are_rejected (tests.test_native_capture_contract.UBatchContracts.test_invalid_slice_and_unsupported_sampling_bound_are_rejected) ... ok
+test_missing_actual_row_between_ubatches_is_rejected (tests.test_native_capture_contract.UBatchContracts.test_missing_actual_row_between_ubatches_is_rejected) ... ok
+test_overlapping_ubatch_membership_is_rejected (tests.test_native_capture_contract.UBatchContracts.test_overlapping_ubatch_membership_is_rejected) ... ok
+test_split_inside_request_and_padding_preserves_actual_row_ownership (tests.test_native_capture_contract.UBatchContracts.test_split_inside_request_and_padding_preserves_actual_row_ownership) ... ok
+test_disconnected_engine_returns_bounded_unavailability (tests.test_h200_native.EndpointTests.test_disconnected_engine_returns_bounded_unavailability) ... ok
+test_missing_credential_fails_initialization (tests.test_h200_native.EndpointTests.test_missing_credential_fails_initialization) ... ok
+test_only_fixed_nonclosing_snapshot_rpc_is_called (tests.test_h200_native.EndpointTests.test_only_fixed_nonclosing_snapshot_rpc_is_called) ... ok
+test_unauthorized_and_arbitrary_rpc_body_are_denied (tests.test_h200_native.EndpointTests.test_unauthorized_and_arbitrary_rpc_body_are_denied) ... ok
+test_actual_input_batch_order_overrides_grant_dict_order (tests.test_h200_native.SchedulerBoundaryTests.test_actual_input_batch_order_overrides_grant_dict_order) ... ok
+test_allocation_refusal_and_free_preserve_native_objects (tests.test_h200_native.SchedulerBoundaryTests.test_allocation_refusal_and_free_preserve_native_objects) ... ok
+test_context_seal_hashes_every_staged_file_except_itself (tests.test_h200_build.H200BuildTests.test_context_seal_hashes_every_staged_file_except_itself) ... ERROR
+test_dockerfile_is_network_closed_and_manifest_bound (tests.test_h200_build.H200BuildTests.test_dockerfile_is_network_closed_and_manifest_bound) ... ok
+test_hash_verified_patch_applies_without_git (tests.test_h200_build.H200BuildTests.test_hash_verified_patch_applies_without_git) ... ok
+test_plugin_staging_rejects_symlinks_and_excludes_cache (tests.test_h200_build.H200BuildTests.test_plugin_staging_rejects_symlinks_and_excludes_cache) ... ERROR
+test_rejects_unpinned_installed_file_before_write (tests.test_h200_build.H200BuildTests.test_rejects_unpinned_installed_file_before_write) ... ok
+
+======================================================================
+ERROR: test_single_callback_preserves_exact_return_without_early_invocation (tests.test_native_lifecycle.CallbackTransparencyTests.test_single_callback_preserves_exact_return_without_early_invocation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ayberk/dev/moe-mechanistic-kaggle/tests/test_native_lifecycle.py", line 105, in test_single_callback_preserves_exact_return_without_early_invocation
+    self.assertIs(wrapped("x", flag=True), marker)
+                  ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/ayberk/dev/moe-mechanistic-kaggle/h200_research/native_lifecycle.py", line 18, in called
+    emit("native_dependency_callback", owner=deepcopy(owner), callback=index,
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         executing_ubatch=current_ubatch(), boundary="HOST_CALLBACK_ENTER_NOT_GPU_DONE")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: list.append() takes no keyword arguments
+
+======================================================================
+ERROR: test_tuple_callbacks_keep_original_owner_and_late_executing_ubatch (tests.test_native_lifecycle.CallbackTransparencyTests.test_tuple_callbacks_keep_original_owner_and_late_executing_ubatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ayberk/dev/moe-mechanistic-kaggle/tests/test_native_lifecycle.py", line 86, in test_tuple_callbacks_keep_original_owner_and_late_executing_ubatch
+    self.assertEqual(wrapped[0](3, scale=4), {"exact": 12})
+                     ~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/ayberk/dev/moe-mechanistic-kaggle/h200_research/native_lifecycle.py", line 18, in called
+    emit("native_dependency_callback", owner=deepcopy(owner), callback=index,
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         executing_ubatch=current_ubatch(), boundary="HOST_CALLBACK_ENTER_NOT_GPU_DONE")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: list.append() takes no keyword arguments
+
+======================================================================
+ERROR: test_context_seal_hashes_every_staged_file_except_itself (tests.test_h200_build.H200BuildTests.test_context_seal_hashes_every_staged_file_except_itself)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ayberk/dev/moe-mechanistic-kaggle/tests/test_h200_build.py", line 75, in test_context_seal_hashes_every_staged_file_except_itself
+    build_spec.loader.exec_module(build)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 763, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/ayberk/dev/moe-mechanistic-kaggle/deploy/openshift/h200/image/build_context.py", line 13, in <module>
+    from apply_native_patch import load_json, parse_patch, receipts
+ModuleNotFoundError: No module named 'apply_native_patch'
+
+======================================================================
+ERROR: test_plugin_staging_rejects_symlinks_and_excludes_cache (tests.test_h200_build.H200BuildTests.test_plugin_staging_rejects_symlinks_and_excludes_cache)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ayberk/dev/moe-mechanistic-kaggle/tests/test_h200_build.py", line 57, in test_plugin_staging_rejects_symlinks_and_excludes_cache
+    build_spec.loader.exec_module(build)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 763, in exec_module
+  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
+  File "/Users/ayberk/dev/moe-mechanistic-kaggle/deploy/openshift/h200/image/build_context.py", line 13, in <module>
+    from apply_native_patch import load_json, parse_patch, receipts
+ModuleNotFoundError: No module named 'apply_native_patch'
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.024s
+
+FAILED (errors=4)

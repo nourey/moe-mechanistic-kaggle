@@ -1,0 +1,5 @@
+2026-11-30: The initial receipt assembly copied the completed logs and wrote
+CHECKPOINT.json, then its local-link assertion failed because the new validation
+README.md had not yet been created. No tests, source patch or earlier evidence
+were modified by this failure. The README was added before the final link/hash
+verification. The tool traceback remains in the conversation transcript.

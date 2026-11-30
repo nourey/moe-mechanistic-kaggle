@@ -62,3 +62,18 @@ For each result, append the run/attempt, configuration and source identity, arti
 hash/path, observed scope, failed attempts, unknowns, interpretation and next action.
 Keep this table synchronized with the evidence and decision registers. A forecast
 or approved plan does not change execution status. Do not update archived originals.
+
+## 2026-11-30 — native observation checkpoint
+
+| Area | Updated scope |
+|---|---|
+| Active infrastructure | H200/OpenShift, four-GPU Stage 1 and six active/eight possibly reserved Stage 2; R11 supersedes historical H100 allocation |
+| Native observation | Implemented V1 standalone capturer, two-ubatch identity, effective expert maps, EPLB/FP8/shared/dependency and hybrid-state hooks; CPU/source tests only |
+| Immutable build | Minimal context assembled and hashed locally; strict native patch pre/post hashes; image build, native imports, derived digest and SBOM not executed |
+| Physical qualification | No H200/GPU/cluster execution; next action is reviewed Linux image build/site inputs then bounded Q0–Q5 observation qualification |
+| Full E0-A/B discovery | Code/calendar retained, not executed; physical mechanism and observer-perturbation gates remain |
+| Approval | M1-002 IN_PROGRESS; M1-007 physical Q unexecuted; G0 NOT_ACCEPTED; no SLO/FD-001/spending approval |
+
+Evidence: [native validation receipts](native-observation-validation/README.md).
+Commands and explicit unknowns: [native qualification](NATIVE_OBSERVATION_QUALIFICATION.md).
+No historical OLMoE/Hosted/Real result or unresolved ~300 ms finding is replaced.

@@ -5,6 +5,13 @@ Do not run the cluster/GPU commands below until the owner reviews them, the
 administrator supplies the site inputs and an allocation/budget is explicitly approved.
 The checked-in example cannot pass final validation or schedule GPU Pods.
 
+**2026-11-30 supplement:** bounded native observation producers and an isolated
+11-file vLLM patch are now implemented and CPU-checked. The former missing producer
+is no longer only a source opportunity. Actual H200 graph/DBO/EPLB/FP8/hybrid
+correspondence remains unqualified. Use the exact
+[native qualification sequence](../../../docs/research/moe-autoscaling/NATIVE_OBSERVATION_QUALIFICATION.md)
+before full E0 discovery. Earlier `eb1952f` validation remains historical evidence.
+
 ## Selected physical regime
 
 Primary: `Qwen/Qwen3-Next-80B-A3B-Instruct-FP8`, revision
@@ -77,14 +84,19 @@ there is no new CI or autoscaler. Full CLI run/teardown was not executed locally
 Only after approval, on a trusted Linux image builder (not this task):
 
 ```bash
-docker build --platform linux/amd64 -f deploy/openshift/h200/image/Dockerfile -t REVIEWED_REGISTRY/research:REVIEWED_TAG .
+/approved/python deploy/openshift/h200/image/build_context.py --runtime-lock deploy/openshift/h200/runtime.lock.json --native-patch deploy/openshift/h200/image/patches/native-observation.patch --native-manifest deploy/openshift/h200/image/patches/manifest.json --output /approved/h200-image-context
+docker build --network=none --platform linux/amd64 -t REVIEWED_REGISTRY/research:REVIEWED_TAG /approved/h200-image-context
 # Record pushed immutable digest, SBOM, wheel/source hashes, UCX build and plugin source hashes.
 # Do not use the tag in config.json; enter the immutable digest after review.
 ```
 
-The image installs only this isolated observation package over the pinned base,
-not unrelated dirty OLMoE/Qwen adapters. Constructors do not download dependencies.
-An actual image-native test/import/CLI check remains required.
+The image hash-verifies/applies the isolated native observation patch and installs
+only this observation package over the pinned base, excluding unrelated dirty
+OLMoE/Qwen adapters. Installed source hashes are checked again before model load.
+Use [the sealed build/receipt procedure](image/BUILDING.md); constructors do not
+download dependencies. Actual image-native imports/CLI and optional native kernel
+availability remain unverified. A build failure must not be repaired by a latest
+package substitution or disabled optimization.
 
 ## Administrator inputs and storage
 
