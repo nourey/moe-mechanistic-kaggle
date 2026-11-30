@@ -77,3 +77,14 @@ or approved plan does not change execution status. Do not update archived origin
 Evidence: [native validation receipts](native-observation-validation/README.md).
 Commands and explicit unknowns: [native qualification](NATIVE_OBSERVATION_QUALIFICATION.md).
 No historical OLMoE/Hosted/Real result or unresolved ~300 ms finding is replaced.
+
+## 2026-11-30 — four-H200 external operator handoff
+
+The [operator quick start](../../../deploy/openshift/h200/OPERATOR.md) provides a
+single generated site template and a restartable Stage 1 procedure for preflight,
+standup, physical review, capacity range, E0-A/B and collection/cleanup. Each live
+step consumes its own reviewed checkpoint and prior evidence hashes. An
+interrupted traffic step is retained and never replayed in the same workspace.
+Archive integrity and descriptive analysis can run entirely offline. Stage 1
+execution and scientific validity still depend on approved infrastructure inputs
+and actual H200 evidence. Prior milestones, failed attempts and approvals stand.

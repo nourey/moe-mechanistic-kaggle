@@ -1,5 +1,8 @@
 # H200 / OpenShift physical research execution candidate
 
+External operators should start with [OPERATOR.md](OPERATOR.md). It binds the
+same Stage 1 deployment and evidence tools into a checkpointed handoff.
+
 **2026-11-29. Local implementation, not physical qualification or execution approval.**
 Do not run the cluster/GPU commands below until the owner reviews them, the
 administrator supplies the site inputs and an allocation/budget is explicitly approved.

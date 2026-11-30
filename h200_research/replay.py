@@ -141,6 +141,11 @@ async def replay(config, trace, output, *, client=None):
                 task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
     finally:
+        for task in tasks:
+            if not task.done():
+                task.cancel()
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
         if own_client:
             await http.aclose()
         emit("client_closed", halted=halted)
@@ -156,7 +161,7 @@ async def rank_pair_probe(prefill, decode, prompt_ids, request_id, *, max_tokens
     """Pinned upstream toy_proxy protocol; direct listeners, NOT Gateway/EPP proof."""
     import httpx
     own = client is None
-    http = client or httpx.AsyncClient(timeout=120)
+    http = client or httpx.AsyncClient(timeout=120, trust_env=False)
     token = os.environ.get("MOE_RESEARCH_INFERENCE_TOKEN")
     headers = {"X-Request-Id": request_id}
     if token:

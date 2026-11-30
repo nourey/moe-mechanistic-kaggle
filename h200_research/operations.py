@@ -2,6 +2,7 @@
 import hashlib
 import json
 import subprocess
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -30,7 +31,7 @@ def cluster_commands(config, overlay):
                 "authorized SCC, SA, model volume and actual RDMA/fabric setup"]}
 
 
-def collect(config, output, *, execute=command):
+def collect(config, output, *, execute=command, ownership=None):
     """Read only namespaced run-owned Pods/logs; no secrets or global inventory."""
     ns, run = config["namespace"], config["run_id"]
     root = Path(output)
@@ -43,12 +44,17 @@ def collect(config, output, *, execute=command):
         if raw_execute is command:
             return command(argv, timeout=timeout, log=root / f"command-{command_index:04d}.json")
         return raw_execute(argv, timeout=timeout)
-    pods = json.loads(execute(["oc", "get", "pods", "-n", ns, "-l", LABEL + "=" + run, "-o", "json"]))
+    selector = LABEL + "=" + run
+    if ownership is not None:
+        selector += ",research.llm-d.ai/operator-owner=" + ownership
+    pods = json.loads(execute(["oc", "get", "pods", "-n", ns, "-l", selector, "-o", "json"]))
     require(pods["items"], "no run-owned pods found")
     receipts = []
     for pod in pods["items"]:
         meta = pod["metadata"]
         require(meta["namespace"] == ns and meta["labels"].get(LABEL) == run, "foreign pod in collection")
+        if ownership is not None:
+            require(meta["labels"].get("research.llm-d.ai/operator-owner") == ownership, "foreign operator Pod in collection")
         name, uid = meta["name"], meta["uid"]
         folder = root / name
         folder.mkdir()
@@ -60,10 +66,18 @@ def collect(config, output, *, execute=command):
                 (folder / (cname + ".log")).write_text(execute(["oc", "logs", "-n", ns, name, "-c", cname, "--timestamps"]))
             except Exception as error:
                 errors.append({"container": cname, "operation": "logs", "error": str(error)})
-        try:
-            execute(["oc", "cp", "-c", "vllm", ns + "/" + name + ":/evidence", str(folder / "native")], timeout=300)
-        except Exception as error:
-            errors.append({"operation": "copy_evidence", "error": str(error)})
+            if ownership is not None and any(s["name"] == cname and s.get("restartCount", 0)
+                    for s in pod.get("status", {}).get("containerStatuses", [])):
+                try:
+                    (folder / (cname + ".previous.log")).write_text(execute(
+                        ["oc", "logs", "-n", ns, name, "-c", cname, "--timestamps", "--previous"]))
+                except Exception as error:
+                    errors.append({"container": cname, "operation": "previous_logs", "error": str(error)})
+        if any(c["name"] == "vllm" for c in pod["spec"]["containers"]):
+            try:
+                execute(["oc", "cp", "-c", "vllm", ns + "/" + name + ":/evidence", str(folder / "native")], timeout=300)
+            except Exception as error:
+                errors.append({"operation": "copy_evidence", "error": str(error)})
         current = json.loads(execute(["oc", "get", "pod", name, "-n", ns, "-o", "json"]))
         require(current["metadata"]["uid"] == uid, "Pod incarnation changed during collection")
         receipts.append({"name": name, "uid": uid, "group": meta["labels"].get(GROUP_LABEL),
@@ -96,10 +110,15 @@ def cleanup_plan(config, objects):
     return plan
 
 
-def package(root):
+def package(root, *, archive=None):
     root = Path(root).resolve()
     require(root.is_dir(), "missing evidence directory")
-    members = []
+    archive = Path(archive).resolve() if archive else root.with_suffix(".zip")
+    checksum = Path(str(archive) + ".sha256")
+    require(not archive.is_relative_to(root), "output ZIP must be outside the evidence workspace")
+    require(not archive.exists() and not checksum.exists(), "do not overwrite prior evidence archive")
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    paths = []
     for p in sorted(root.rglob("*")):
         require(not p.is_symlink(), "evidence symlinks forbidden")
         if not p.is_file():
@@ -110,13 +129,27 @@ def package(root):
                         or x.lower() == ".env" or x.lower().endswith((".key", ".pem"))
                         for x in p.relative_to(root).parts), "credential-like evidence path")
         require(p.suffix not in (".safetensors", ".bin", ".pt"), "model/tensor weight payload forbidden")
-        members.append({"path": str(p.relative_to(root)), "sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "bytes": p.stat().st_size})
-    write(root / "SHA256_MANIFEST.json", members)
-    archive = root.with_suffix(".zip")
-    require(not archive.exists(), "do not overwrite prior evidence archive")
-    with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(root.rglob("*")):
-            if p.is_file():
-                z.write(p, str(p.relative_to(root)))
-    Path(str(archive) + ".sha256").write_text(hashlib.sha256(archive.read_bytes()).hexdigest() + "  " + archive.name + "\n")
+        if p.name != ".operator.lock":
+            paths.append(p)
+    members = []
+    # Hash the exact bytes streamed to ZIP, including large profiler traces.
+    with tempfile.TemporaryDirectory(dir=archive.parent) as staging:
+        temp = Path(staging) / "bundle.zip"
+        with zipfile.ZipFile(temp, "x", compression=zipfile.ZIP_DEFLATED) as z:
+            for path in paths:
+                name, size, sha = path.relative_to(root).as_posix(), 0, hashlib.sha256()
+                with path.open("rb") as src, z.open(name, "w", force_zip64=True) as dst:
+                    for data in iter(lambda: src.read(1024 * 1024), b""):
+                        dst.write(data)
+                        sha.update(data)
+                        size += len(data)
+                members.append({"path": name, "sha256": sha.hexdigest(), "bytes": size})
+            z.writestr("SHA256_MANIFEST.json", json.dumps(members, indent=2) + "\n")
+        with temp.open("rb") as stream:
+            value = hashlib.file_digest(stream, "sha256").hexdigest()
+        # Publish the completed file without replacing a racing writer's archive.
+        import os
+        os.link(temp, archive)
+    with checksum.open("x") as stream:
+        stream.write(value + "  " + archive.name + "\n")
     return str(archive)

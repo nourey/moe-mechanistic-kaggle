@@ -20,7 +20,7 @@ async def sample(endpoints, output, seconds, interval):
     if os.environ.get("MOE_RESEARCH_INFERENCE_TOKEN"):
         headers["Authorization"] = "Bearer " + os.environ["MOE_RESEARCH_INFERENCE_TOKEN"]
     started = time.monotonic()
-    async with httpx.AsyncClient(timeout=min(interval, 10)) as client:
+    async with httpx.AsyncClient(timeout=min(interval, 10), trust_env=False) as client:
         index = 0
         while time.monotonic() - started < seconds:
             due = started + index * interval
@@ -44,6 +44,8 @@ async def sample(endpoints, output, seconds, interval):
                         row["error"] = {"type": type(error).__name__, "message": str(error)}
                     row["fetch_end_monotonic_ns"] = time.monotonic_ns()
                     rows.append(row)
+                    with (root / "fetch-progress.jsonl").open("a") as progress:
+                        progress.write(json.dumps(row) + "\n")
             index += 1
     write(root / "METRICS_FETCHES.json", {"rows": rows, "requested_interval_seconds": interval,
           "scope": "raw publication/fetch observations; not per-request causes or synchronized source clocks"})
