@@ -135,7 +135,9 @@ def check_case(name, expected, layout, outcomes, events, stored_files, *, varian
     replay = work["restore"]
     require(hits["restore"] == n - replay, f"{name}: native hit and executed prompt work disagree")
     if variant == "C":
-        require(replay == 0 and hits["restore"] == n, f"{name}: original prompt was not restored in full")
+        require(replay == 0 and hits["restore"] == n,
+                f"{name}: original prompt was not restored in full "
+                f"(logical prompt={n}, external hit={hits['restore']}, original tokens recomputed={replay})")
     elif variant == "baseline":
         require(0 < replay <= expected["max_tail"] and hits["restore"] >= expected["boundary"],
                 f"{name}: unverified or excessive prompt recomputation")
@@ -228,7 +230,7 @@ def analyze(work, inputs, layout, outcomes, cases=CASES, *, variant="baseline"):
     for case in cases:
         try:
             result[case] = check_case(case, inputs[case], layout,
-                 {phase: rows[case] for phase, rows in outcomes.items()}, events, files)
+                 {phase: rows[case] for phase, rows in outcomes.items()}, events, files, variant=variant)
         except (ValueError, KeyError, TypeError) as exc:
             result[case] = {"status": "FAIL", "reason": str(exc)}
     return result

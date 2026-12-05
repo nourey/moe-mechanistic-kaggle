@@ -114,3 +114,21 @@ and reuse of the producer's first sampled token. Exact prompt-end writes, proces
 separation, native loads, applied original work and worker classification are
 tracked separately. Local tests do not qualify the new GPU variants. The
 H200/OpenShift implementation and its physical gates are unchanged.
+
+## 2026-12-05 — T4 C variant writes full state and falls back to prefix reuse
+
+`next-persistence-20261205T103634Z-cb068081.zip`
+(`a706bc22fee87e3878f9ff987f5bdddc35ff92b858d6da2b5c63b7fff1ee66b3`,
+experiment `92e3f7df516ba098949a0e03c53eb3e6b0edda05`) persisted all
+four prompt-end cache groups for each of the four cases. Restore used
+544 tokens on both DP owners and recomputed 1 or 543 original tokens.
+Y1 and Y2–Y8 matched, and the first consumer query used GDN prefill.
+The original report misclassified appended requests as baseline. The
+corrected offline report preserves FAIL on the physical criterion.
+
+Pinned-source replay identifies an asynchronous partial-tail lookup fallback
+to a ready shorter prefix. The archived trace did not record the actual
+per-key lookup states. The next engineering gate is a review of the native
+lookup policy for an exact required boundary and its pending/miss behavior,
+followed by per-key observation in a bounded C rerun. No implementation or
+qualification status for H200 follows from this result.

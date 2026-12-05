@@ -1,5 +1,6 @@
 import copy
 import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -10,7 +11,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 
 from next_persistence import run as runner
-from next_persistence.contract import VLLM_REVISION, check_case, frozen_plan, plan, read
+from next_persistence.contract import VLLM_REVISION, analyze, check_case, frozen_plan, plan, read, write
 from next_persistence.run import gpu_rows, store_inventory
 from next_persistence.worker import worker_identities
 
@@ -125,6 +126,23 @@ class PersistenceEvidenceTests(unittest.TestCase):
             mutate(events)
             with self.assertRaisesRegex(ValueError, error):
                 check_case("aligned", expected, layout, outcomes, events, files, variant="C")
+
+    def test_archive_analysis_uses_selected_variant(self):
+        expected, layout, outcomes, events, files = self.continuation_fixture("C")
+        case = "dp0-aligned"
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            write(root / "store-after-producer.json", files)
+            for phase, rows in events.items():
+                (root / phase).mkdir()
+                for record in rows:
+                    stream_name = "worker-rank-0.jsonl" if record["event"] == "worker_input" else "rank-0.jsonl"
+                    with (root / phase / stream_name).open("a") as stream:
+                        stream.write(json.dumps(record) + "\n")
+            result = analyze(root, {case: expected}, layout,
+                             {phase: {case: row} for phase, row in outcomes.items()}, cases=[case], variant="C")
+            self.assertEqual(result[case]["status"], "PASS", result)
+            self.assertEqual(result[case]["variant"], "C")
 
     def test_restore_has_file_to_gpu_chain_and_byte_jobs_are_counted_once(self):
         value = check_case("aligned", *self.fixture())

@@ -188,3 +188,27 @@ and a fresh logical request can coexist. A PASS in C applies to zero original
 input work and deterministic suffix correctness for this fixture. Production
 native request migration and other model/parallelism regimes require separate
 evidence.
+
+### 2026-12-05 physical C result
+
+`next-persistence-20261205T103634Z-cb068081.zip`
+(`a706bc22fee87e3878f9ff987f5bdddc35ff92b858d6da2b5c63b7fff1ee66b3`,
+experiment `92e3f7df516ba098949a0e03c53eb3e6b0edda05`) completed all four
+process lifetimes and failed zero recomputation on all four cases. The
+producer saved all four exact prompt-end keys per request. The archive's
+original analyzer reported incorrect request-length errors because it dropped
+the variant between `analyze()` and `check_case()`. With that fixed, replaying
+the same archive reports the physical result: a 544-token hit and 1 or 543
+original tokens recomputed. The first consumer query included Y1 and the
+recomputed suffix, and GDN metadata classified it as prefill. Y2–Y8 matched the
+reference, and the empty-store control processed the full original prompt.
+
+An offline replay of the pinned scheduler's `_lookup` using the archived
+prompt hashes reproduces the 544-token fallback when the longer candidate's
+filesystem lookup or promotion is pending. With all four exact tail keys
+ready, the same method selects the full original length. The submitted GPU
+archive does not trace the per-key lookup enum, so this is a source-level
+explanation of the observed fallback. A proposed native follow-up should
+preserve definitive misses while deferring a required longer hit whose
+lookup or promotion is still pending. Physical confirmation requires a
+fresh attempt with the reviewed policy and per-key lookup receipts.
