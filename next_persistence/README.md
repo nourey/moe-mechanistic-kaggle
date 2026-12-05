@@ -212,3 +212,33 @@ explanation of the observed fallback. A proposed native follow-up should
 preserve definitive misses while deferring a required longer hit whose
 lookup or promotion is still pending. Physical confirmation requires a
 fresh attempt with the reviewed policy and per-key lookup receipts.
+
+### Bounded strict C experiment
+
+Run C with `--strict-restore` in a new workspace:
+
+```bash
+/kaggle/working/next-state-retry-g3n15307/run/venv/bin/python -m next_persistence.run \
+  --workspace /kaggle/working/next-persistence-strict-C \
+  --phase-timeout-seconds 900 --variant C --strict-restore
+```
+
+Only the restore lifetime selects the external `StrictOffloadingConnector`.
+Each request sets its required boundary to the original token count. The
+connector delegates to native lookup on each scheduler call and defers a
+short match with `(None, False)`. The same native filesystem, CPU promotion,
+GPU allocation and transfer paths handle a ready match. The ordinary
+empty-store control remains a full-recompute control. If the strict phase
+never completes, the outer phase timeout stops the process group and
+packages its trace and cleanup status as a failure.
+
+`restore/strict-rank-*.jsonl` records rank, request, attempt, required
+boundary, native offer, decision and per-key status changes. Attempt
+numbers can skip identical polls. These records join through request, key
+and group to filesystem submission/completion and native GPU completion
+on the scheduler side, then to the worker query and GDN observations.
+In addition to the existing C acceptance checks, strict qualification
+requires an exact accepted match and later GDN decode work for every
+case. The first Y1 execution classification still comes from the worker
+receipt. The bounded experiment relies on process timeout and cleanup for
+missing state and makes no production admission or error-recovery claim.

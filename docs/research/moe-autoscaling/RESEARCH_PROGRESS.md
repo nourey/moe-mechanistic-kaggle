@@ -132,3 +132,14 @@ per-key lookup states. The next engineering gate is a review of the native
 lookup policy for an exact required boundary and its pending/miss behavior,
 followed by per-key observation in a bounded C rerun. No implementation or
 qualification status for H200 follows from this result.
+
+## 2026-12-05 — Bounded external strict restore prepared
+
+The owner narrowed the experiment to load admission and a bounded process
+timeout. The external `StrictOffloadingConnector` defers sub-boundary native
+matches only for opt-in C restore requests, preserving native I/O and the
+ordinary empty-store control. Per-key lookup changes and exact-boundary
+acceptance join the existing worker and transfer evidence. The previous C
+failure remains recorded. The next physical gate is a single strict C run
+with the frozen prompts and both DP owners, as described in the
+[Kaggle procedure](../../../next_persistence/README.md#bounded-strict-c-experiment).

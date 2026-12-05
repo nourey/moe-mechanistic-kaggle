@@ -2,6 +2,8 @@
   "revision": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
   "files": {
     "vllm/v1/engine/core_client.py": "24eecc78e8fc4849d4eac948c7586ee349ebfd503d07e80f05ec6c859da06fdd",
+    "vllm/distributed/kv_transfer/kv_connector/factory.py": "029202ea640823ac5cf9b0517bcc7d28daafde265ceb40eb4c8dd209093103b6",
+    "vllm/v1/kv_offload/base.py": "c72aa4796afc7b69c9e2e5295af29768fbb19515b0211beb64e91563028e0433",
     "vllm/v1/attention/backends/gdn_attn.py": "496f383285de2fe92626091309a56a96a64b496f37d5585f8b7b55d0260e1a84",
     "vllm/v1/core/single_type_kv_cache_manager.py": "3a3cb20bd6aa1e0ad46471fc9e5e01ee5797ab4bb759e00ef5fb309d2830db13",
     "vllm/distributed/kv_transfer/kv_connector/v1/offloading/events.py": "dec70a0951bdb32c917a3da7825e51127ba5b157c098a4932c0cd16d678f56ad",

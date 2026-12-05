@@ -258,11 +258,14 @@ def main():
     p.add_argument("--reduced", action="store_true", help="explicit reduced deterministic checkpoint after a proven dimension blocker")
     p.add_argument("--phase-timeout-seconds", type=int, default=440, help="maximum worker lifetime per phase")
     p.add_argument("--variant", choices=VARIANTS, default="baseline")
+    p.add_argument("--strict-restore", action="store_true", help="defer C restores until the full original prompt is ready")
     a = p.parse_args()
     if a.phase_timeout_seconds <= 0:
         p.error("--phase-timeout-seconds must be positive")
     if a.reduced and a.variant != "baseline":
         p.error("A/B/C use the already-qualified model and its frozen token IDs")
+    if a.strict_restore and a.variant != "C":
+        p.error("--strict-restore requires --variant C")
     base = a.workspace.resolve()
     base.mkdir(parents=True, exist_ok=False)
     out = base / "evidence"
@@ -274,7 +277,8 @@ def main():
                PIP_CONFIG_FILE=os.devnull, HF_HUB_DISABLE_TELEMETRY="1", CUDA_DEVICE_ORDER="PCI_BUS_ID")
     status = {"status": "BLOCKED", "vllm_revision": VLLM_REVISION, "model_revision": MODEL_REVISION,
               "model": MODEL, "reduced": a.reduced, "scope": "T4 functional qualification only",
-              "phase_timeout_seconds": a.phase_timeout_seconds, "variant": a.variant}
+              "phase_timeout_seconds": a.phase_timeout_seconds, "variant": a.variant,
+              "strict_restore": a.strict_restore}
     try:
         status["research_commit"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         write(out / "experiment-source.json", {"revision": status["research_commit"], "files":
@@ -297,7 +301,8 @@ def main():
         model, store, empty = base/"model", base/"store", base/"empty-store"
         store.mkdir()
         empty.mkdir()
-        spec = {"model": str(model), "plan": str(out/"prompt-plan.json"), "store": str(store), "variant": a.variant}
+        spec = {"model": str(model), "plan": str(out/"prompt-plan.json"), "store": str(store),
+                "variant": a.variant, "strict_restore": a.strict_restore}
         outcomes = {}
         for phase in ("reference", "producer", "restore", "empty"):
             status["phase"] = phase
@@ -315,7 +320,8 @@ def main():
                 write(out/"store-after-restore.json", after)
                 require(all(after.get(k) == v for k,v in before.items()), "persisted producer file identity changed")
         layout = read(out/"reference/layouts.json")["0"]
-        checks = analyze(out, read(out/"prompt-plan.json"), layout, outcomes, variant=a.variant)
+        checks = analyze(out, read(out/"prompt-plan.json"), layout, outcomes,
+                         variant=a.variant, strict_restore=a.strict_restore)
         write(out/"QUALIFICATION.json", checks)
         status["status"] = "PASS" if all(c["status"] == "PASS" for c in checks.values()) else "FAIL"
         return 0 if status["status"] == "PASS" else 1

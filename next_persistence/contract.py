@@ -13,6 +13,7 @@ CPU_TIER_BYTES = 128 * 1024**2  # per DP owner; not measured capacity
 CASES = {"dp0-aligned": 0, "dp0-unaligned": 0, "dp1-aligned": 1, "dp1-unaligned": 1}
 VARIANTS = {"baseline": (False, False), "control": (False, False), "A": (True, False),
             "B": (False, True), "C": (True, True)}
+RESTORE_FLOOR = "min_required_cached_tokens"
 FROZEN_PLAN_SHA256 = "052f3072a92dc9e3a983459a0b95c7e7ed6b7dffae74e75fd04a0fb3c619a7ce"
 
 
@@ -74,7 +75,7 @@ def persisted_tail_keys(rows, prompt_length):
             and e["boundary"] == prompt_length and e["key"] in completed}
 
 
-def check_case(name, expected, layout, outcomes, events, stored_files, *, variant="baseline"):
+def check_case(name, expected, layout, outcomes, events, stored_files, *, variant="baseline", strict_restore=False):
     """Require per-request file-to-GPU joins in addition to output equivalence."""
     owner, n = expected["rank"], len(expected["tokens"])
     _, reuse_y1 = VARIANTS[variant]
@@ -216,21 +217,36 @@ def check_case(name, expected, layout, outcomes, events, stored_files, *, varian
                       first_scheduler_output_history_length=first["scheduler_output_history_length"],
                       first_scheduler_grant_is_new_request=first["new_worker_request"],
                       native_request_continuation=False, reused_y1=outcomes["restore"].get("reused_y1"))
+        if strict_restore:
+            decisions = [e for e in events["restore"] if e.get("request") == ids["restore"]
+                         and e["event"] == "strict_lookup"]
+            accepted = [e for e in decisions if e["decision"] == "accept"]
+            require(accepted and all(e["rank"] == owner and e["floor"] == n
+                                     and e["local_tokens"] + e["native_external_tokens"] == n
+                                     and e["native_async_load"]
+                                     for e in accepted) and accepted[0]["monotonic_ns"] < min(load_done),
+                    f"{name}: missing exact strict lookup acceptance on the owning rank")
+            decode_steps = sum(all(row["decode_tokens"] > 0 and row["prefill_tokens"] == 0
+                                   for row in e["gdn"].values()) and bool(e["gdn"]) for e in forwards[1:])
+            require(decode_steps, f"{name}: subsequent GDN decode execution was not observed")
+            result.update(strict_restore=True, strict_lookup_acceptance=accepted[0],
+                          subsequent_gdn_decode_steps=decode_steps)
     return result
 
 
-def analyze(work, inputs, layout, outcomes, cases=CASES, *, variant="baseline"):
+def analyze(work, inputs, layout, outcomes, cases=CASES, *, variant="baseline", strict_restore=False):
     root = Path(work)
     files = read(root / "store-after-producer.json")
     events = {}
     for phase in outcomes:
-        events[phase] = [json.loads(line) for pattern in ("rank-*.jsonl", "worker-rank-*.jsonl")
+        events[phase] = [json.loads(line) for pattern in ("rank-*.jsonl", "worker-rank-*.jsonl", "strict-rank-*.jsonl")
                          for f in sorted((root / phase).glob(pattern)) for line in f.read_text().splitlines()]
     result = {}
     for case in cases:
         try:
             result[case] = check_case(case, inputs[case], layout,
-                 {phase: rows[case] for phase, rows in outcomes.items()}, events, files, variant=variant)
+                 {phase: rows[case] for phase, rows in outcomes.items()}, events, files,
+                 variant=variant, strict_restore=strict_restore)
         except (ValueError, KeyError, TypeError) as exc:
             result[case] = {"status": "FAIL", "reason": str(exc)}
     return result

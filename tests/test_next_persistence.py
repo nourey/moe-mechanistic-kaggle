@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, Mock, patch
+from unittest.mock import AsyncMock, Mock, call, patch
 
 from next_persistence import run as runner
 from next_persistence.contract import VLLM_REVISION, analyze, check_case, frozen_plan, plan, read, write
@@ -144,6 +144,22 @@ class PersistenceEvidenceTests(unittest.TestCase):
             self.assertEqual(result[case]["status"], "PASS", result)
             self.assertEqual(result[case]["variant"], "C")
 
+    def test_strict_qualification_requires_lookup_acceptance_and_decode_work(self):
+        expected, layout, outcomes, events, files = self.continuation_fixture("C")
+        def call_check():
+            return check_case("aligned", expected, layout, outcomes, events, files,
+                              variant="C", strict_restore=True)
+
+        with self.assertRaisesRegex(ValueError, "strict lookup acceptance"):
+            call_check()
+        events["restore"].append(dict(event="strict_lookup", request="restore-internal", rank=0,
+                                      floor=129, decision="accept", local_tokens=0, native_external_tokens=129,
+                                      native_async_load=True, monotonic_ns=35))
+        with self.assertRaisesRegex(ValueError, "GDN decode execution"):
+            call_check()
+        events["restore"].append({**events["restore"][-2], "position": 130, "monotonic_ns": 160})
+        self.assertEqual(call_check()["subsequent_gdn_decode_steps"], 1)
+
     def test_restore_has_file_to_gpu_chain_and_byte_jobs_are_counted_once(self):
         value = check_case("aligned", *self.fixture())
         self.assertEqual(value["external_tokens"],128)
@@ -207,17 +223,18 @@ class PersistenceEvidenceTests(unittest.TestCase):
     def test_explicit_phase_timeout_is_applied_and_recorded(self):
         timeout = subprocess.TimeoutExpired("worker", 900)
         process = Mock(pid=1525)
-        process.wait.side_effect = timeout
+        process.wait.side_effect = [timeout, -15]
+        process.poll.side_effect = [None, -15, -15]
         with tempfile.TemporaryDirectory() as temp, patch.object(
             runner.subprocess, "Popen", return_value=process,
         ), patch.object(runner, "session_members", return_value={}), patch.object(
             runner, "check_released", return_value={"released": True},
-        ):
-            process.poll.return_value = -15
+        ), patch.object(runner.os, "killpg") as kill:
             evidence = Path(temp)
             with self.assertRaises(subprocess.TimeoutExpired):
                 runner.launch(sys.executable, "reference", {}, evidence, {}, {}, timeout_seconds=900)
-            process.wait.assert_called_once_with(timeout=900)
+            kill.assert_called_once_with(process.pid, runner.signal.SIGTERM)
+            self.assertEqual(process.wait.call_args_list, [call(timeout=900), call(timeout=5)])
             self.assertEqual(read(evidence / "reference/process.json")["timeout_seconds"], 900)
             self.assertTrue(read(evidence / "reference/teardown.json")["released"])
 

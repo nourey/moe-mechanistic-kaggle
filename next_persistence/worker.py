@@ -7,7 +7,9 @@ import time
 from dataclasses import asdict
 from pathlib import Path
 
-from .contract import CASES, CPU_TIER_BYTES, VARIANTS, frozen_plan, persisted_tail_keys, plan, read, require, write
+from .contract import (
+    CASES, CPU_TIER_BYTES, RESTORE_FLOOR, VARIANTS, frozen_plan, persisted_tail_keys, plan, read, require, write,
+)
 
 
 def records(root):
@@ -42,6 +44,7 @@ async def run(spec):
     root, phase = Path(spec["out"]), spec["phase"]
     variant = spec.get("variant", "baseline")
     fine_hash, reuse_y1 = VARIANTS[variant]
+    strict = spec.get("strict_restore", False) and phase == "restore"
     os.environ.update(NEXT_PERSISTENCE_STAGE=str(root), NCCL_DEBUG="INFO",
                       VLLM_USE_V2_MODEL_RUNNER="0", VLLM_WORKER_MULTIPROC_METHOD="spawn",
                       HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", VLLM_ALLOW_INSECURE_SERIALIZATION="0",
@@ -50,7 +53,9 @@ async def run(spec):
     transfer = None
     if phase != "reference":
         os.environ["NEXT_PERSISTENCE_STORE"] = spec["store"]
-        transfer = KVTransferConfig(kv_connector="OffloadingConnector", kv_role="kv_both",
+        transfer = KVTransferConfig(
+            kv_connector="StrictOffloadingConnector" if strict else "OffloadingConnector",
+            kv_connector_module_path="next_persistence.strict_connector" if strict else None, kv_role="kv_both",
             kv_load_failure_policy="fail", kv_connector_extra_config={
                 "spec_name": "TieringOffloadingSpec", "cpu_bytes_to_use": CPU_TIER_BYTES,
                 "offload_prompt_only": True, "secondary_tiers": [
@@ -113,8 +118,9 @@ async def run(spec):
             output_count = (1 if variant == "baseline" else 2) if phase == "producer" else 8 - int(reuse_here)
             y1 = producer[name]["tokens"][0] if reuse_here else None
             tokens = request["tokens"] + ([y1] if reuse_here else [])
+            extra_args = {"kv_transfer_params": {RESTORE_FLOOR: len(request["tokens"])}} if strict else None
             params = SamplingParams(temperature=0, max_tokens=output_count,
-                     ignore_eos=True, seed=1525, logprobs=1, detokenize=False)
+                     ignore_eos=True, seed=1525, logprobs=1, detokenize=False, extra_args=extra_args)
             started = time.monotonic_ns()
             output = None
             async for result in engine.generate(TokensPrompt(prompt_token_ids=tokens), params, rid,
