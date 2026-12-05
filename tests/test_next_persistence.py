@@ -2,10 +2,14 @@ import copy
 import hashlib
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
+from next_persistence import run as runner
 from next_persistence.contract import VLLM_REVISION, check_case, plan, read
 from next_persistence.run import gpu_rows, store_inventory
 
@@ -84,6 +88,45 @@ class PersistenceEvidenceTests(unittest.TestCase):
         row = gpu_rows({"exit":0,"stdout":"GPU-x, Tesla T4, 7.5, 15360, 0, 580.178.04"})["GPU-x"]
         self.assertEqual(row["used_mib"],0)
         self.assertEqual(row["sm"],"7.5")
+
+    def test_pip_required_only_when_installing(self):
+        no_pip = {"exit": 1, "stdout": "", "stderr": "No module named pip"}
+        gpus = {"exit": 0, "stdout": "\n".join(
+            f"GPU-{rank}, Tesla T4, 7.5, 15360, 0, 580.178.04" for rank in range(2))}
+        linux = SimpleNamespace(platform="linux", executable=sys.executable,
+                                version_info=(3, 13), version="3.13")
+        paths = Mock()
+        paths.return_value.exists.return_value = True
+        paths.return_value.is_dir.return_value = True
+        paths.return_value.read_text.return_value = "MemAvailable: 29360128 kB\n"
+        with tempfile.TemporaryDirectory() as temp, patch.multiple(
+            runner, sys=linux, Path=paths, inventory=Mock(return_value=gpus),
+            capture=Mock(return_value=no_pip), process_gpus=Mock(return_value={"exit": 0, "stdout": ""}),
+        ), patch.object(runner.platform, "machine", return_value="x86_64"), patch.object(
+            runner.shutil, "disk_usage", return_value=SimpleNamespace(free=20 * runner.GIB),
+        ):
+            evidence = Path(temp)
+            self.assertEqual(len(runner.preflight(evidence, evidence, install=False)), 2)
+            self.assertEqual(read(evidence / "environment.json")["pip"], no_pip)
+            with self.assertRaisesRegex(ValueError, "base pip unavailable"):
+                runner.preflight(evidence, evidence, install=True)
+
+    def test_explicit_phase_timeout_is_applied_and_recorded(self):
+        timeout = subprocess.TimeoutExpired("worker", 900)
+        process = Mock(pid=1525)
+        process.wait.side_effect = timeout
+        with tempfile.TemporaryDirectory() as temp, patch.object(
+            runner.subprocess, "Popen", return_value=process,
+        ), patch.object(runner, "session_members", return_value={}), patch.object(
+            runner, "check_released", return_value={"released": True},
+        ):
+            process.poll.return_value = -15
+            evidence = Path(temp)
+            with self.assertRaises(subprocess.TimeoutExpired):
+                runner.launch(sys.executable, "reference", {}, evidence, {}, {}, timeout_seconds=900)
+            process.wait.assert_called_once_with(timeout=900)
+            self.assertEqual(read(evidence / "reference/process.json")["timeout_seconds"], 900)
+            self.assertTrue(read(evidence / "reference/teardown.json")["released"])
 
 
 @unittest.skipUnless(os.environ.get("VLLM_SOURCE_DIR"), "set VLLM_SOURCE_DIR to verify pinned native sources")

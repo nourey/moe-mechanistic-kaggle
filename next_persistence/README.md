@@ -52,11 +52,15 @@ On 2026-12-05 the first T4 run
 (`next-persistence-20261205T085158Z-c015811a.zip`) passed the installed-runtime
 probe and loaded the tiny checkpoint but timed out after 440 seconds during
 reference initialization. No requests or filesystem restoration were verified.
-The retry bounds the native dummy-forward batch at 1,152 tokens while keeping
-the 8,192-token context limit and native checkpoint-derived prompt construction.
+The attempted 1,152-token batch retry
+(`next-persistence-20261205T085616Z-39517bb6.zip`) stopped at the pip
+preflight before launching vLLM, as reported by the notebook. An already
+installed interpreter no longer requires its own pip to run the qualification.
+Keep both the batch token budget and the context limit at 8,192 for the next
+retry, and pass `--phase-timeout-seconds 900` to extend the worker deadline.
 Both workers log entry and return of native memory profiling in `engine.log`.
-This change is common to all phases. It does not bypass profiling or lengthen
-the timeout.
+The deadline is per phase and does not change native profiling or request
+acceptance checks.
 
 - A starts a normal cold reference and measures both native cache layouts.
   The corpus uses the common native cache block boundary B. Aligned cases target

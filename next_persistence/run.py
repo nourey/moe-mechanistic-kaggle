@@ -49,7 +49,7 @@ def gpu_rows(result):
             for u, n, sm, total, used, driver in fields}
 
 
-def preflight(evidence, workspace):
+def preflight(evidence, workspace, *, install):
     nvidia = inventory()
     torch = capture([sys.executable, "-c", "import torch,json;"
         "print(json.dumps(dict(version=torch.__version__,cuda=torch.version.cuda,"
@@ -58,7 +58,7 @@ def preflight(evidence, workspace):
     available = int(re.search(r"MemAvailable:\s+(\d+)", mem.read_text())[1]) * 1024 if mem.exists() else None
     shm = shutil.disk_usage("/dev/shm").free if Path("/dev/shm").is_dir() else None
     report = {"python": sys.version, "platform": platform.platform(), "glibc": platform.libc_ver(),
-              "pip": capture([sys.executable, "-m", "pip", "--version"]),
+              "pip": capture([sys.executable, "-m", "pip", "--version"]), "pip_required": install,
               "nvidia": nvidia, "torch": torch, "ram_available": available, "compute_processes": process_gpus(),
               "workspace_free": shutil.disk_usage(workspace).free, "dev_shm_free": shm}
     write(evidence / "environment.json", report)
@@ -72,7 +72,8 @@ def preflight(evidence, workspace):
             "insufficient free disk/RAM for bounded wheel preparation and fixture")
     require(shm is not None and shm >= 2*CPU_TIER_BYTES + 128*1024**2,
             "insufficient /dev/shm for two native offload mmap regions and NCCL reserve")
-    require(report["pip"]["exit"] == 0, "base pip unavailable")
+    if install:
+        require(report["pip"]["exit"] == 0, "base pip unavailable")
     require(report["compute_processes"]["exit"] == 0 and not report["compute_processes"]["stdout"].strip(),
             "GPU compute processes present or not observable")
     return rows
@@ -190,7 +191,7 @@ def check_released(baseline, sid):
                                                         for u,row in rows.items())}
 
 
-def launch(python, phase, spec, evidence, baseline, env):
+def launch(python, phase, spec, evidence, baseline, env, *, timeout_seconds):
     work = evidence / phase
     work.mkdir()
     spec_path = work / "launch.json"
@@ -199,9 +200,10 @@ def launch(python, phase, spec, evidence, baseline, env):
     with (work / "engine.log").open("x") as log:
         proc = subprocess.Popen(argv, cwd=ROOT, env=env, start_new_session=True, stdout=log, stderr=subprocess.STDOUT)
         write(work / "process.json", {"argv": argv, "launcher_pid": proc.pid, "sid": proc.pid,
+                                       "timeout_seconds": timeout_seconds,
                                        "initial_members": session_members(proc.pid)})
         try:
-            code = proc.wait(timeout=440)
+            code = proc.wait(timeout=timeout_seconds)
         finally:
             forced = False
             for signum in (signal.SIGTERM, signal.SIGKILL):
@@ -254,7 +256,10 @@ def main():
     p.add_argument("--install", action="store_true", help="allow one isolated binary-only installation")
     p.add_argument("--preflight-only", action="store_true")
     p.add_argument("--reduced", action="store_true", help="explicit reduced deterministic checkpoint after a proven dimension blocker")
+    p.add_argument("--phase-timeout-seconds", type=int, default=440, help="maximum worker lifetime per phase")
     a = p.parse_args()
+    if a.phase_timeout_seconds <= 0:
+        p.error("--phase-timeout-seconds must be positive")
     base = a.workspace.resolve()
     base.mkdir(parents=True, exist_ok=False)
     out = base / "evidence"
@@ -265,13 +270,14 @@ def main():
     env.update(PYTHONHASHSEED="1525", TMPDIR=str(temp), HF_HOME=str(base/"hf"), OMP_NUM_THREADS="2",
                PIP_CONFIG_FILE=os.devnull, HF_HUB_DISABLE_TELEMETRY="1", CUDA_DEVICE_ORDER="PCI_BUS_ID")
     status = {"status": "BLOCKED", "vllm_revision": VLLM_REVISION, "model_revision": MODEL_REVISION,
-              "model": MODEL, "reduced": a.reduced, "scope": "T4 functional qualification only"}
+              "model": MODEL, "reduced": a.reduced, "scope": "T4 functional qualification only",
+              "phase_timeout_seconds": a.phase_timeout_seconds}
     try:
         status["research_commit"] = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
         write(out / "experiment-source.json", {"revision": status["research_commit"], "files":
               {p.relative_to(ROOT).as_posix(): sha(p) for p in sorted(Path(__file__).parent.iterdir())
                if p.is_file() and p.suffix in (".py", ".json", ".md")}})
-        baseline = preflight(out, base)
+        baseline = preflight(out, base, install=a.install and not a.preflight_only)
         wheel, _, _ = artifacts(out)
         if a.preflight_only:
             status.update(status="PREFLIGHT_PASS", reason="hardware and artifact metadata only; no installed runtime or state proof")
@@ -295,7 +301,7 @@ def main():
             if phase == "empty":
                 require(not list(empty.iterdir()), "negative-control store not empty")
             outcomes[phase] = launch(python, phase, {**spec, "store": str(empty if phase == "empty" else store)},
-                                     out, baseline, env)
+                                     out, baseline, env, timeout_seconds=a.phase_timeout_seconds)
             if phase == "producer":
                 files = store_inventory(store)
                 require(any(p.endswith(".bin") for p in files), "producer left no filesystem blocks after shutdown")
