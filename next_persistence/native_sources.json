@@ -1,6 +1,7 @@
 {
   "revision": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
   "files": {
+    "vllm/v1/engine/core_client.py": "24eecc78e8fc4849d4eac948c7586ee349ebfd503d07e80f05ec6c859da06fdd",
     "vllm/v1/core/sched/scheduler.py": "f820bee4f42b878b262a30f3728a97d7413477b2a277748e20f2528ac2ec2f2a",
     "vllm/v1/core/kv_cache_manager.py": "bd9bf46a2101f9368d4941867415a239d18d95e0b956f82f885ce25e10e69f3b",
     "vllm/v1/kv_cache_interface.py": "99ca1d725c949b216d6911fb846c6f3333873fe79852c579a8505fdfcd447e47",

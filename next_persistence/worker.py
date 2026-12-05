@@ -13,6 +13,23 @@ def records(root):
     return [json.loads(line) for f in sorted(root.glob("rank-*.jsonl")) for line in f.read_text().splitlines()]
 
 
+async def worker_identities(core):
+    # The DP load-balancing client's broadcast utility returns only its first result.
+    ranks = (0, 1)
+    targets = [rank.to_bytes(2, "little") for rank in ranks]
+    require(sorted(core.core_engines) == targets, "expected exactly DP EngineCore targets 0 and 1")
+    replies = await asyncio.wait_for(asyncio.gather(*(
+        core._call_utility_async("collective_rpc", "persistence_identity", 30, (), None, engine=target)
+        for target in targets
+    )), timeout=30)
+    workers = []
+    for rank, reply in zip(ranks, replies, strict=True):
+        require(isinstance(reply, list) and len(reply) == 1 and isinstance(reply[0], dict)
+                and reply[0].get("rank") == rank, f"expected one matching worker receipt from DP EngineCore {rank}")
+        workers.append(reply[0])
+    return workers
+
+
 async def run(spec):
     from vllm import SamplingParams
     from vllm.config import KVTransferConfig
@@ -51,7 +68,7 @@ async def run(spec):
     engine = AsyncLLM.from_engine_args(AsyncEngineArgs(**options, kv_transfer_config=transfer))
     try:
         await engine.check_health()
-        workers = await engine.collective_rpc("persistence_identity", timeout=30)
+        workers = await worker_identities(engine.engine_core)
         write(root / "workers.json", workers)
         require(len(workers) == 2 and {w["rank"] for w in workers} == {0, 1}
                 and {w["ep_rank"] for w in workers} == {0, 1} and len({w["gpu_uuid"] for w in workers}) == 2

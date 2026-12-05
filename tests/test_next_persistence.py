@@ -7,11 +7,12 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 from next_persistence import run as runner
 from next_persistence.contract import VLLM_REVISION, check_case, plan, read
 from next_persistence.run import gpu_rows, store_inventory
+from next_persistence.worker import worker_identities
 
 
 class PersistenceEvidenceTests(unittest.TestCase):
@@ -127,6 +128,25 @@ class PersistenceEvidenceTests(unittest.TestCase):
             process.wait.assert_called_once_with(timeout=900)
             self.assertEqual(read(evidence / "reference/process.json")["timeout_seconds"], 900)
             self.assertTrue(read(evidence / "reference/teardown.json")["released"])
+
+
+class WorkerIdentityTests(unittest.IsolatedAsyncioTestCase):
+    async def test_queries_each_core_even_if_discovered_in_reverse_order(self):
+        targets = [b"\x00\x00", b"\x01\x00"]
+        utility = AsyncMock(side_effect=[[{"rank": 0}], [{"rank": 1}]])
+        core = SimpleNamespace(core_engines=targets[::-1], _call_utility_async=utility)
+        self.assertEqual(await worker_identities(core), [{"rank": 0}, {"rank": 1}])
+        self.assertEqual([call.kwargs["engine"] for call in utility.await_args_list], targets)
+        self.assertTrue(all(call.args == ("collective_rpc", "persistence_identity", 30, (), None)
+                            for call in utility.await_args_list))
+
+    async def test_rejects_wrong_or_missing_worker_receipt(self):
+        for reply in ([], [{"rank": 0}], [{"rank": 1}, {"rank": 1}]):
+            with self.subTest(reply=reply):
+                core = SimpleNamespace(core_engines=[b"\x00\x00", b"\x01\x00"],
+                                       _call_utility_async=AsyncMock(side_effect=[[{"rank": 0}], reply]))
+                with self.assertRaisesRegex(ValueError, "DP EngineCore 1"):
+                    await worker_identities(core)
 
 
 @unittest.skipUnless(os.environ.get("VLLM_SOURCE_DIR"), "set VLLM_SOURCE_DIR to verify pinned native sources")

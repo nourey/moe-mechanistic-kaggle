@@ -62,6 +62,13 @@ Both workers log entry and return of native memory profiling in `engine.log`.
 The deadline is per phase and does not change native profiling or request
 acceptance checks.
 
+The 900-second, 8,192-token retry
+(`next-persistence-20261205T090112Z-783cb3ce.zip`) completed memory profiling
+on both ranks, initialized both schedulers and shut down cleanly. It failed
+before submitting a request because the broadcast DP utility returned only one
+worker receipt. The harness now queries each EngineCore explicitly and validates
+both identities before proceeding.
+
 - A starts a normal cold reference and measures both native cache layouts.
   The corpus uses the common native cache block boundary B. Aligned cases target
   the checkpoint at B and provide one trailing input token. Unaligned cases
