@@ -48,6 +48,16 @@ storage, ABI or unsupported-kernel failure.
 
 ## Sequence and outcome rules
 
+On 2026-12-05 the first T4 run
+(`next-persistence-20261205T085158Z-c015811a.zip`) passed the installed-runtime
+probe and loaded the tiny checkpoint but timed out after 440 seconds during
+reference initialization. No requests or filesystem restoration were verified.
+The retry bounds the native dummy-forward batch at 1,152 tokens while keeping
+the 8,192-token context limit and native checkpoint-derived prompt construction.
+Both workers log entry and return of native memory profiling in `engine.log`.
+This change is common to all phases. It does not bypass profiling or lengthen
+the timeout.
+
 - A starts a normal cold reference and measures both native cache layouts.
   The corpus uses the common native cache block boundary B. Aligned cases target
   the checkpoint at B and provide one trailing input token. Unaligned cases

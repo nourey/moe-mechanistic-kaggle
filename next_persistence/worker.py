@@ -42,7 +42,8 @@ async def run(spec):
         attention_backend=AttentionBackendEnum.TRITON_ATTN,
         enable_prefix_caching=True, prefix_caching_hash_algo="sha256", mamba_cache_mode="align",
         enable_chunked_prefill=True, async_scheduling=False, enforce_eager=True,
-        max_model_len=8192, max_num_batched_tokens=8192, max_num_seqs=2, gpu_memory_utilization=0.45,
+        # Bound the native startup dummy forward independently of context length.
+        max_model_len=8192, max_num_batched_tokens=1152, max_num_seqs=2, gpu_memory_utilization=0.45,
         scheduler_cls="next_persistence.native.ObservedScheduler",
         worker_cls="next_persistence.native.ObservedWorker")
     write(root / "configuration.json", {"engine_args": {**options, "attention_backend": "TRITON_ATTN"},

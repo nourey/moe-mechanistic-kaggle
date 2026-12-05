@@ -140,6 +140,17 @@ class ObservedScheduler(Scheduler):
 
 
 class ObservedWorker(Worker):
+    def determine_available_memory(self) -> int:
+        rank = self.parallel_config.data_parallel_rank
+        start_ns = time.monotonic_ns()
+        print(f"next_persistence memory_profile_start rank={rank} monotonic_ns={start_ns} "
+              f"batch_tokens={self.scheduler_config.max_num_batched_tokens}", flush=True)
+        available = super().determine_available_memory()
+        end_ns = time.monotonic_ns()
+        print(f"next_persistence memory_profile_end rank={rank} monotonic_ns={end_ns} "
+              f"duration_ns={end_ns - start_ns} available_bytes={available}", flush=True)
+        return available
+
     def persistence_identity(self):
         import torch
         from vllm.distributed import get_ep_group
