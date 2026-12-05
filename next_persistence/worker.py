@@ -4,6 +4,7 @@ import json
 import os
 import sys
 import time
+from dataclasses import asdict
 from pathlib import Path
 
 from .contract import CASES, CPU_TIER_BYTES, plan, read, require, write
@@ -63,7 +64,7 @@ async def run(spec):
         scheduler_cls="next_persistence.native.ObservedScheduler",
         worker_cls="next_persistence.native.ObservedWorker")
     write(root / "configuration.json", {"engine_args": {**options, "attention_backend": "TRITON_ATTN"},
-                                        "kv_transfer": transfer.model_dump(mode="json") if transfer else None,
+                                        "kv_transfer": asdict(transfer) if transfer is not None else None,
                                         "pid": os.getpid(), "sid": os.getsid(0), "phase": phase})
     engine = AsyncLLM.from_engine_args(AsyncEngineArgs(**options, kv_transfer_config=transfer))
     try:

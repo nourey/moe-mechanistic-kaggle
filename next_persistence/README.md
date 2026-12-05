@@ -69,6 +69,14 @@ before submitting a request because the broadcast DP utility returned only one
 worker receipt. The harness now queries each EngineCore explicitly and validates
 both identities before proceeding.
 
+In `next-persistence-20261205T090520Z-71e20937.zip`, the reference completed
+all four owner/alignment cases with eight generated tokens each. Scheduler
+records show 545 and 1,088 computed prompt tokens on each DP owner. The
+producer exited before engine construction because the configuration receipt
+called a BaseModel method on the native `KVTransferConfig` dataclass. The
+receipt now uses dataclass serialization. No filesystem writes, restore or
+empty-store control were exercised in that run.
+
 - A starts a normal cold reference and measures both native cache layouts.
   The corpus uses the common native cache block boundary B. Aligned cases target
   the checkpoint at B and provide one trailing input token. Unaligned cases
