@@ -46,7 +46,7 @@ def sse_objects(lines):
         yield None if payload == "[DONE]" else json.loads(payload)
 
 
-async def replay(config, trace, output, *, client=None):
+async def replay(config, trace, output, *, client=None, dispatch=None):
     """Requires explicit CLI authorization before invocation; no discovery-rate tuning."""
     validate(trace)
     if "max_requests" in config["safety"]:
@@ -76,12 +76,13 @@ async def replay(config, trace, output, *, client=None):
         token = os.environ.get("MOE_RESEARCH_INFERENCE_TOKEN")
         if token:
             headers["Authorization"] = "Bearer " + token
-        emit("submitted", request_id=rid, planned_ns=t0 + offer["offset_ns"], phase=offer["phase"])
         finish = usage = response_id = None
         seen_done = False
         try:
-            async with http.stream("POST", completion_url(config["site"]["gateway_endpoint"]),
-                                   json=body(offer, trace), headers=headers) as response:
+            endpoint, payload, binding = (dispatch(offer, trace) if dispatch else
+                                          (config["site"]["gateway_endpoint"], body(offer, trace), {}))
+            emit("submitted", request_id=rid, planned_ns=t0 + offer["offset_ns"], phase=offer["phase"], **binding)
+            async with http.stream("POST", completion_url(endpoint), json=payload, headers=headers) as response:
                 response.raise_for_status()
                 emit("http_status", request_id=rid, status_code=response.status_code)
                 pending = []
@@ -118,7 +119,7 @@ async def replay(config, trace, output, *, client=None):
             emit("terminal", request_id=rid, status="ERROR", error_type=type(error).__name__,
                  reason=str(error), response_id=response_id)
     own_client = client is None
-    http = client or httpx.AsyncClient(timeout=config["safety"]["request_timeout_seconds"],
+    http = client or httpx.AsyncClient(timeout=config["safety"]["request_timeout_seconds"], trust_env=dispatch is None,
         limits=httpx.Limits(max_connections=config["safety"]["max_inflight"]))
     tasks = set()
     halted = False

@@ -12,4 +12,4 @@ dependencies = []
 h200_observation = "h200_research.endpoint:ObservationEndpoint"
 
 [tool.setuptools.packages.find]
-include = ["h200_research*"]
+include = ["h200_research*", "next_persistence*"]

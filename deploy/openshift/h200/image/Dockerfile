@@ -14,6 +14,7 @@ RUN python /opt/moe-research/apply_native_patch.py \
 
 COPY deploy/openshift/h200/image/pyproject.toml /opt/moe-research/pyproject.toml
 COPY h200_research /opt/moe-research/h200_research
+COPY next_persistence /opt/moe-research/next_persistence
 RUN python -m pip install --no-index --disable-pip-version-check --no-deps --no-build-isolation /opt/moe-research \
     && chmod -R a+rX /opt/moe-research
 # Namespace SCC may assign a different UID. No fixed UID is set in Pod manifests.

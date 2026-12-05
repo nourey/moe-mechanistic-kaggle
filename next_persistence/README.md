@@ -242,3 +242,31 @@ requires an exact accepted match and later GDN decode work for every
 case. The first Y1 execution classification still comes from the worker
 receipt. The bounded experiment relies on process timeout and cleanup for
 missing state and makes no production admission or error-recovery claim.
+
+### 2026-12-05 physical strict C result
+
+`next-persistence-20261205T111818Z-5ecfc8a7.zip`
+(`5ab31fd14726ba1f595a2be08fe102e61cce63633307f6f8df79da32dec5f0f6`,
+experiment `27d765c69ce641e0921a6a325b8b244a15751563`) passed 4/4 on
+the pinned tiny Qwen3-Next FP16 DP2/EP2 T4 fixture. Producer process 2127
+and both workers exited cleanly and released GPU memory before fresh
+restore process 2426. Both owners restored all 545 or 1,087 original tokens.
+Their first worker query consumed only Y1 at position N. It and the six
+following queries used GDN decode metadata across all three GDN layers.
+The scheduler created a new request with empty output history, and the
+runner's prompt-frontier predicate still reported prefill on the first query.
+Y2–Y8 matched the uninterrupted reference for all cases. The largest
+selected-token log-probability difference was 0.00098515. The ordinary
+empty-store control loaded no state and computed the full original inputs.
+
+On both ranks and for both lengths, the connector deferred the ready
+544-token offer twice while all four exact-tail keys advanced through
+`RETRY`, `HIT_PENDING` and `HIT`. It accepted the exact boundary on attempt
+five. Per request, eight keys were read from disk into the CPU tier and
+five were loaded onto the GPU: two attention keys and the three terminal
+GDN keys. The exact producer keys, file paths and GPU completion join
+before the first grant. Total filesystem reads were 17,825,792 bytes.
+This physical result qualifies zero original-prompt recomputation within
+the four frozen cases. Strict missing-store behavior was only tested on
+CPU. Native request migration, other model/layout regimes and H200
+qualification remain separate.

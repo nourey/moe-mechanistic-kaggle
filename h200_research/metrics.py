@@ -12,7 +12,7 @@ from .replay import completion_url
 async def sample(endpoints, output, seconds, interval):
     import httpx
     require(0 < seconds <= 300 and 1 <= interval <= seconds, "invalid bounded metrics window")
-    require(set(endpoints) in ({"p", "d1"}, {"p", "d1", "d2"}), "exact serving groups required")
+    require(set(endpoints) in ({"p", "d1"}, {"p", "d1", "d2"}, {"d1", "d2"}), "exact serving groups required")
     require(all(len(v) == 2 for v in endpoints.values()), "two explicit underlying listeners per group required")
     root = Path(output); root.mkdir(parents=True, exist_ok=False)
     rows = []

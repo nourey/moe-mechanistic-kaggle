@@ -143,3 +143,35 @@ acceptance join the existing worker and transfer evidence. The previous C
 failure remains recorded. The next physical gate is a single strict C run
 with the frozen prompts and both DP owners, as described in the
 [Kaggle procedure](../../../next_persistence/README.md#bounded-strict-c-experiment).
+
+## 2026-12-05 — T4 strict C zero original-prompt recomputation verified
+
+The physical archive `next-persistence-20261205T111818Z-5ecfc8a7.zip`
+(`5ab31fd14726ba1f595a2be08fe102e61cce63633307f6f8df79da32dec5f0f6`)
+passed all four frozen cases on both DP owners. The strict connector
+deferred a ready 544-token match twice, waited for all four prompt-end
+keys, and accepted the complete 545- or 1,087-token match. A fresh process
+loaded the native attention and GDN state before its first grant. It
+processed Y1 with GDN decode metadata and computed zero original prompt
+tokens. Y2–Y8 matched the uninterrupted reference; the ordinary empty
+store control recomputed all original inputs. All sessions exited cleanly.
+
+Local audit verified 58 ZIP manifest entries, 10 experiment source hashes
+and 24 pinned vLLM source hashes. [Run scope and provenance](../../../next_persistence/README.md#2026-12-05-physical-strict-c-result).
+This qualifies the bounded T4 functional case. The restored work starts
+as a new request, and no H200 physical gate or experimental approval changes.
+
+## 2026-12-05 — Single-node temporal H200 candidate
+
+The new [temporal operator path](../../../deploy/openshift/h200/TEMPORAL.md)
+uses P(EP2) to seal prompt-end state and references, then D1(EP2) and D2(EP2)
+on the same node after verified P termination. The H200 FP8 model pin and
+native execution flags are preserved. The candidate uses filesystem state and
+private rank endpoints instead of the separate historical NIXL path.
+
+CPU preparation now covers immutable UltraChat selection, state-file sealing,
+all-rank restore evidence, unique open-loop calendars, D1-only discovery and a
+scripted new-request D2 intervention. The first physical gate is a bounded
+four-rank H200 qualification. It requires native model/kernel and observer
+evidence plus exact restore/Y1/zero-recompute joins. H200 has not been
+executed. The old NIXL protocol, prior evidence and approval states stand.

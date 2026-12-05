@@ -95,6 +95,8 @@ def main() -> int:
         copy_file(args.native_patch, args.output / "patches/native-observation.patch")
         copy_file(args.native_manifest, args.output / "patches/manifest.json")
         copy_python_tree(repository / "h200_research", args.output / "h200_research")
+        for file in ("__init__.py", "contract.py", "filesystem.py", "strict_connector.py"):
+            copy_file(repository / "next_persistence" / file, args.output / "next_persistence" / file)
         write_context_manifest(args.output, image / "build_context.py")
     except (OSError, ValueError) as error:
         parser.error(str(error))
