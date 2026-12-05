@@ -1,0 +1,23 @@
+{
+  "revision": "db9527a46873454610df6dbedf79a36d6bf1a7f6",
+  "files": {
+    "vllm/v1/core/sched/scheduler.py": "f820bee4f42b878b262a30f3728a97d7413477b2a277748e20f2528ac2ec2f2a",
+    "vllm/v1/core/kv_cache_manager.py": "bd9bf46a2101f9368d4941867415a239d18d95e0b956f82f885ce25e10e69f3b",
+    "vllm/v1/kv_cache_interface.py": "99ca1d725c949b216d6911fb846c6f3333873fe79852c579a8505fdfcd447e47",
+    "vllm/v1/worker/gpu_worker.py": "43bd01925cd84f7d8a1d4a2ec30e289014a485fe4492a5343cbc893e8ed2f518",
+    "vllm/v1/worker/gpu_model_runner.py": "bb903dffcb5a6e5b8a477daf0854b3812e135349d61fc20c6133f91cd3c9752a",
+    "vllm/model_executor/models/qwen3_next.py": "5b5ec10a81777057f9bc8160df99b1b77e17813647cf90d2cd69966e6201c99c",
+    "vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py": "3bd2f805f0f4b821e6902ef18da8ba66ad42a7e5a633b76abe96892532293d9c",
+    "vllm/model_executor/layers/mamba/mamba_utils.py": "360351d07155f0527abbdde69671e3c4ef6928e4a0d4c89fd9f732e87ba926ff",
+    "vllm/v1/attention/backends/triton_attn.py": "d4089a21fe947648c253f1ede264a60ea4e7534f2ef8812a5547c1483bc27374",
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py": "98eb1a9663d5d8b81f74e437c15106f9abe1554089bf994778695fe7c357e374",
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py": "ec606276f6d2ab787f7269379f1adc42fb190a0fe4f1b8c8a72e02055e71ef97",
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/worker.py": "ca61db86f61b4b2638102ebb04d8a6cf20947203926a31a9f0cccf284ce2bcf8",
+    "vllm/distributed/kv_transfer/kv_connector/v1/offloading/config.py": "59119ba44f4fbc79506d37194c2d4a5007885fa8d469b86e7d661a0f1080bcfc",
+    "vllm/v1/kv_offload/tiering/spec.py": "2b326126bad0c52c61713c19d527364300da10cb3c24fcdd46a98b219cad390a",
+    "vllm/v1/kv_offload/tiering/manager.py": "abaccebe49eefb639ca7a9526bd1fc4627cf418e5579f74f8662db0ba673bffd",
+    "vllm/v1/kv_offload/tiering/fs/manager.py": "7bbcecd31991ed85a39bc232d9b1a8b78dc43b6c4f345d63bc0d423bcead1e0d",
+    "vllm/v1/kv_offload/tiering/fs/io.py": "c12156b15a39f928262954e5c2aa7fea1e8b99caf7a596b2e647457bec4a7d33",
+    "vllm/v1/kv_offload/file_mapper.py": "c1edb0a15924c2d84c2a784094c2da7e14a26c3a12389b6dfcfaf1de20e7b474"
+  }
+}

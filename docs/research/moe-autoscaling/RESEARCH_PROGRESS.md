@@ -88,3 +88,12 @@ interrupted traffic step is retained and never replayed in the same workspace.
 Archive integrity and descriptive analysis can run entirely offline. Stage 1
 execution and scientific validity still depend on approved infrastructure inputs
 and actual H200 evidence. Prior milestones, failed attempts and approvals stand.
+
+## 2026-12-05 — Kaggle persisted-state diagnostic prepared
+
+[The isolated T4 ×2 experiment](../../../next_persistence/README.md) uses the
+pinned vLLM release and real tiny Qwen3-Next prefill. It gates continuation on
+native filesystem-store receipts, complete producer exit, fresh rank-local
+restore, matching output and an empty-store recomputation control. This qualifies
+only T4 FP16 state persistence if it passes on Kaggle. The H200 procedure and
+existing physical approval gates are unchanged. No physical result is recorded here.

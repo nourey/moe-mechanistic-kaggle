@@ -1,0 +1,86 @@
+# Kaggle T4 ×2: Qwen3-Next prefill state restart diagnostic
+
+This experiment checks real FA KV, GDN recurrent and convolution state after
+terminating a producer and launching a fresh process. It uses the pinned
+vLLM 0.31.0 release (`db9527a46873454610df6dbedf79a36d6bf1a7f6`), with
+`OffloadingConnector` / `TieringOffloadingSpec` / native `fs`. It leaves the
+H200/OpenShift deployment alone.
+
+Use a fresh Kaggle notebook with T4 ×2 and Internet. No API tokens, external
+listeners, compilation, alternate version or changes to the notebook's
+base Python are required. The base PyTorch 2.11 cannot satisfy this vLLM
+release's 2.13 pin. Installation uses a new venv without ensurepip. Base pip
+first resolves binary wheels from PyPI, computes a disk envelope from resolved
+wheel lengths, and then installs using the exact resolved SHA-256 hashes.
+System dependencies, GPU state, /dev/shm and disk are checked first.
+An unsupported runtime is a recorded blocker. Do not retry by modifying
+driver/CUDA files or silently substituting another backend.
+
+From the repository checkout:
+
+```bash
+python -m next_persistence.run --workspace /kaggle/working/next-state-run --install
+```
+
+For a metadata-only preflight, use `--preflight-only` with a separate new workspace.
+Return the printed `next-persistence-*.zip` and `.sha256`. The driver prints the
+archive path even on a failed attempt. All work directories are preserved.
+Do not start the driver again with the same working directory.
+
+The first model is `tiny-random/qwen3-next-moe` at
+`f1b9c0ff6f26e829cba51151b9c62f66c7bbc503`. Its UNQUANTIZED weights are loaded as FP16.
+It retains three GDN layers and one full-attention layer, 32 routed experts, top-10
+and a shared expert. Token IDs are fixed synthetic input text equivalents.
+All distributed work uses TP1/PP1/DP2/EP2 with native Triton GDN/attention/MoE and
+AllGather/ReduceScatter. ModelRunnerV1, eager mode and synchronous scheduling are
+explicit choices for this Turing functional diagnostic. There is no DBO/EPLB,
+DeepEP/GEMM, FP8, NIXL, CUDA Graph or throughput claim here.
+
+If physical startup specifically rejects the tiny checkpoint's kernel dimensions,
+the explicit `--reduced` option generates deterministic local Next weights and
+uses the same native cache path. It keeps four layers, 128-dimensional GDN head
+state, routed/shared experts and equivalent TP/DP/EP. It widens the MoE hidden and
+intermediate dimensions and reduces vocab and head counts. It is a different
+checkpoint and will be reported as such. Reuse the first verified interpreter
+(e.g. `/kaggle/working/next-state-run/venv/bin/python` without `--install`) with
+a fresh workspace. No automatic retry or fallback is attempted on a persistence,
+storage, ABI or unsupported-kernel failure.
+
+## Sequence and outcome rules
+
+- A starts a normal cold reference and measures both native cache layouts.
+  The corpus uses the common native cache block boundary B. Aligned cases target
+  the checkpoint at B and provide one trailing input token. Unaligned cases
+  provide an additional predeclared short suffix, recording the effective restored
+  frontier and how much of the suffix executes. All runs use the exact frozen
+  token lists on both owner ranks. A different model layout fails the join.
+- B has two lifetimes. The producer runs real prefill and produces one token.
+  It waits for successful filesystem store receipts on all cache groups and then
+  shuts down. The outer driver checks the process group is gone, compute process
+  inventory empty and both GPU memory readings returned to the initial envelope
+  before hashing the persisted files and launching the fresh reader.
+- The reader obtains files via the native scheduler. The checker requires per-owner
+  per-request filesystem store→load→GPU load completion before the decode grant,
+  positive byte counts, exact group coverage and the prompt tokens actually applied.
+  The GDN group's receipt includes the native convolution and recurrent state
+  shapes and dtypes. Files are hashed as native packed blocks, not decoded as
+  individual tensor dumps. Native transfer and host-observation durations are
+  reported separately.
+- C starts a third cold connector lifetime with a distinct empty store. The
+  checker requires a native miss and full prompt work. B requires a native hit
+  and only the allowed tail. Matching sampled token IDs is required but not
+  sufficient. Selected-token log probabilities use a predeclared 0.08 absolute
+  functional tolerance. These are log probabilities, not full logits.
+
+**PASS** requires all four case rows to pass, with clean process teardown, unchanged
+persisted source file hashes and no invalid GPU blocks.
+**FAIL** means the model phase started and a required launch, state, identity,
+arithmetic or cleanup check failed. **BLOCKED** records preflight, storage,
+installation, runtime or model-preparation barriers before experiment launch.
+`PREFLIGHT_PASS` verifies only hardware inventory and release metadata.
+
+The ZIP contains the environment, model/revision and package receipts, wheel
+resolution and hashes, processes, rank event streams, GPU release evidence,
+store file hashes/sizes, frozen prompts, outputs, comparisons, and all available
+error logs. Large weights, wheel downloads and raw cache payloads are outside the
+ZIP. The archive manifest verifies exactly the bytes returned for review.
