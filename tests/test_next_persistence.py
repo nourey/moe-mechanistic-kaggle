@@ -52,6 +52,20 @@ class PersistenceEvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"different cache"):
             plan({0:layout,1:{**layout,"hash_tokens":64}},4096)
 
+    def test_equal_hash_and_block_sizes_keep_checkpoint_inside_prefill(self):
+        _, layout, *_ = self.fixture()
+        block = 544  # Measured hybrid cache block size on T4.
+        layout["hash_tokens"] = block
+        for group in layout["groups"]:
+            group["block"] = block
+        cases = plan({0: layout, 1: layout}, 4096)
+        for rank in (0, 1):
+            aligned = cases[f"dp{rank}-aligned"]
+            unaligned = cases[f"dp{rank}-unaligned"]
+            self.assertEqual((len(aligned["tokens"]), aligned["max_tail"]), (545, 1))
+            self.assertEqual((len(unaligned["tokens"]), unaligned["max_tail"]), (1087, 543))
+            self.assertEqual(len(unaligned["tokens"]) // block * block, unaligned["boundary"])
+
     def test_restore_has_file_to_gpu_chain_and_byte_jobs_are_counted_once(self):
         value = check_case("aligned", *self.fixture())
         self.assertEqual(value["external_tokens"],128)

@@ -38,15 +38,17 @@ def plan(layouts, vocab):
     require(layout["mamba_mode"] == "align", "expected native align mode")
     block = math.lcm(*(g["block"] for g in layout["groups"]))
     grain = layout["hash_tokens"]
-    require(type(grain) is int and grain > 0 and block % grain == 0 and block >= 2
+    require(type(grain) is int and grain > 0 and block % grain == 0 and block >= 3
             and 2 * block + 9 <= 8192, "unsupported or over-budget native checkpoint span")
-    # An extra input token leaves a checkpoint strictly before the sampling boundary.
-    return {name: {"rank": rank, "boundary": block, "hash_tokens": grain,
-                   "max_tail": 1 if name.endswith("-aligned") else 1 + max(1, min(grain, block - 1)),
-                   "tokens": random.Random(1525 + index).sample(
-                       range(32, min(vocab, 150000)),
-                       block + 1 if name.endswith("-aligned") else block + 1 + max(1, min(grain, block - 1)))}
-            for index, (name, rank) in enumerate(CASES.items())}
+    cases = {}
+    for index, (name, rank) in enumerate(CASES.items()):
+        # Keep a full shared checkpoint strictly inside the prefill. Ending
+        # at the next full boundary can prevent the native GDN split at B.
+        tail = 1 if name.endswith("-aligned") else min(grain + 1, block - 1)
+        cases[name] = {"rank": rank, "boundary": block, "hash_tokens": grain, "max_tail": tail,
+                       "tokens": random.Random(1525 + index).sample(
+                           range(32, min(vocab, 150000)), block + tail)}
+    return cases
 
 
 def check_case(name, expected, layout, outcomes, events, stored_files):

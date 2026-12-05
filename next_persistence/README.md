@@ -77,6 +77,16 @@ called a BaseModel method on the native `KVTransferConfig` dataclass. The
 receipt now uses dataclass serialization. No filesystem writes, restore or
 empty-store control were exercised in that run.
 
+In `next-persistence-20261205T091058Z-66b67713.zip`, the producer
+completed all four requests and ten native filesystem store jobs (6,684,672
+bytes). Both 545-token cases wrote all four cache groups. Both 1,088-token
+cases wrote only attention KV. With a 544-token block and hash grain, the
+old “unaligned” input ended exactly at the second block boundary. The native
+scheduler granted all 1,088 tokens at once, with no intermediate GDN
+checkpoint at 544. The revised corpus ends strictly between the first and
+second boundary (1,087 tokens for that layout) and retains the all-group store,
+restore and negative-control checks. Restore was not launched in that run.
+
 - A starts a normal cold reference and measures both native cache layouts.
   The corpus uses the common native cache block boundary B. Aligned cases target
   the checkpoint at B and provide one trailing input token. Unaligned cases
