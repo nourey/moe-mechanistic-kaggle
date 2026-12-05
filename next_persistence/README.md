@@ -123,3 +123,68 @@ resolution and hashes, processes, rank event streams, GPU release evidence,
 store file hashes/sizes, frozen prompts, outputs, comparisons, and all available
 error logs. Large weights, wheel downloads and raw cache payloads are outside the
 ZIP. The archive manifest verifies exactly the bytes returned for review.
+
+## Complete original-prefix restore diagnostic
+
+The retained physical baseline `next-persistence-20261205T091857Z-3057cb19.zip`
+(`75611fa4c63d2999aa62f6708583e486ecd23df4de59a4a56bf92fc2c3da16a4`)
+passed 4/4 and restored 544 tokens per request. It recomputed 1 or 543 original
+input tokens, so it did not demonstrate zero original-input recomputation.
+`frozen_plan.json` is the exact prompt plan from that ZIP. The new variants
+verify its SHA-256 before use. Neither original prompt is padded, truncated or
+regenerated.
+
+| `--variant` | Prefix match unit | Consumer input | Question |
+|---|---|---|---|
+| `baseline` | Native default | Original prompt | Reproduce the historical prefix-reuse protocol |
+| `control` | Native default | Original prompt | Optional matched rerun with the same two-step producer as A/B/C |
+| `A` | 1 | Original prompt | Can fine-grained state be stored, and what remains replayed without Y1? |
+| `B` | Native default | Original prompt plus producer Y1 | What does reusing Y1 change at coarse granularity? |
+| `C` | 1 | Original prompt plus producer Y1 | Can all original tokens be restored before the Y1 forward? |
+
+Run C first in a fresh workspace using the established interpreter, for example:
+
+```bash
+/kaggle/working/next-state-grj3irhj/run/venv/bin/python -m next_persistence.run \
+  --workspace /kaggle/working/next-persistence-zero-C \
+  --phase-timeout-seconds 900 --variant C
+```
+
+Run A and B independently with distinct workspace names for the controls. Each
+variant runs its own uninterrupted reference, producer, restore and empty-store
+lifetimes. No extra model/kernel/NCCL trial is needed. The runtime/package and
+effective-layout checks still execute. The original baseline is sufficient to
+show the earlier replay counts. Use `control` if estimating marginal effects
+with producer execution held fixed across all four conditions.
+
+The fine variants require the connector's native partial-tail capability at
+runtime. Its pinned checks include divisible cache-group and state alignment,
+a uniform physical block, one block per offload chunk, an aligned recurrent
+group with a finer hash unit, compatible sliding-window groups, DCP1 and no
+EAGLE. They also require exact prompt-end store records and successful file
+completions for every group at a partial boundary. Terminal delivery alone does
+not prove materialization. The producer processes Y1 in a normal second token
+step. This exercises the supported running-request copy-on-write handoff before
+the GDN state is overwritten. The filesystem connector does not implement the
+finish-only partial-tail handoff used by some other connectors. No vLLM guard
+or source is changed.
+
+C requires a native hit at the original prompt length, contiguous applied
+positions with zero original prompt work and Y1 observed once at position N
+in the first worker query. It joins the exact per-group prompt-end keys through
+file hash, native load, GPU completion and grant. Producer Y2 is not provided
+to the consumer. The consumer's seven sampled tokens and sampled-token log
+probabilities are compared with reference Y2–Y8 under the original 0.08
+tolerance. The empty-store run uses the same appended Y1 where applicable,
+requires zero external hit and verifies full original prompt work.
+
+The benchmark uses a fresh request for the appended-Y1 diagnostic. This
+does not rehydrate an EngineCore request with a populated generated-token
+history, RNG, penalties, stopping state or lifecycle. The archive separately
+records the scheduler's new-request and post-grant prefilling flags, prior
+output-history length, the runner's prompt-frontier predicate and actual GDN
+prefill/decode metadata delivered to the model. A one-token GDN decode kernel
+and a fresh logical request can coexist. A PASS in C applies to zero original
+input work and deterministic suffix correctness for this fixture. Production
+native request migration and other model/parallelism regimes require separate
+evidence.

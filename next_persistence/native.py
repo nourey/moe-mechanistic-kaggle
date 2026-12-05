@@ -8,7 +8,7 @@ from vllm.v1.core.sched.scheduler import Scheduler
 from vllm.v1.kv_offload.base import get_offload_group_idx
 from vllm.v1.worker.gpu_worker import Worker
 
-from .contract import require
+from .contract import VARIANTS, require
 
 
 class ObservedScheduler(Scheduler):
@@ -45,13 +45,16 @@ class ObservedScheduler(Scheduler):
     def schedule(self, throttle_prefills=False):
         result = super().schedule(throttle_prefills=throttle_prefills)
         jobs = {}
+        new_requests = {entry.req_id for entry in result.scheduled_new_reqs}
         for rid, count in result.num_scheduled_tokens.items():
             request = self.requests[rid]
             frontier = request.num_computed_tokens - count
             require(frontier >= 0, "unexpected native grant frontier")
             prompt_work = max(0, min(count, self.prompt_lengths[rid] - frontier))
             jobs[rid] = {"request": rid, "grant": count, "frontier_before_grant": frontier,
-                         "prompt_work": prompt_work}
+                         "prompt_work": prompt_work, "scheduler_is_prefill_chunk": request.is_prefill_chunk,
+                         "new_worker_request": rid in new_requests,
+                         "scheduler_output_history_length": request.num_output_tokens}
             self.emit("grant", **jobs[rid])
         if jobs:
             self.pending_grants[id(result)] = jobs
@@ -75,6 +78,21 @@ class ObservedScheduler(Scheduler):
         def key_row(key):
             return {"hex": key.hex(), "group": get_offload_group_idx(key),
                     "path": str(Path(tier.file_mapper.get_file_name(key)).relative_to(root))}
+
+        fine_hash, _ = VARIANTS[os.environ.get("NEXT_PERSISTENCE_VARIANT", "baseline")]
+        if fine_hash:
+            require(self.hash_block_size == 1 and native.config.supports_partial_tail,
+                    "native partial-tail path is unavailable for the effective cache layout")
+            tracker = native._events_tracker
+            record_partial = tracker.record_partial_store
+
+            def record_partial_store(request, group, boundary, key):
+                result = record_partial(request, group, boundary, key)
+                self.emit("partial_store", request=request.request_id, group=group.group_idx,
+                          boundary=boundary, key=key.hex())
+                return result
+
+            tracker.record_partial_store = record_partial_store
 
         for direction in ("store", "load"):
             name = "submit_" + direction
@@ -136,10 +154,49 @@ class ObservedScheduler(Scheduler):
             return result
         native.update_connector_output = completed
         self.emit("fs_configuration", native_type=type(tier).__name__, direct_io=tier._use_o_direct,
-                  bytes_per_native_slot=tier._block_size, mapper=tier.file_mapper.get_run_config())
+                  bytes_per_native_slot=tier._block_size, mapper=tier.file_mapper.get_run_config(),
+                  supports_partial_tail=native.config.supports_partial_tail)
 
 
 class ObservedWorker(Worker):
+    def load_model(self, *, load_dummy_weights: bool = False) -> None:
+        super().load_model(load_dummy_weights=load_dummy_weights)
+        root = Path(os.environ["NEXT_PERSISTENCE_STAGE"])
+        if root.name != "restore" or os.environ.get("NEXT_PERSISTENCE_VARIANT", "baseline") == "baseline":
+            return
+        rank = self.parallel_config.data_parallel_rank
+        runner = self.model_runner
+        build_metadata = runner._build_attention_metadata
+
+        def observe(*args, **kwargs):
+            metadata, shared = build_metadata(*args, **kwargs)
+            scheduled = kwargs.get("num_scheduled_tokens")
+            if scheduled:
+                require(len(scheduled) == 1 and isinstance(metadata, dict), "expected isolated eager request")
+                ((rid, count),) = scheduled.items()
+                index = runner.input_batch.req_ids.index(rid)
+                start = int(runner.query_start_loc.np[index])
+                end = int(runner.query_start_loc.np[index + 1])
+                position = int(runner.input_batch.num_computed_tokens_cpu[index])
+                prompt_length = int(runner.input_batch.num_prompt_tokens_cpu_tensor[index])
+                require(end - start == count > 0, "native query span does not match grant")
+                gdn = {layer: {"prefills": row.num_prefills, "decodes": row.num_decodes,
+                               "prefill_tokens": row.num_prefill_tokens, "decode_tokens": row.num_decode_tokens}
+                       for layer, row in metadata.items() if type(row).__name__ == "GDNAttentionMetadata"}
+                require(bool(gdn), "native GDN execution metadata unavailable")
+                with (root / f"worker-rank-{rank}.jsonl").open("a") as stream:
+                    stream.write(json.dumps({
+                        "event": "worker_input", "rank": rank, "pid": os.getpid(), "request": rid,
+                        "monotonic_ns": time.monotonic_ns(), "position": position, "query_tokens": count,
+                        "first_input_token": int(runner.input_ids.np[start]),
+                        "last_input_token": int(runner.input_ids.np[end - 1]),
+                        "runner_is_prefilling": position < prompt_length, "native_prompt_length": prompt_length,
+                        "gdn": gdn,
+                    }) + "\n")
+            return metadata, shared
+
+        runner._build_attention_metadata = observe
+
     def determine_available_memory(self) -> int:
         rank = self.parallel_config.data_parallel_rank
         start_ns = time.monotonic_ns()

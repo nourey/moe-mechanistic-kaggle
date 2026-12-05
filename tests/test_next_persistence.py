@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock, patch
 
 from next_persistence import run as runner
-from next_persistence.contract import VLLM_REVISION, check_case, plan, read
+from next_persistence.contract import VLLM_REVISION, check_case, frozen_plan, plan, read
 from next_persistence.run import gpu_rows, store_inventory
 from next_persistence.worker import worker_identities
 
@@ -65,6 +65,66 @@ class PersistenceEvidenceTests(unittest.TestCase):
             self.assertEqual((len(aligned["tokens"]), aligned["max_tail"]), (545, 1))
             self.assertEqual((len(unaligned["tokens"]), unaligned["max_tail"]), (1087, 543))
             self.assertEqual(len(unaligned["tokens"]) // block * block, unaligned["boundary"])
+
+    def test_new_variants_use_the_exact_baseline_corpus(self):
+        cases = frozen_plan(150000, max_length=8192)
+        self.assertEqual([len(case["tokens"]) for case in cases.values()], [545, 1087, 545, 1087])
+        with self.assertRaisesRegex(ValueError, "unsupported"):
+            frozen_plan(150000, max_length=1024)
+
+    def continuation_fixture(self, variant):
+        expected, layout, outputs, events, files = self.fixture()
+        n = len(expected["tokens"])
+        reuse = variant in ("B", "C")
+        hit = n if variant == "C" else n - 1
+        outputs["reference"]["tokens"][0] = 41
+        outputs["producer"]["tokens"] = [41, 42]
+        events["producer"].append({**events["producer"][3], "grant": 1, "frontier_before_grant": n})
+        for phase in events:
+            resumed = reuse and phase in ("restore", "empty")
+            if phase in ("restore", "empty"):
+                if resumed:
+                    outputs[phase]["reused_y1"] = 41
+                    outputs[phase]["tokens"] = outputs[phase]["tokens"][1:]
+                    outputs[phase]["logprobs"] = outputs[phase]["logprobs"][1:]
+                    events[phase][0]["prompt_tokens"] = n + 1
+                else:
+                    outputs[phase]["tokens"][0] = 41
+            start = hit if phase == "restore" else 0
+            count = n + int(resumed) - start
+            events[phase][3].update(frontier_before_grant=start, grant=count)
+            if phase == "restore":
+                events[phase][1]["external_tokens"] = hit
+                events[phase][2].update(frontier_before_grant=start, grant=count,
+                                        scheduler_is_prefill_chunk=False, new_worker_request=True,
+                                        scheduler_output_history_length=0)
+                events[phase].append(dict(event="worker_input", request="restore-internal",
+                                          rank=0, position=start, query_tokens=count, monotonic_ns=120,
+                                          first_input_token=41, last_input_token=41,
+                                          gdn={"gdn": {"prefill_tokens": 0, "decode_tokens": count}}))
+        for key in events["producer"][4]["keys"]:
+            events["producer"].append(dict(event="partial_store", request="producer-internal",
+                                           key=key["hex"], group=key["group"], boundary=n))
+        return expected, layout, outputs, events, files
+
+    def test_continuation_matrix_separates_prompt_work_from_y1(self):
+        for variant, replay in (("control", 1), ("A", 1), ("B", 1), ("C", 0)):
+            with self.subTest(variant=variant):
+                result = check_case("aligned", *self.continuation_fixture(variant), variant=variant)
+                self.assertEqual(result["prompt_work"]["restore"], replay)
+                self.assertFalse(result["native_request_continuation"])
+                self.assertEqual(result["reused_y1"], 41 if variant in ("B", "C") else None)
+
+    def test_zero_recompute_rejects_forged_boundary_or_wrong_worker_token(self):
+        for mutate, error in (
+            (lambda events: events["producer"][-1].update(boundary=128), "exact prompt-end state"),
+            (lambda events: events["restore"][-1].update(last_input_token=777), "producer token"),
+            (lambda events: events["restore"][1].update(external_tokens=128), "native hit"),
+        ):
+            expected, layout, outcomes, events, files = self.continuation_fixture("C")
+            mutate(events)
+            with self.assertRaisesRegex(ValueError, error):
+                check_case("aligned", expected, layout, outcomes, events, files, variant="C")
 
     def test_restore_has_file_to_gpu_chain_and_byte_jobs_are_counted_once(self):
         value = check_case("aligned", *self.fixture())

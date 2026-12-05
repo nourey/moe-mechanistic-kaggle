@@ -97,3 +97,20 @@ native filesystem-store receipts, complete producer exit, fresh rank-local
 restore, matching output and an empty-store recomputation control. This qualifies
 only T4 FP16 state persistence if it passes on Kaggle. The H200 procedure and
 existing physical approval gates are unchanged. No physical result is recorded here.
+
+## 2026-12-05 — T4 prefix persistence verified, zero-recompute follow-up prepared
+
+The preserved T4 archive `next-persistence-20261205T091857Z-3057cb19.zip`
+(`75611fa4c63d2999aa62f6708583e486ecd23df4de59a4a56bf92fc2c3da16a4`,
+experiment `b0cf63a2ff9b26faa260326210f8accb3b4c2b60`) passed all four
+cases. Both owners recovered attention KV and three GDN groups in fresh
+processes. Reference and restore sampled outputs matched. The empty-store
+control recomputed all original inputs. The restored runs still computed 1
+or 543 original prompt tokens. This is bounded prefix reuse.
+
+The [isolated follow-up](../../../next_persistence/README.md#complete-original-prefix-restore-diagnostic)
+holds the archived prompts fixed and independently varies native hash granularity
+and reuse of the producer's first sampled token. Exact prompt-end writes, process
+separation, native loads, applied original work and worker classification are
+tracked separately. Local tests do not qualify the new GPU variants. The
+H200/OpenShift implementation and its physical gates are unchanged.
