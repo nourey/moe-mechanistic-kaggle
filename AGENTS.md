@@ -54,6 +54,13 @@ change. Documentation-only work needs link/provenance/privacy/staging checks;
 it does not require rerunning CPU or GPU experiments. Keep historical M1-002
 IN_PROGRESS and G0 NOT_ACCEPTED unless their actual owner acceptance changes.
 
-## H200 implementation boundary — 2026-11-29
+## Current operator entry point — 2026-12-06
 
-Read docs/research/moe-autoscaling/H200_IMPLEMENTATION.md and deploy/openshift/h200/README.md before using the new package. Preserve FP8/natural-feature semantics and the unrelated 13-file Qwen patch. Stage 1 is four GPUs P+D1; Stage 2 six resident GPUs for matched intervention. Do not run cluster/GPU commands until owner review and explicit access/allocation authorization. Missing mechanism observations stay UNVERIFIED; never edit qualification status to bypass them.
+Start with [HANDOFF.md](HANDOFF.md) for the single-node temporal filesystem
+experiment. It runs P first, releases its two GPUs, then qualifies D1 and D2 on
+four full H200s. Use its linked phase commands and approval boundaries. The
+repository grants no cluster access, allocation or physical-run authorization.
+
+## Historical concurrent NIXL implementation boundary — 2026-11-29
+
+For the separate concurrent NIXL package, see docs/research/moe-autoscaling/H200_IMPLEMENTATION.md and deploy/openshift/h200/README.md. Preserve FP8/natural-feature semantics and the unrelated 13-file Qwen patch. Its Stage 1 uses four GPUs P+D1 and its Stage 2 uses six resident GPUs for matched intervention. Do not run cluster/GPU commands until owner review and explicit access/allocation authorization. Missing mechanism observations stay UNVERIFIED; never edit qualification status to bypass them.

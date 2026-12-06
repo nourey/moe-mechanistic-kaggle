@@ -175,3 +175,12 @@ scripted new-request D2 intervention. The first physical gate is a bounded
 four-rank H200 qualification. It requires native model/kernel and observer
 evidence plus exact restore/Y1/zero-recompute joins. H200 has not been
 executed. The old NIXL protocol, prior evidence and approval states stand.
+
+## 2026-12-06 — External operator handoff
+
+The [root handoff](../../../HANDOFF.md) is the entry point for the one-node
+temporal experiment. It separates site preparation, minimal physical qualification,
+discovery and later matched D2 runs, and routes operators to the versioned commands.
+The temporal implementation baseline is `8a64c60d020592a71a6f6971625ae240a870c1ff`.
+The next execution gate is a separately authorized six-prompt preparation and
+four-rank H200 qualification. No physical result or approval is added here.

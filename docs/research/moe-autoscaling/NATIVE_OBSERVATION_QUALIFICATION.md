@@ -113,17 +113,12 @@ After explicit authorization, examples of existing commands are:
 # Tiny operational calendar only; this is not a saturation or E0 experiment.
 python -m h200_research freeze --corpus corpus.json --mode E0-A --rates 1 --seconds 4 --max-requests 4 --output q-trace.json
 python -m h200_research qualify-observation --config config.json --trace q-trace.json --authorization q-observation-authorization.json --output evidence/q-observation
-# After bounded native drain, for EACH actual private underlying rank listener:
-python - <<'PY'
-import json, os, urllib.request
-request = urllib.request.Request(os.environ['RANK_VLLM_URL'].rstrip('/') + '/research/observations/flush',
-    data=b'{}', method='POST', headers={'Content-Type':'application/json',
-    'Authorization':'Bearer ' + os.environ['MOE_RESEARCH_CONTROL_TOKEN']})
-with urllib.request.urlopen(request, timeout=35) as response:
-    receipt = json.load(response)
-with open(os.environ['FLUSH_RECEIPT_PATH'], 'x') as output:
-    json.dump(receipt, output, indent=2)
-PY
+```
+
+After the [private rank flush](#flush-private-rank-observation-evidence), collect,
+check and package the NIXL/Gateway run with these existing commands:
+
+```bash
 python -m h200_research collect --config config.json --output evidence/native-collection
 python -m h200_research check-native-capture --frames NATIVE_FRAME_JSON_FILES --native NATIVE_JSONL_FILES --output evidence/native-check.json
 python -m h200_research pack --root evidence
@@ -132,8 +127,33 @@ python -m h200_research pack --root evidence
 The authorization scope is `native-observation-qualification`, binding run/config,
 owner approval and expiry. CLI enforces at most 128 offers / 120 scheduled seconds;
 existing request timeouts and follow-up still apply. This is not a way to bypass
-the separate FULL_PASS/`E0` gate. For D, use private **8200/8201** vLLM addresses,
-not sidecar 8000/8001; P uses direct 8000/8001. Credential stays out of logs/ZIP.
+the separate FULL_PASS/`E0` gate.
+
+### Flush private rank observation evidence
+
+After bounded native drain and before copying `/evidence` or deleting a Pod,
+run this on the operator host for **each** private underlying rank listener.
+Set `RANK_VLLM_URL` to its base address and `FLUSH_RECEIPT_PATH` to a new file
+in the evidence directory. Set `MOE_RESEARCH_CONTROL_TOKEN` through the approved
+secret path and keep it out of logs and shell history.
+
+```bash
+python - <<'PY'
+import json, os, urllib.request
+request = urllib.request.Request(os.environ['RANK_VLLM_URL'].rstrip('/') + '/research/observations/flush',
+    data=b'{}', method='POST', headers={'Content-Type':'application/json',
+    'Authorization':'Bearer ' + os.environ['MOE_RESEARCH_CONTROL_TOKEN']})
+opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+with opener.open(request, timeout=35) as response:
+    receipt = json.load(response)
+with open(os.environ['FLUSH_RECEIPT_PATH'], 'x') as output:
+    json.dump(receipt, output, indent=2)
+PY
+```
+
+For D, use private **8200/8201** vLLM listeners behind the chosen host forwards.
+P uses direct **8000/8001**. The same flush works with the temporal direct-rank
+setup. Use the temporal runbook for its other commands.
 Flush is a fixed worker RPC, not Core attestation, arbitrary RPC, or a GPU barrier.
 Retain every returned pending/error/drop count; retry only after natural progress,
 never label incomplete copies complete. No new collection transport is introduced.

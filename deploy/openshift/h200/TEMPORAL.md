@@ -10,9 +10,9 @@ its historical gates remain in the repository.
 
 ## 1. Prepare on the operator host
 
-Use the [existing model and image procedure](README.md#immutable-build-and-local-preparation).
-Rebuild the derived image from this source checkpoint so it includes the
-external connector and the temporal observers. Record the image digest and
+Use the [shared build procedure](image/BUILDING.md) and the operator inputs in
+the [root handoff](../../../HANDOFF.md). Rebuild the image from the reviewed
+checkout so it includes the external connector and temporal observers. Record the image digest and
 build/patch receipts. Verify native DeepEP, DeepGEMM, CUDA/NCCL/NVSHMEM and model
 imports. The CPU operator needs Python 3.12+, `httpx`, `datasets` and the
 model's compatible `transformers` tokenizer. Freeze and retain those versions.
@@ -24,7 +24,7 @@ python -m h200_research.temporal template --base deploy/openshift/h200/config.ex
 python -m h200_research.operator verify-model --target /absolute/path/to/next-fp8
 python -m h200_research.temporal corpus --config "$E/site.json" \
   --model-path /absolute/path/to/next-fp8 --dataset-revision "$ULTRACHAT_COMMIT" \
-  --discovery 512 --validation 64 --qualification 4 --output "$E/corpus.json"
+  --discovery 1 --validation 1 --qualification 4 --output "$E/corpus.json"
 python -m h200_research.temporal render --config "$E/site.json" --phase producer --output "$E/producer"
 kustomize build "$E/producer"
 ```
@@ -40,17 +40,24 @@ local GPU fabric and private rank access. The temporal renderer omits EPP,
 Gateway, sidecar, benchmark image and UCX inputs. The point of this run is
 native filesystem restore. The original P/D deployment has its own inputs.
 
-Use `--candidate` to render unresolved templates offline. Candidate Pods carry a
-scheduling gate. Before creating resources, have the operator confirm context,
+Model verification and corpus preparation require the model manifest and
+tokenizer files on the executing filesystem. If the model PVC is reachable
+only in an approved CPU preparation Pod, run those commands there with the
+same checkout, dependencies and site config. Copy the manifest and frozen
+`corpus.json` back to the operator host; render on the host.
+
+Use `--candidate` to render unresolved templates offline. The renderer adds a
+scheduling gate when inputs are unresolved. Always use a final render without
+`--candidate` for reviewed deployment. Before creating resources, confirm context,
 namespace access, actual four free full H200s, PVCs and SCC admission. Check
 `oc auth can-i` for the named resources, Pod exec/port-forward/logs and deletion
 of these owned resources. Review server-side dry runs of the overlay and the
 serving Pod spec (including SCC). These live checks need explicit infrastructure
 authorization. The renderer itself performs no cluster operations.
 
-Start with `--discovery 1 --validation 1 --qualification 4` for the first physical
-attempt if conserving GPU time. The 512-case discovery corpus is a separate
-frozen preparation after that gate. The selection takes the first user turn,
+The command above prepares the six-prompt physical qualification corpus. After
+review, prepare a separate frozen corpus with `--discovery 512 --validation 64
+--qualification 4` for discovery and later validation. The selection takes the first user turn,
 applies the pinned chat template, removes duplicate token sequences and
 samples a fixed-seed bounded scan. Over-context samples are excluded whole.
 Qualification and validation inputs are disjoint from discovery. If reference
@@ -72,6 +79,16 @@ oc -n "$NS" wait --for=condition=Ready "pod/$RUN-p-0" --timeout=1800s
 oc -n "$NS" port-forward "pod/$RUN-p-0" 18000:8000 18001:8001
 ```
 
+Query `/health` on both forwarded P ports before producing. Capture the effective
+runtime inside this Pod with the [runtime probe below](#effective-runtime-probe)
+before the producer is stopped.
+
+```bash
+for port in 18000 18001; do
+  curl --noproxy '*' --fail --silent --show-error --max-time 10 "http://127.0.0.1:$port/health" || exit 1
+done
+```
+
 For each live client command, first pass `--checkpoint` in place of
 `--authorization`. Save its output as the `checkpoint` value in a separate
 owner-reviewed JSON record containing `approved: true`, `reviewer` and
@@ -90,9 +107,6 @@ oc -n "$NS" exec "$RUN-p-0" -- python -m h200_research.temporal seal-store \
   --config /scratch/site.json --corpus /scratch/corpus.json --references /scratch/references.json \
   --native /evidence --store-path "/persistent/$STORE_ID" --output /scratch/store-seal.json
 oc -n "$NS" cp "$RUN-p-0:/scratch/store-seal.json" "$E/store-seal.json"
-mkdir -p "$E/native/p"
-oc -n "$NS" cp "$RUN-p-0:/evidence/." "$E/native/p"
-oc -n "$NS" logs "$RUN-p-0" > "$E/producer-server.log"
 ```
 
 The store seal joins every original prompt to applied native grants and
@@ -102,8 +116,18 @@ completion. If the seal reports pending stores, allow up to 45 seconds for
 native progress and try sealing again before deleting the producer. Do not
 resubmit requests to advance the store. Stop if any group, hash or prompt is
 missing or a filesystem write failed. Freeze the persisted files independently
-of Pod lifetime. Capture the producer Pod UID, per-rank device UUIDs and
-shutdown logs.
+of Pod lifetime. [Flush both private P rank listeners](../../../docs/research/moe-autoscaling/NATIVE_OBSERVATION_QUALIFICATION.md#flush-private-rank-observation-evidence)
+before collection or deletion. Retain the receipts and check their pending,
+error and drop fields. Only retry after native progress; missing or incomplete
+captures leave the mechanism unverified. Capture the Pod UID, per-rank UUIDs
+and logs. Use approved cluster logging for shutdown lines after Pod deletion.
+
+```bash
+mkdir -p "$E/native/p"
+oc -n "$NS" cp "$RUN-p-0:/evidence/." "$E/native/p"
+oc -n "$NS" logs "$RUN-p-0" > "$E/producer-server.log"
+```
+
 After deleting only the owned producer overlay, wait for the Pod to disappear
 and have the infrastructure owner record both producer GPU UUIDs released.
 Retain the actual release and storage evidence. Create `release.json` from that
@@ -146,6 +170,28 @@ consumer tokens. Natural EOS is enabled. At qualification the subsequent
 token IDs, final reason and sampled log probabilities must match the
 reference within the existing absolute tolerance.
 
+Before qualification, query `/health` on **each** private forwarded rank port
+and retain the results. The Kubernetes Pod probe checks rank 0 only.
+
+```bash
+for port in 18200 18201 18300 18301; do
+  curl --noproxy '*' --fail --silent --show-error --max-time 10 "http://127.0.0.1:$port/health" || exit 1
+done
+```
+
+### Effective runtime probe
+
+While each owned P, D1 and D2 Pod exists, capture the effective runtime from
+its container using the command below with `POD` set to that Pod's name. Copy
+the probe and logs before deleting the Pod. Cross-check actual GPUs, driver and
+fabric with the site's device receipts. Read the JSON `status` and `checks`
+alongside the import errors and runtime pins. CLI completion alone does not
+establish imports, kernels or communication.
+
+```bash
+oc -n "$NS" exec "$POD" -- python -m h200_research runtime-probe --output /evidence/runtime.json
+```
+
 ```bash
 oc -n "$NS" cp "$E/store-seal.json" "$RUN-d1-0:/scratch/store-seal.json"
 oc -n "$NS" exec "$RUN-d1-0" -- python -m h200_research.temporal verify-store \
@@ -155,6 +201,12 @@ python -m h200_research.temporal qualify --config "$E/site.json" --corpus "$E/co
   --references "$E/references.json" --store "$E/store-seal.json" --handoff "$E/handoff.json" \
   --store-verification "$E/store-verified.json" \
   --endpoints "$E/decode-ranks.json" --output "$E/q-client.json" --authorization "$E/qualify-approval.json"
+```
+
+After native drain, [flush each private D1/D2 rank listener](../../../docs/research/moe-autoscaling/NATIVE_OBSERVATION_QUALIFICATION.md#flush-private-rank-observation-evidence)
+before copying. Keep the pending/error/drop receipts and any incomplete frames.
+
+```bash
 mkdir -p "$E/native/d1" "$E/native/d2"
 oc -n "$NS" cp "$RUN-d1-0:/evidence/." "$E/native/d1"
 oc -n "$NS" cp "$RUN-d2-0:/evidence/." "$E/native/d2"
@@ -195,9 +247,20 @@ python -m h200_research.temporal replay --config "$E/site.json" --corpus "$E/cor
   --store-verification "$E/store-verified.json" \
   --qualification "$E/q-state.json" --trace "$E/discovery-trace.json" --endpoints "$E/decode-ranks.json" \
   --arm discovery --output "$E/discovery-client" --authorization "$E/discovery-approval.json"
-# Run a bounded metrics window during replay. Save DCGM and profiler exports separately.
+```
+
+Start the metrics window in **another terminal** so it overlaps replay. Save
+DCGM and profiler exports separately. Keep the actual measurement coverage.
+
+```bash
 python -m h200_research.temporal metrics --endpoints "$E/decode-ranks.json" \
   --seconds "$METRICS_SECONDS" --interval "$METRICS_INTERVAL" --output "$E/rank-metrics"
+```
+
+Drain and flush the rank observers after replay, then copy the complete native
+evidence before analyzing on the host.
+
+```bash
 python -m h200_research.temporal analyze --trace "$E/discovery-trace.json" \
   --references "$E/references.json" --store "$E/store-seal.json" --client "$E/discovery-client" \
   --native "$E/native" --slo deploy/openshift/h200/slo.proposed.json --output "$E/discovery-analysis.json"
@@ -205,8 +268,7 @@ python -m h200_research.temporal analyze --trace "$E/discovery-trace.json" \
 
 Replay approval additionally contains `physical_mechanism_evidence` referencing
 reviewed captures for EP communication, selected kernel/backend, graph/DBO/EPLB
-coverage and observation settings. Re-collect native logs after replay and use
-the complete collection for analysis. Check per-plateau sends and generated
+coverage and observation settings. Check per-plateau sends and generated
 tokens, terminal accounting, per-rank `/metrics`, and native acceptance →
 file promotion → GPU load → first grant separates delivery from decode. Compare
 request TPOT and restore wait to scheduler and native execution traces. A

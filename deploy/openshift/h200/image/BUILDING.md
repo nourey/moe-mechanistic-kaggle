@@ -10,7 +10,9 @@ without assuming `.git`, verifies original installed bytes, applies only exact u
 diff hunks, then verifies the patched bytes. It fails before the plugin is installed
 when any receipt differs.
 
-On an authorized offline Linux builder:
+On an authorized Linux builder, first make the locked base available locally.
+Set `IMAGE_TAG` to the approved staging registry and tag. The Dockerfile needs
+no network for its build steps:
 
 ```bash
 python3 deploy/openshift/h200/image/build_context.py \
@@ -18,11 +20,13 @@ python3 deploy/openshift/h200/image/build_context.py \
   --native-patch deploy/openshift/h200/image/patches/native-observation.patch \
   --native-manifest deploy/openshift/h200/image/patches/manifest.json \
   --output /approved/h200-image-context
-docker build --network=none --platform linux/amd64 /approved/h200-image-context
+docker build --network=none --platform linux/amd64 -t "$IMAGE_TAG" /approved/h200-image-context
 ```
 
-After an approved SBOM tool has produced a file and the registry reports the derived
-immutable digest, write (but do not fabricate) the receipt:
+Publish with `docker push "$IMAGE_TAG"` only after registry publication is
+authorized. Resolve the published Linux/amd64 image digest for the site config.
+After an approved SBOM tool has produced a file and the registry reports that
+digest, write the receipt:
 
 ```bash
 python3 deploy/openshift/h200/image/emit_build_receipt.py \
@@ -34,8 +38,9 @@ python3 deploy/openshift/h200/image/emit_build_receipt.py \
   --sbom /approved/h200-image.spdx.json --output /approved/h200-image-receipt.json
 ```
 
-The staged context contains only the Dockerfile, lock, patch/manifest, patch verifier,
-and `h200_research` plugin package. It excludes the repository's unrelated Qwen WIP.
+The staged context contains the Dockerfile, lock, patch/manifest, patch verifier,
+the `h200_research` plugin package and the three shared `next_persistence` modules
+used by the temporal experiment. It excludes the repository's unrelated Qwen WIP.
 No wheel/source pin is invented: existing CUDA, torch, DeepEP, DeepGEMM, NIXL and UCX
 packages in the digest-pinned base still require an operator build/SBOM receipt. The
 lock lacks UCX build, derived image digest, and SBOM values, so this procedure cannot

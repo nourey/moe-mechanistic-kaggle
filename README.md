@@ -1,19 +1,21 @@
 # MoE mechanistic autoscaling research
 
-**Aktif araştırma kaydı, 29 Kasım 2026:**
+**External operators and AI agents → [Start with HANDOFF.md](HANDOFF.md).**
+The current execution path is the single-node temporal H200/OpenShift experiment.
+The first target is the six-prompt producer preparation and four-rank physical
+qualification. The repository contains CPU/static preparation. Physical execution
+requires the site's and research owner's approval.
+
+**Kanonik araştırma kayıtları**
 [Araştırma dizini](docs/research/moe-autoscaling/README.md) ·
 [Güncel durum](docs/research/moe-autoscaling/RESEARCH_PROGRESS.md) ·
 [Kararlar](docs/research/moe-autoscaling/DECISION_LOG.md) ·
 [Fiziksel kanıtlar](docs/research/moe-autoscaling/PRIOR_EXPERIMENTAL_EVIDENCE.md).
 
-Güncel hedef **Qwen3-Next-80B-A3B-Instruct-FP8 / H200 / OpenShift**.
-Stage 1: aynı node üzerinde P(EP2)+D1(EP2), dört tam GPU. Stage 2: iki node
-üzerinde P+D1+D2, altı aktif GPU (node bazlı tahsiste sekiz ayrılabilir).
-[Uygulama ve test durumu](docs/research/moe-autoscaling/H200_IMPLEMENTATION.md) ·
-[Dağıtım, qualification ve E0 komutları](deploy/openshift/h200/README.md).
-CPU/statik uygulama hazırlandı; H200 deneyi yapılmadı. Tam mekanistik E0 için
-eksik gözlem bağlantıları açık engeldir. BLIS aktif yöntem değildir; önceki H100
-önerileri, CPU ve OLMoE kanıtları korunur.
+Önceki eşzamanlı P/D planı [H200 uygulama kaydında](docs/research/moe-autoscaling/H200_IMPLEMENTATION.md)
+ve [NIXL/Gateway kılavuzunda](deploy/openshift/h200/README.md) korunuyor. Bu plan
+tek düğümlü temporal deneye ait çalıştırma yolu değildir. H100, BLIS ve OLMoE
+bulguları kendi kanıt kapsamlarında korunuyor.
 
 Aşağıdaki OLMoE yönergeleri kendi sürümlerine ait tarihsel kayıtlardır. Eski
 "sıradaki" başlıkları yeni bir çalıştırma onayı değildir. Mevcut executable
